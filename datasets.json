@@ -242,10 +242,12 @@
       "https://arxiv.org/html/2504.08654v1#S4",
       "https://github.com/masashi-hatano/EgoH4",
       "https://arxiv.org/html/2605.07642v1#S4",
-      "https://arxiv.org/html/2605.07642v1#S5"
+      "https://arxiv.org/html/2605.07642v1#S5",
+      "https://arxiv.org/html/2601.19850v1#S4",
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egohandicl"
     ],
-    "notes": "目录年份按 CVPR 2024 论文，非数据版本更新年份。V1/V2 的 EgoPose 在有效时间戳提供标注，不能将总视频量当作手/身体人工标注样本数。以一个条目跨 Hand/Human 展示并按唯一 ID 计数；评测应采用相应 benchmark 官方划分。\n\n下游任务：未来三维手部姿态预测与官方 EgoPose 对已采集帧的姿态估计不同。EgoH4 将 Ego-Exo4D 的身体与手部标注组合成约 15.6 万条训练序列和 3.4 万条评测序列（按手侧统计，不是原始视频或完整手部标注数）；第三人称自动身体标注仅用于训练。其方法用第一人称 RGB、相机姿态和可见手部二维标注作观测条件，借人体关节约束预测视野内外的双手三维运动。官方代码附权重入口。\n\nEggHand 在基于 EgoH4 的 10 fps 协议中，用 2 秒观测预测未来 1 秒。它以第一人称 RGB、观测期三维手部关节和文字任务描述为输入，不使用第三人称画面或全身跟踪。按 EggHand 论文表 1 与其报告的 EgoH4 基线相比，腕部平均位移误差 ADE 为 271 对 267 mm（略高），末帧位移误差 FDE 为 271 对 333 mm，以腕部为原点的关节误差 MPJPE 为 76 对 116 mm；这不是官方 EgoPose 排行，也不是只给 RGB 的等输入比较。EggHand 表 1 脚注称重训 EgoH4；EgoH4 原文表 2 的综合数值另有出入，不宜混用。",
-    "verified_at": "2026-11-22",
+    "notes": "目录年份按 CVPR 2024 论文，非数据版本更新年份。V1/V2 的 EgoPose 在有效时间戳提供标注，不能将总视频量当作手/身体人工标注样本数。以一个条目跨 Hand/Human 展示并按唯一 ID 计数；评测应采用相应 benchmark 官方划分。\n\n下游任务：未来三维手部姿态预测与官方 EgoPose 对已采集帧的姿态估计不同。EgoH4 将 Ego-Exo4D 的身体与手部标注组合成约 15.6 万条训练序列和 3.4 万条评测序列（按手侧统计，不是原始视频或完整手部标注数）；第三人称自动身体标注仅用于训练。其方法用第一人称 RGB、相机姿态和可见手部二维标注作观测条件，借人体关节约束预测视野内外的双手三维运动。官方代码附权重入口。\n\nEggHand 在基于 EgoH4 的 10 fps 协议中，用 2 秒观测预测未来 1 秒。它以第一人称 RGB、观测期三维手部关节和文字任务描述为输入，不使用第三人称画面或全身跟踪。按 EggHand 论文表 1 与其报告的 EgoH4 基线相比，腕部平均位移误差 ADE 为 271 对 267 mm（略高），末帧位移误差 FDE 为 271 对 333 mm，以腕部为原点的关节误差 MPJPE 为 76 对 116 mm；这不是官方 EgoPose 排行，也不是只给 RGB 的等输入比较。EggHand 表 1 脚注称重训 EgoH4；EgoH4 原文表 2 的综合数值另有出入，不宜混用。 EgoHandICL 表 2 的 PCIE-EgoHandPose→EgoHandICL MPJPE 25.5→21.1 mm 来自论文子集与检测协议，不是全库无条件结果。",
+    "verified_at": "2026-11-29",
     "papers": [
       {
         "title": "Ego-Exo4D: Understanding Skilled Human Activity from First- and Third-Person Perspectives",
@@ -264,6 +266,12 @@
         "url": "https://arxiv.org/abs/2605.07642",
         "venue": "CVPR Findings",
         "year": 2026
+      },
+      {
+        "title": "EgoHandICL: Egocentric 3D Hand Reconstruction with In-Context Learning",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/3a7cb31c8f4fa170aaa38f0e28d6042e-Abstract-Conference.html",
+        "year": 2026,
+        "venue": "ICLR（下游评测）"
       }
     ],
     "categories": [
@@ -462,10 +470,12 @@
       "https://arxiv.org/html/2605.18553v2#S4",
       "https://github.com/huajian-zeng/stablehand/blob/main/docs/enhanced_version.md",
       "https://arxiv.org/html/2611.32876v1#S4.SS3",
-      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=memhand"
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=memhand",
+      "https://arxiv.org/html/2601.19850v1#S4",
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egohandicl"
     ],
-    "notes": "不能把渲染深度当作实测深度；使用前检查模型与数据各自条款。 下游 StableHand 的 P2 结果来自 s05 验证者的第一视角视频（34 段切成 155 个 150 帧片段），不是私有排行榜测试者 s03；s05 也排除在论文的多数据集质量网络预训练之外。v2 表 2 报告 W-MPJPE 124.59 mm（HMP-SLAM 166.21 mm）；双手均有效时的腕间相对误差 MRRPE 为 93.71 mm（HaWoR 112.36 mm）。增强版文档的 92.52 mm 另列，不能视为论文原方法或私榜成绩。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在 StableHand 世界坐标基准中，W-MPJPE 从 91.25 降至 39.05 mm，加速度误差从 3.31 升至 3.54。增强版用真值手形，MemHand 用预测手形。",
-    "verified_at": "2026-11-26",
+    "notes": "不能把渲染深度当作实测深度；使用前检查模型与数据各自条款。 下游 StableHand 的 P2 结果来自 s05 验证者的第一视角视频（34 段切成 155 个 150 帧片段），不是私有排行榜测试者 s03；s05 也排除在论文的多数据集质量网络预训练之外。v2 表 2 报告 W-MPJPE 124.59 mm（HMP-SLAM 166.21 mm）；双手均有效时的腕间相对误差 MRRPE 为 93.71 mm（HaWoR 112.36 mm）。增强版文档的 92.52 mm 另列，不能视为论文原方法或私榜成绩。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在 StableHand 世界坐标基准中，W-MPJPE 从 91.25 降至 39.05 mm，加速度误差从 3.31 升至 3.54。增强版用真值手形，MemHand 用预测手形。 EgoHandICL 表 1 的 P-MPJPE 5.5→4.0 mm 为论文通用设置，不计漏检；不要与完整基准的含漏检结果混用。",
+    "verified_at": "2026-11-29",
     "images": [
       {
         "kind": "page-screenshot",
@@ -499,6 +509,12 @@
         "url": "https://arxiv.org/abs/2611.32876v1",
         "year": 2026,
         "venue": "arXiv（下游姿态重建）"
+      },
+      {
+        "title": "EgoHandICL: Egocentric 3D Hand Reconstruction with In-Context Learning",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/3a7cb31c8f4fa170aaa38f0e28d6042e-Abstract-Conference.html",
+        "year": 2026,
+        "venue": "ICLR（下游评测）"
       }
     ]
   },
@@ -3267,6 +3283,84 @@
         "url": "https://arxiv.org/abs/2611.01400v1",
         "year": 2026,
         "venue": "arXiv（WACV 2027 官方接收）"
+      }
+    ]
+  },
+  {
+    "id": "epic-contact",
+    "name": "EPIC-Contact",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "野外第一视角手物网格与稠密接触标注，来自 EPIC-Grasps 的稳定抓握片段。",
+    "modalities": [
+      "RGB"
+    ],
+    "annotations": [
+      "双手 MANO 网格",
+      "刚体物体位姿与网格",
+      "稠密手物接触对应"
+    ],
+    "scale": "2,272 段、9 类刚体；训练／测试为 2,035／237 段，测试 6,316 帧。62,299 条传播记录不是独立人工标注。",
+    "access": "作者项目及 Hugging Face 数据卡；中心帧与逐帧包区分，逐帧叠图另需原始 RGB。未下载全量。",
+    "license": "资料卡标示 CC BY-NC 4.0；EPIC 来源影像及 MANO 另有条款。本目录只链接。",
+    "url": "https://sid2697.github.io/epic-contact/",
+    "sources": [
+      "https://sid2697.github.io/epic-contact/",
+      "https://huggingface.co/datasets/Sid2697/epic-contact",
+      "https://huggingface.co/datasets/Sid2697/epic-contact/blob/0df7796dba1acdc4d0260b69662524916e9f7079/DATASET.md",
+      "https://arxiv.org/html/2606.30598v1#S3",
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hopformer"
+    ],
+    "notes": "人工核验的是中心帧；WiLoR 用来传播相机放置，high_confidence 不代表验证了触点时序变化。逐帧 32 个物体点只是姿态代理；ADD-S 应使用片段网格顶点。还原稠密接触需按左右手选 MANO 映射，物体端用该片段网格的面索引与重心坐标。",
+    "verified_at": "2026-11-29",
+    "papers": [
+      {
+        "title": "Towards in-the-wild Egocentric 3D Hand-Object Pose Estimation",
+        "url": "https://link.springer.com/chapter/10.1007/978-3-032-37595-7_2",
+        "year": 2026,
+        "venue": "ECCV"
+      }
+    ]
+  },
+  {
+    "id": "emg2pose",
+    "name": "emg2pose",
+    "year": 2024,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "腕部表面肌电与动捕对齐的手指关节角基准，评估跨用户和动作阶段泛化。",
+    "modalities": [
+      "sEMG",
+      "Motion Capture"
+    ],
+    "annotations": [
+      "20 维手指关节角（不含腕）",
+      "同步有效性标记",
+      "用户、阶段、划分"
+    ],
+    "scale": "193 人、29 个采集阶段、25,253 份 HDF5。约 370 手小时按左右手分别累计；每手 16 通道、2 kHz。",
+    "access": "Meta 提供原生 HDF5 及约 600 MiB 小样本；NEMAR nm000281 是 EMG-BIDS 镜像，支持选择性访问，不另计一个数据集。未核对两种下载的样本一致性。",
+    "license": "原生资源及镜像标示 CC BY-NC-SA 4.0；依赖项单独核对。",
+    "url": "https://github.com/facebookresearch/emg2pose",
+    "sources": [
+      "https://github.com/facebookresearch/emg2pose",
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/64f8884f6ba3d9ace5bb647c4f917896-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://arxiv.org/html/2412.02725v1",
+      "https://www.nemar.org/dataset/nm000281"
+    ],
+    "notes": "20 维标签由 26 相机动捕拟合并上采样，不含全局手位姿。联合留出用户和阶段时，五秒回归为 15.8°／21.6 mm；使用首帧标注初始化的跟踪为 11.0°／15.4 mm。两者获得的信息不同。小样本只用于检查读入，不是正式评测划分。",
+    "verified_at": "2026-11-29",
+    "papers": [
+      {
+        "title": "emg2pose: A Large and Diverse Benchmark for Surface Electromyographic Hand Pose Estimation",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/64f8884f6ba3d9ace5bb647c4f917896-Abstract-Datasets_and_Benchmarks_Track.html",
+        "year": 2024,
+        "venue": "NeurIPS Datasets and Benchmarks"
       }
     ]
   }
