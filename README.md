@@ -4,7 +4,17 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
-## 最近更新 · 2026-11-26（UTC+8）
+## 最近更新 · 2026-11-28（UTC+8）
+
+- **新增 1 个：** [RadPose](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=radpose)。当前共 72 个。
+- **更新 3 个已有详情：** [BIWI](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=biwi-kinect-head-pose) · [ARKitFace](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arkitface) · [Fit3D](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=fit3d)。
+
+### 2026-11-27
+
+- **新增 1 个：** [FORM-HOI](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=form-hoi)。当前共 71 个。
+- **补全 6 个已有详情：** [ARCTIC](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic) · [HOT3D](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d) · [RICH](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=rich) · [H2O](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o) · [OakInk2](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink2) · [CrowdPose](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=crowdpose)，补充规模、划分或下游评测。
+
+### 2026-11-26
 
 - **新增 1 个：** [WorldPose](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=worldpose)。当前共 70 个。
 - **补全 3 个已有详情：** [OCHuman](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ochuman) · [DexYCB](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dexycb) · [3DPW](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw)，分别补标注版本、数据规模与划分、时序评测口径。
@@ -34,7 +44,7 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 ## Scope
 
-70 datasets: Head 18, Hand 23, Human 30 (multi-category entries count once in the total). Counts are catalogue coverage, not a complete field census. Dataset versions may have different scales, access requirements and licensing. This repository links to original data; it does not host or redistribute it.
+72 datasets: Head 18, Hand 23, Human 32 (multi-category entries count once in the total). Counts are catalogue coverage, not a complete field census. Dataset versions may have different scales, access requirements and licensing. This repository links to original data; it does not host or redistribute it.
 
 ## Run and validate
 

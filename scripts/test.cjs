@@ -46,3 +46,5 @@ assert.ok(css.includes('.dataset-preview-link,.dataset-preview-fallback{height:a
 assert.ok(css.includes('@media(max-width:550px){.dataset-preview-link,.dataset-preview-fallback{height:auto;min-height:0;aspect-ratio:16/10}'));
 assert.ok(css.includes('.preview-caption{height:43px;min-height:43px;max-height:43px'));
 console.log('PASS: common real/placeholder preview geometry, equal caption heights and mobile ratio override.');
+
+assert.doesNotMatch(html, /aria-label=["']最近更新["']/u, 'Catalog must not show a daily update banner');
