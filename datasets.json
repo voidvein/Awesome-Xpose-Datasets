@@ -346,11 +346,12 @@
       "https://arxiv.org/html/2605.18553v2#A8",
       "https://github.com/huajian-zeng/stablehand/blob/main/docs/enhanced_version.md",
       "https://arxiv.org/html/2611.32876v1#S4.SS3",
-      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=memhand"
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=memhand",
+      "https://doi.org/10.1145/3772318.3790384"
     ],
-    "notes": "2024 首次公开，正式论文 CVPR 2025；不要把发布时间与论文年份混用。 下游 StableHand 在 244 个 150 帧测试片段上评估世界坐标双手重建，纳入检测失败但真值有效的手部帧。v2 表 1 的 W-MPJPE 为 57.83 mm（HaWoR 71.89 mm），世界坐标以首帧相机为锚、重力对齐，但不事后拟合对齐；只扣除逐帧腕部平移的是另一指标 WA-MPJPE。作者代码文档的 45.19 mm 是另行发布的增强版，不是原论文数字，也不代表原数据集榜单。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在双方均未见的 HOT3D 片段，W-MPJPE 从 46.76 降至 14.20 mm；不是全量测试集结果。",
+    "notes": "2024 首次公开，正式论文 CVPR 2025；不要把发布时间与论文年份混用。 下游 StableHand 在 244 个 150 帧测试片段上评估世界坐标双手重建，纳入检测失败但真值有效的手部帧。v2 表 1 的 W-MPJPE 为 57.83 mm（HaWoR 71.89 mm），世界坐标以首帧相机为锚、重力对齐，但不事后拟合对齐；只扣除逐帧腕部平移的是另一指标 WA-MPJPE。作者代码文档的 45.19 mm 是另行发布的增强版，不是原论文数字，也不代表原数据集榜单。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在双方均未见的 HOT3D 片段，W-MPJPE 从 46.76 降至 14.20 mm；不是全量测试集结果。 CHI 2026 的 ObHa 筛选 HOT3D 单手操作，给定物体初始位姿与手部轨迹，测试检出 65/68 次抓取；已检出抓取中成功检出 53/65 次释放。两类事件都成功的片段，抓取／释放的有符号时间误差中位数为 −99／−297 ms。该结果不覆盖双手交接；补充材料的具体时间区间文件未核验。",
     "paper": "https://arxiv.org/abs/2411.19167",
-    "verified_at": "2026-11-26",
+    "verified_at": "2026-11-30",
     "papers": [
       {
         "title": "HOT3D: Hand and Object Tracking in 3D from Egocentric Multi-View Videos",
@@ -375,6 +376,12 @@
         "url": "https://arxiv.org/abs/2611.32876v1",
         "year": 2026,
         "venue": "arXiv（下游姿态重建）"
+      },
+      {
+        "title": "Can We Infer Object Pose Changes from Hand Movements?",
+        "url": "https://doi.org/10.1145/3772318.3790384",
+        "year": 2026,
+        "venue": "CHI（下游评测）"
       }
     ]
   },
@@ -3361,6 +3368,167 @@
         "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/64f8884f6ba3d9ace5bb647c4f917896-Abstract-Datasets_and_Benchmarks_Track.html",
         "year": 2024,
         "venue": "NeurIPS Datasets and Benchmarks"
+      }
+    ]
+  },
+  {
+    "id": "egopressure",
+    "name": "EgoPressure",
+    "year": 2025,
+    "category": "Hand",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "summary": "第一视角及多视角 RGB-D、手部姿态和同步的裸手平面压力。",
+    "modalities": [
+      "RGB",
+      "Depth",
+      "Pressure"
+    ],
+    "annotations": [
+      "3D 关节与 MANO 网格",
+      "原始受力网格与 UV 压力图",
+      "相机标定及掩码"
+    ],
+    "scale": "21 名参与者，1,344 段；8 路相机以 30 Hz 采集，约 500 万是各相机帧数合计。",
+    "access": "官方 Hugging Face 可按参与者、序列、相机和模态选取 Parquet 分片；未下载全量。",
+    "license": "数据 CC BY-NC-SA 4.0；MANO 衍生标注另受 MANO 许可约束。",
+    "url": "https://huggingface.co/datasets/eth-siplab/EgoPressure",
+    "sources": [
+      "https://huggingface.co/datasets/eth-siplab/EgoPressure",
+      "https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_EgoPressure_A_Dataset_for_Hand_Pressure_and_Pose_Estimation_in_CVPR_2025_paper.html",
+      "https://github.com/eth-siplab/EgoPressure/blob/master/docs/DATA.md"
+    ],
+    "notes": "部分动作有强压、轻压、悬空版本。评估接触时优先用原始 105×185 网格，单元读数除以 1736 为牛顿；UV 图依赖拟合。按帧号对齐，空值或缺帧不当作零压力；验证悬空对照的有效帧覆盖。压力参考限于平板。",
+    "verified_at": "2026-11-30",
+    "papers": [
+      {
+        "title": "EgoPressure: A Dataset for Hand Pressure and Pose Estimation in Egocentric Vision",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_EgoPressure_A_Dataset_for_Hand_Pressure_and_Pose_Estimation_in_CVPR_2025_paper.html",
+        "year": 2025,
+        "venue": "CVPR"
+      }
+    ]
+  },
+  {
+    "id": "hoi-articulated",
+    "name": "Hoi! (Articulated Manipulation)",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "同一批关节物体的裸手和夹爪操作，含跨视角记录及夹爪触觉和力。",
+    "modalities": [
+      "RGB",
+      "Tactile",
+      "Force / Torque",
+      "3D Scans"
+    ],
+    "annotations": [
+      "Aria MPS 手部关键点",
+      "物体关节类型与轴",
+      "夹爪六轴力／力矩"
+    ],
+    "scale": "38 个环境，381 个可动关节物体，3,048 段交互；四种操作方式分别录制。",
+    "access": "BonnData v1.0 按文件下载，公开目录有 manifest 及单列手部跟踪文件；未核验归档负载。",
+    "license": "BonnData 数据发布标注 CC BY 4.0。",
+    "url": "https://hoi-dataset.ethz.ch/",
+    "sources": [
+      "https://hoi-dataset.ethz.ch/",
+      "https://openaccess.thecvf.com/content/CVPR2026/html/Engelbracht_Hoi_-_A_Multimodal_Dataset_for_Force-Grounded_Cross-View_Articulated_Manipulation_CVPR_2026_paper.html",
+      "https://bonndata.uni-bonn.de/catalog/datasets/10.60507/FK2/QODWTV/",
+      "https://arxiv.org/html/2512.04884v3#A4.SS5"
+    ],
+    "notes": "只有定制 Hoi! 夹爪同步记录末端力与 DIGIT 图像。裸手 MPS 关键点非独立动捕，不可将分开采集的夹爪测量当作裸手指尖力。作者表 6 的 ForceSight 总体 RMSE 为运动方向投影 2.23 N、原始 2.57 N，二者不是同一目标。",
+    "verified_at": "2026-11-30",
+    "papers": [
+      {
+        "title": "Hoi! - A Multimodal Dataset for Force-Grounded, Cross-View Articulated Manipulation",
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Engelbracht_Hoi_-_A_Multimodal_Dataset_for_Force-Grounded_Cross-View_Articulated_Manipulation_CVPR_2026_paper.html",
+        "year": 2026,
+        "venue": "CVPR"
+      }
+    ]
+  },
+  {
+    "id": "handsense",
+    "name": "HandSense",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "以原手套操作的传感器记录对齐合成裸手视频，另有真实裸手参考。",
+    "modalities": [
+      "RGB",
+      "Tactile",
+      "IMU",
+      "Motion Capture"
+    ],
+    "annotations": [
+      "测得的手套指尖触觉",
+      "IMU 手部姿态参考",
+      "真实裸手二值接触"
+    ],
+    "scale": "论文表 6 约 20 万张图像，5 名参与者、10 个物体，附录列出 6 类操作。",
+    "access": "作者项目提供数据申请入口，未提交申请或核验归档内容。",
+    "license": "尚未核验数据许可；项目网页许可不等于数据许可。",
+    "url": "https://mlzxy.github.io/glove2hand/",
+    "sources": [
+      "https://mlzxy.github.io/glove2hand/",
+      "https://arxiv.org/abs/2603.20850v2",
+      "https://arxiv.org/html/2603.20850v2#S5.SS2"
+    ],
+    "notes": "合成裸手视频按最近时间戳对齐同次手套操作的触觉及 IMU；真实裸手另录，接触评测是人工二值标注。表 3 在真实裸手测试中，真实训练的接触 IoU 为 85.3%，加入合成数据后为 88.2%；不能据此认定合成影像每帧都保留精确接触几何。",
+    "verified_at": "2026-11-30",
+    "papers": [
+      {
+        "title": "Glove2Hand: Synthesizing Natural Hand-Object Interaction from Multi-Modal Sensing Gloves",
+        "url": "https://arxiv.org/abs/2603.20850v2",
+        "year": 2026,
+        "venue": "CVPR"
+      }
+    ]
+  },
+  {
+    "id": "egosurghands",
+    "name": "EgoSurgHands",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "模拟手术训练中的第一视角手部关键点与评测。",
+    "modalities": [
+      "RGB",
+      "Project Aria"
+    ],
+    "annotations": [
+      "相机坐标 3D 手部关键点",
+      "相机标定",
+      "部分录制的 SLAM 轨迹"
+    ],
+    "scale": "4 名受训者，68 段录制，发布 32,646 帧（5 Hz），训练与评测分别 41,909／9,476 个手实例。",
+    "access": "通过作者项目申请；论文和代码给出的 Hugging Face 路径不同，未核验受限文件。",
+    "license": "作者项目标注 CC BY-NC-SA 4.0；本目录只链接。",
+    "url": "https://egosurghands.github.io/",
+    "sources": [
+      "https://egosurghands.github.io/",
+      "https://arxiv.org/abs/2611.27101v1",
+      "https://arxiv.org/html/2611.27101v1#S5.T2",
+      "https://github.com/monk1337/EgoSurgHands#known-fixes",
+      "https://neurips.cc/virtual/2026/poster/139540"
+    ],
+    "notes": "常规划分按录制分离而非佩戴者分离；另有留一佩戴者协议。评测标签仍源自人工核验的 Aria MPS，独立比较只覆盖另采的 500 帧。每手标注 21 点，评测取 20 个可比点。表 2 的 WiLoR 零样本 PA-MPJPE 为 25.34 mm；旧适配器曾重复重排关节，其 36.98 mm 不作比较。模拟训练结果不外推到临床。",
+    "verified_at": "2026-11-30",
+    "papers": [
+      {
+        "title": "EgoSurgHands: An Egocentric 3D Hand Pose Dataset & Benchmark for Open Surgery Training",
+        "url": "https://arxiv.org/abs/2611.27101v1",
+        "year": 2026,
+        "venue": "NeurIPS Evaluations and Datasets（已列入会议）"
       }
     ]
   }
