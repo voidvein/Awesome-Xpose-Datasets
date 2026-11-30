@@ -4,7 +4,12 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
-## 最近更新 · 2026-11-30（UTC+8）
+## 最近更新 · 2026-12-01（UTC+8）
+
+- 新增 [DimHand](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dimhand) · [VERA-Hand](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=vera-hand) · [ORPose](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=orpose) · [FAIRSET](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=fairset)，共 82 个。
+- 补充 [HOT3D](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d) 的 BOP-Refer 单帧物体定位评测。
+
+### 2026-11-30
 
 - 新增 4 个：[EgoPressure](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=egopressure) · [Hoi! (Articulated Manipulation)](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hoi-articulated) · [HandSense](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=handsense) · [EgoSurgHands](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=egosurghands)。共 78 个。
 - 补充 [HOT3D](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d) 的抓取／释放评测口径。
@@ -54,7 +59,7 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 ## Scope
 
-78 datasets: Head 18, Hand 28, Human 32 (multi-category entries count once in the total). Counts are catalogue coverage, not a complete field census. Dataset versions may have different scales, access requirements and licensing. This repository links to original data; it does not host or redistribute it.
+82 datasets: Head 19, Hand 31, Human 32 (multi-category entries count once in the total). Counts are catalogue coverage, not a complete field census. Dataset versions may have different scales, access requirements and licensing. This repository links to original data; it does not host or redistribute it.
 
 ## Run and validate
 

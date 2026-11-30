@@ -347,11 +347,13 @@
       "https://github.com/huajian-zeng/stablehand/blob/main/docs/enhanced_version.md",
       "https://arxiv.org/html/2611.32876v1#S4.SS3",
       "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=memhand",
-      "https://doi.org/10.1145/3772318.3790384"
+      "https://doi.org/10.1145/3772318.3790384",
+      "https://arxiv.org/abs/2611.34862v1",
+      "https://huggingface.co/datasets/bop-benchmark/refer"
     ],
-    "notes": "2024 首次公开，正式论文 CVPR 2025；不要把发布时间与论文年份混用。 下游 StableHand 在 244 个 150 帧测试片段上评估世界坐标双手重建，纳入检测失败但真值有效的手部帧。v2 表 1 的 W-MPJPE 为 57.83 mm（HaWoR 71.89 mm），世界坐标以首帧相机为锚、重力对齐，但不事后拟合对齐；只扣除逐帧腕部平移的是另一指标 WA-MPJPE。作者代码文档的 45.19 mm 是另行发布的增强版，不是原论文数字，也不代表原数据集榜单。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在双方均未见的 HOT3D 片段，W-MPJPE 从 46.76 降至 14.20 mm；不是全量测试集结果。 CHI 2026 的 ObHa 筛选 HOT3D 单手操作，给定物体初始位姿与手部轨迹，测试检出 65/68 次抓取；已检出抓取中成功检出 53/65 次释放。两类事件都成功的片段，抓取／释放的有符号时间误差中位数为 −99／−297 ms。该结果不覆盖双手交接；补充材料的具体时间区间文件未核验。",
+    "notes": "2024 首次公开，正式论文 CVPR 2025；不要把发布时间与论文年份混用。 下游 StableHand 在 244 个 150 帧测试片段上评估世界坐标双手重建，纳入检测失败但真值有效的手部帧。v2 表 1 的 W-MPJPE 为 57.83 mm（HaWoR 71.89 mm），世界坐标以首帧相机为锚、重力对齐，但不事后拟合对齐；只扣除逐帧腕部平移的是另一指标 WA-MPJPE。作者代码文档的 45.19 mm 是另行发布的增强版，不是原论文数字，也不代表原数据集榜单。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在双方均未见的 HOT3D 片段，W-MPJPE 从 46.76 降至 14.20 mm；不是全量测试集结果。 CHI 2026 的 ObHa 筛选 HOT3D 单手操作，给定物体初始位姿与手部轨迹，测试检出 65/68 次抓取；已检出抓取中成功检出 53/65 次释放。两类事件都成功的片段，抓取／释放的有符号时间误差中位数为 −99／−297 ms。该结果不覆盖双手交接；补充材料的具体时间区间文件未核验。 BOP-Refer 在验证和测试各使用 300 张 HOT3D 图像；验证框公开，测试真值由服务器保留。它只评测单帧文本指代物体定位，不提供连续跟踪或新手部标注。",
     "paper": "https://arxiv.org/abs/2411.19167",
-    "verified_at": "2026-11-30",
+    "verified_at": "2026-12-01",
     "papers": [
       {
         "title": "HOT3D: Hand and Object Tracking in 3D from Egocentric Multi-View Videos",
@@ -382,6 +384,12 @@
         "url": "https://doi.org/10.1145/3772318.3790384",
         "year": 2026,
         "venue": "CHI（下游评测）"
+      },
+      {
+        "title": "BOP-Refer: Benchmark for Monocular 3D and 2D Object Grounding",
+        "url": "https://arxiv.org/abs/2611.34862v1",
+        "year": 2026,
+        "venue": "arXiv（下游评测）"
       }
     ]
   },
@@ -3529,6 +3537,159 @@
         "url": "https://arxiv.org/abs/2611.27101v1",
         "year": 2026,
         "venue": "NeurIPS Evaluations and Datasets（已列入会议）"
+      }
+    ]
+  },
+  {
+    "id": "dimhand",
+    "name": "DimHand",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "受控动态弱光下的连续手姿，使用同步多视角 RGB-D 采集。",
+    "modalities": [
+      "RGB",
+      "Depth"
+    ],
+    "annotations": [
+      "3D 关节",
+      "MANO 与网格",
+      "相机标定"
+    ],
+    "scale": "15 人、15 类连续动作、5 路视角、0.1–10 lux；作者报告 745,280 个视角帧。",
+    "access": "通过项目页表单申请；未核验归档。",
+    "license": "申请页限学术研究、不得商用或再分发；完整数据许可文本未核验。",
+    "url": "https://hanlingzhan.github.io/DimHand/",
+    "sources": [
+      "https://hanlingzhan.github.io/DimHand/",
+      "https://doi.org/10.1145/3767308.3835262",
+      "https://2026.acmmm.org/site/technical-programme.html",
+      "https://hanlingzhan.github.io/DimHand/supp.pdf"
+    ],
+    "notes": "多视角深度用于拟合标签，不是独立标记动捕。同步多视角不是独立时间样本。DimNet 从低光 RGB 估计姿态；补充材料的比较以成功检出手为前提。",
+    "verified_at": "2026-12-01",
+    "papers": [
+      {
+        "title": "DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions",
+        "url": "https://doi.org/10.1145/3767308.3835262",
+        "year": 2026,
+        "venue": "ACM MM"
+      }
+    ]
+  },
+  {
+    "id": "vera-hand",
+    "name": "VERA-Hand",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "第三人称动态手势中的二维手关键点与检测、定位、左右手和时序评测。",
+    "modalities": [
+      "RGB"
+    ],
+    "annotations": [
+      "21 点 MediaPipe 拓扑",
+      "左右手",
+      "部分手实例的模糊等级"
+    ],
+    "scale": "52 段视频、13 人、10,768 帧、10,690 个可见手实例。",
+    "access": "作者仓库有 JSON 标注、模糊标签和 RTMW-wb 预测示例；图像归档链接未核验。",
+    "license": "作者标注衍生数据 CC BY 4.0，代码 MIT；本目录链接脱敏预览器，不镜像原图。",
+    "url": "https://gibranbenitez.github.io/VERA_Hand/",
+    "sources": [
+      "https://gibranbenitez.github.io/VERA_Hand/",
+      "https://arxiv.org/abs/2610.32517",
+      "https://github.com/GibranBenitez/VERA-Hand#quick-start",
+      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+    ],
+    "notes": "基于 IPN Hand；按帧及左右手连接公开标签，10,685 个实例有模糊度标签（99.95%）。WiLoR 检测 F1 为 0.978、Pose-F1 为 0.407，RTMW-wb 分别为 0.932、0.477。后者还要求定位达标；不与 3D MPJPE 横比。",
+    "verified_at": "2026-12-01",
+    "papers": [
+      {
+        "title": "VERA-Hand: A Verified Multidimensional Benchmark for 2D Hand Pose Estimation in Third-Person Dynamic Gesture Videos",
+        "url": "https://arxiv.org/abs/2610.32517",
+        "year": 2026,
+        "venue": "arXiv 2026；WACV 2027 官方接收"
+      }
+    ]
+  },
+  {
+    "id": "orpose",
+    "name": "ORPose",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "summary": "模拟手术室内外部固定多视角手姿，人工标关键帧并经标定三角测量。",
+    "modalities": [
+      "RGB",
+      "Multi-view"
+    ],
+    "annotations": [
+      "人工 2D 手部关键点",
+      "经优化的 3D 参考",
+      "标定参数"
+    ],
+    "scale": "20 段，各 300 时间步；两场录制用 12／11 台 GoPro，逾 68,000 是多视角帧数，约 3,000 个 2D 手标注。",
+    "access": "作者仓库核验到 8 个基准输入目录、95 个视频文件；完整 20 段与全量标注未核验。",
+    "license": "论文的开放许可不自动覆盖数据；仓库数据复用条款未核验。",
+    "url": "https://github.com/aelvyr/ORPose",
+    "sources": [
+      "https://github.com/aelvyr/ORPose",
+      "https://doi.org/10.1007/s11548-026-03610-6",
+      "https://arxiv.org/html/2601.15918v1",
+      "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=egosurghands"
+    ],
+    "notes": "每段每相机标 10 个关键时间步。定量评测限于单人 L0–L2，虽有多人录制，不能外推。与 EgoSurgHands 第一视角不同；不要直接比较误差。",
+    "verified_at": "2026-12-01",
+    "papers": [
+      {
+        "title": "A multi-view pipeline and benchmark dataset for 3D hand pose estimation in surgery",
+        "url": "https://doi.org/10.1007/s11548-026-03610-6",
+        "year": 2026,
+        "venue": "IJCARS"
+      }
+    ]
+  },
+  {
+    "id": "fairset",
+    "name": "FAIRSET",
+    "year": 2026,
+    "category": "Head",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "来自 DAD-3DHeads 与 WIDER FACE 的二维人脸关键点及分组评测。",
+    "modalities": [
+      "RGB"
+    ],
+    "annotations": [
+      "可用二维面部关键点",
+      "目标框及分组标注"
+    ],
+    "scale": "810 张图像、866 个标注人脸；DAD-3DHeads 481 张，WIDER FACE 329 张。",
+    "access": "公开标注 JSON；重建完整图像集需另取得 DAD-3DHeads 访问。",
+    "license": "作者标注 CC BY-NC-SA 4.0；原图遵循各上游条款。",
+    "url": "https://github.com/CDRV/FAIRSET",
+    "sources": [
+      "https://github.com/CDRV/FAIRSET",
+      "https://pum.umontreal.ca/catalogue/proceedings_igs_2025",
+      "https://github.com/CDRV/FAIRSET/blob/main/fairset.json"
+    ],
+    "notes": "每张脸并非都标齐 34 个点。使用任一源库训练时先按源图像 ID 检查评测重叠；不把外观分组标注当实际人口学测量。",
+    "verified_at": "2026-12-01",
+    "papers": [
+      {
+        "title": "Towards a Gold Standard for AI Facial Landmarks Estimation: Constructing FAIRSET, a Balanced and Inclusive Landmark Database",
+        "url": "https://pum.umontreal.ca/catalogue/proceedings_igs_2025",
+        "year": 2026,
+        "venue": "IGS 2025 扩展摘要（2026 出版）"
       }
     ]
   }
