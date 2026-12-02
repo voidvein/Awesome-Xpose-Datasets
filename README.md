@@ -4,7 +4,12 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
-## 最近更新 · 2026-12-02（UTC+8）
+## 最近更新 · 2026-12-03（UTC+8）
+
+- 新增 [COCO-OOD](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-ood) · [Human-Art](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human-art) · [FaMoS](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=famos)，共 88 个。
+- 补充 CrowdPose 分档阈值与 DexYCB 下游评测，并为 AssemblyHands 添加论文库入口。
+
+### 2026-12-02
 
 - 新增 [FaceScape](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=facescape) · [Headspace](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=headspace) · [AssemblyHands](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=assemblyhands)，共 85 个。
 - 补充 VERA-Hand、CrowdPose 与 OakInk2 的评测口径。
@@ -64,7 +69,7 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 ## Scope
 
-85 datasets: Head 21, Hand 32, Human 32 (multi-category entries count once in the total). Counts are catalogue coverage, not a complete field census. Dataset versions may have different scales, access requirements and licensing. This repository links to original data; it does not host or redistribute it.
+88 datasets: Head 22, Hand 32, Human 34 (multi-category entries count once in the total). Counts are catalogue coverage, not a complete field census. Dataset versions may have different scales, access requirements and licensing. This repository links to original data; it does not host or redistribute it.
 
 ## Run and validate
 

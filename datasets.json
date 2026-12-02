@@ -1179,10 +1179,12 @@
       "https://arxiv.org/html/2611.08578v1#S5.T2",
       "https://dex-ycb.github.io/assets/chao_cvpr2021_supp.pdf",
       "https://github.com/NVlabs/dex-ycb-toolkit/blob/master/dex_ycb_toolkit/dex_ycb.py",
-      "https://arxiv.org/html/2611.31812v1#S4"
+      "https://arxiv.org/html/2611.31812v1#S4",
+      "https://arxiv.org/html/2603.19013v4#S4",
+      "https://doi.org/10.1007/978-3-032-37324-3_37"
     ],
-    "notes": "区分各评测划分和 MANO 外部模型许可。 HaNDF 的单图下游表 2 给各方法真值物体几何；AlignSDF 的手部 MPJPE 17.19→16.97 mm。该数字衡量已知物体条件下的手部修正，不是预测物体重建的成绩。 S0 默认按序列（训练／验证／测试 800／40／160），训练涵盖全部 10 人，非未见人物测试。S1 按人物（7／1／2），S2 按相机（6／1／1），S3 按被抓握物体（15／2／3）；S3 的测试物体仍可能在训练图像中静置出现。HORCRUX 另一实验使用 S0 的抓握帧，报告 MJE 10.12 mm、PA-MJE 4.95 mm，物体用网格条件；不与已知物体条件下的 HaNDF 作直接排名。",
-    "verified_at": "2026-11-25",
+    "notes": "区分各评测划分和 MANO 外部模型许可。 HaNDF 的单图下游表 2 给各方法真值物体几何；AlignSDF 的手部 MPJPE 17.19→16.97 mm。该数字衡量已知物体条件下的手部修正，不是预测物体重建的成绩。 S0 默认按序列（训练／验证／测试 800／40／160），训练涵盖全部 10 人，非未见人物测试。S1 按人物（7／1／2），S2 按相机（6／1／1），S3 按被抓握物体（15／2／3）；S3 的测试物体仍可能在训练图像中静置出现。HORCRUX 另一实验使用 S0 的抓握帧，报告 MJE 10.12 mm、PA-MJE 4.95 mm，物体用网格条件；不与已知物体条件下的 HaNDF 作直接排名。 GenHOI 的 S3 交互帧实验在三个被抓握留出物体上报告物体 ADD-0.5D AUC 89.34%（UniHOPE 43.06%）；手关节 MJE 为 13.67 和 13.31 mm，不能把物体增益写成手部改善。",
+    "verified_at": "2026-12-03",
     "images": [
       {
         "kind": "page-screenshot",
@@ -1216,6 +1218,12 @@
         "url": "https://arxiv.org/abs/2611.31812v1",
         "venue": "arXiv（预印本）",
         "year": 2026
+      },
+      {
+        "title": "GenHOI: Generalized Hand-Object Pose Estimation with Occlusion Awareness",
+        "url": "https://doi.org/10.1007/978-3-032-37324-3_37",
+        "year": 2026,
+        "venue": "ECCV（下游评测）"
       }
     ]
   },
@@ -1706,10 +1714,11 @@
     "sources": [
       "https://github.com/jeffffffli/CrowdPose",
       "https://arxiv.org/html/1812.00324v2#S4",
-      "https://openaccess.thecvf.com/content_CVPR_2019/papers/Li_CrowdPose_Efficient_Crowded_Scenes_Pose_Estimation_and_a_New_Benchmark_CVPR_2019_paper.pdf"
+      "https://openaccess.thecvf.com/content_CVPR_2019/papers/Li_CrowdPose_Efficient_Crowded_Scenes_Pose_Estimation_and_a_New_Benchmark_CVPR_2019_paper.pdf",
+      "https://github.com/jeffffffli/CrowdPose/blob/86fe5e11e570cad02d553db52ec72545578cd1c8/crowdpose-api/PythonAPI/crowdposetools/cocoeval.py#L541"
     ],
-    "notes": "2019 为 CVPR 正式论文年；预印本 2018。 图像来自 COCO、MPII 和 AI Challenger 并重新标注。混合这些数据训练时应检查样本重合；这不表示某个分割已证实泄漏。 比较 Easy 和 Medium AP 时应注明评测器版本及实际阈值，而不是只写难度类别；不要把来自上游训练集的样本当成独立评测。",
-    "verified_at": "2026-12-02",
+    "notes": "2019 为 CVPR 正式论文年；预印本 2018。 图像来自 COCO、MPII 和 AI Challenger 并重新标注。混合这些数据训练时应检查样本重合；这不表示某个分割已证实泄漏。 CVPR 2019 §5.2 的分档阈值为 0.1／0.8；作者发布的评测器（86fe5e1）实际使用 0.2／0.8。Crowd Index 在 [0.1, 0.2) 的图像按论文口径为 Medium、按该代码为 Easy；比较分档 AP 请注明评测器版本和阈值。",
+    "verified_at": "2026-12-03",
     "papers": [
       {
         "title": "CrowdPose: Efficient Crowded Scenes Pose Estimation and a New Benchmark",
@@ -3796,10 +3805,11 @@
     "sources": [
       "https://assemblyhands.github.io/",
       "https://openaccess.thecvf.com/content/CVPR2023/html/Ohkawa_AssemblyHands_Towards_Egocentric_Activity_Understanding_via_3D_Hand_Pose_Estimation_CVPR_2023_paper.html",
-      "https://github.com/facebookresearch/assemblyhands-toolkit"
+      "https://github.com/facebookresearch/assemblyhands-toolkit",
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-assemblyhands-towards-egocentric-activity-understanding-via-3d-hand-pose-estimation"
     ],
     "notes": "标注通过少量人工样本训练多视角融合、迭代细化模型生成。论文所报 4.20 mm 是标注模型误差，不是单视角姿态基线分数。不要与后续 AssemblyHands-X 混为同一版本。",
-    "verified_at": "2026-12-02",
+    "verified_at": "2026-12-03",
     "papers": [
       {
         "title": "AssemblyHands: Towards Egocentric Activity Understanding via 3D Hand Pose Estimation",
@@ -3808,5 +3818,145 @@
         "venue": "CVPR"
       }
     ]
+  },
+  {
+    "id": "coco-ood",
+    "name": "COCO-OOD",
+    "year": 2025,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "以 COCO val2017 同一画面为基础进行风格与退化变换，复用原始人体框和二维关键点，用于受控域偏移评测。",
+    "modalities": [
+      "RGB"
+    ],
+    "annotations": [
+      "沿用 COCO val2017 人体框及 17 点；Wholebody 评测另使用同图像的 COCO-WholeBody 133 点"
+    ],
+    "scale": "作者列出 Monet、Ukiyo-e 和 Corruption 三套量化评测压缩包；另有彩色素描，仅用于表征分析。Corruption 对每幅图从 13 类退化中抽一种，严重度固定为 3。",
+    "access": "作者仓库列有三种 Google Drive 压缩包入口。原标注和作者配置用的预计算检测框另取；后者在单独的 Hugging Face 仓库受限。未下载。",
+    "license": "仓库 MIT 指代码；变换后的数据压缩包未核实单独的再利用条款。原始 COCO 图像和标签各有条款，不能从代码许可推定。",
+    "url": "https://github.com/T-S-Liang/SDPose-OOD#-coco-ood-dataset",
+    "sources": [
+      "https://github.com/T-S-Liang/SDPose-OOD",
+      "https://arxiv.org/html/2509.24980v4#A1.SS5",
+      "https://arxiv.org/html/2509.24980v4#A5",
+      "https://huggingface.co/noahcao/sapiens-pose-coco/tree/main/sapiens_host/pose/person_detection_results",
+      "https://cocodataset.org/#termsofuse",
+      "https://github.com/jin-s13/COCO-WholeBody",
+      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+    ],
+    "notes": "不是新拍摄数据。可与目录里的 COCO Keypoints、COCO-WholeBody 一起用；Human-Art 则是独立构建的异域场景集合。素描可能移动几何，不参加量化；v4 在 Monet 和 Ukiyo-e 的 100 张样本上做人工重标核对，不代表所有图像几何完全不变。",
+    "verified_at": "2026-12-03",
+    "papers": [
+      {
+        "title": "SDPose: Exploiting Diffusion Priors for Out-of-Domain and Robust Pose Estimation",
+        "url": "https://arxiv.org/abs/2509.24980v4",
+        "year": 2027,
+        "venue": "WACV（官方录用；arXiv 首发 2025）"
+      }
+    ]
+  },
+  {
+    "id": "human-art",
+    "name": "Human-Art",
+    "year": 2023,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "结合真实和艺术场景的二维人体标注集，用于检测、关键点估计及跨域分析。",
+    "modalities": [
+      "RGB"
+    ],
+    "annotations": [
+      "21 个二维人体关键点（前 17 点与 COCO 兼容）",
+      "人体框",
+      "自接触标注",
+      "图像描述"
+    ],
+    "scale": "论文汇报 50,000 张、超过 123,000 人物实例、20 类场景（5 类自然、15 类人工），训练/验证/测试为 35K/5K/10K 张。",
+    "access": "作者仓库链接到非商业用途的申请表；未提交申请或下载。",
+    "license": "作者提供非商业用途申请，仓库 Apache-2.0 条款适用于代码，不能等同于图像或标注许可；逐图再利用应查明原来源条件。",
+    "url": "https://idea-research.github.io/HumanArt/",
+    "sources": [
+      "https://openaccess.thecvf.com/content/CVPR2023/html/Ju_Human-Art_A_Versatile_Human-Centric_Dataset_Bridging_Natural_and_Artificial_Scenes_CVPR_2023_paper.html",
+      "https://github.com/IDEA-Research/HumanArt",
+      "https://forms.gle/UVv1GiNJNQsE4qif7",
+      "https://arxiv.org/html/2509.24980v4#A1.SS4",
+      "https://arxiv.org/html/2509.24980v4#A3.T11",
+      "https://www.mdpi.com/2313-7673/11/11/779",
+      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+    ],
+    "notes": "含雕塑、渲染等三维表现形式不代表提供三维姿态真值；论文说明 Generated Image 类不做姿态标注。Liang 等 SDPose Body 的异域实验评估兼容 COCO 的 17 点，不是完整 21 点。不要将 COCO 的预计算检测框套到 Human-Art。 ADCCR 使用真值人体框，评估给定人框后的定位；不要与不同检测框、分辨率或关键点定义的评测做绝对排名。",
+    "verified_at": "2026-12-03",
+    "papers": [
+      {
+        "title": "Human-Art: A Versatile Human-Centric Dataset Bridging Natural and Artificial Scenes",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Ju_Human-Art_A_Versatile_Human-Centric_Dataset_Bridging_Natural_and_Artificial_Scenes_CVPR_2023_paper.html",
+        "venue": "CVPR 2023",
+        "year": 2023
+      },
+      {
+        "title": "SDPose: Exploiting Diffusion Priors for Out-of-Domain and Robust Pose Estimation",
+        "url": "https://arxiv.org/abs/2509.24980v4",
+        "year": 2027,
+        "venue": "WACV（官方录用；arXiv 首发 2025）"
+      },
+      {
+        "title": "ADCCR: Adaptive Description Composition and Coarse-to-Fine Refinement for Language-Guided Human Keypoint Localization",
+        "url": "https://www.mdpi.com/2313-7673/11/11/779",
+        "year": 2026,
+        "venue": "Biomimetics（下游评测）"
+      }
+    ]
+  },
+  {
+    "id": "famos",
+    "name": "FaMoS",
+    "year": 2023,
+    "category": "Head",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "动态多视角头部扫描及统一拓扑头部网格，用于头部重建与头姿评测。",
+    "modalities": [
+      "RGB",
+      "Multi-view",
+      "3D Scan"
+    ],
+    "annotations": [
+      "FLAME 拓扑三维注册网格",
+      "多视角相机标定"
+    ],
+    "scale": "MPI 项目页约列 60 万个注册网格、95 人，每人 28 个动作序列、60 fps；原 CVPR 2023 论文与补充材料报告采集 93 人。两处口径差异未获解释。",
+    "access": "从 MPI 项目页进入下载，需登录并接受数据条款；未获取归档。",
+    "license": "按 MPI 单独发布的访问与使用条款；不镜像网格或影像。",
+    "url": "https://tempeh.is.tue.mpg.de/#famos-dataset",
+    "sources": [
+      "https://tempeh.is.tue.mpg.de/#famos-dataset",
+      "https://openaccess.thecvf.com/content/CVPR2023/html/Bolkart_Instant_Multi-View_Head_Capture_Through_Learnable_Registration_CVPR_2023_paper.html",
+      "https://openaccess.thecvf.com/content/CVPR2023/supplemental/Bolkart_Instant_Multi-View_Head_CVPR_2023_supplemental.pdf#page=3",
+      "https://arxiv.org/html/2611.03283v1#S4",
+      "https://github.com/VasilikiVas/ReVA-HPE/blob/main/protocols/famos_188_query_keys.csv",
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=reva-hpe"
+    ],
+    "notes": "ReVA-HPE 的派生评测并非全库：作者清单限定相机 0 的 188 个查询、10 人、15 个注册 ID（左右 140、上下 48）。6DoF 参考来自注册网格的刚性 Procrustes 对齐，不是独立动捕。默认首帧的旋转 MAE 3.78°、平均每轴平移 MAE 29.13 mm；用真值角度筛近正面注册帧的 2.47°／22.61 mm 只覆盖 84.57%，不可等同默认结果。",
+    "papers": [
+      {
+        "title": "Instant Multi-View Head Capture Through Learnable Registration",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Bolkart_Instant_Multi-View_Head_Capture_Through_Learnable_Registration_CVPR_2023_paper.html",
+        "year": 2023,
+        "venue": "CVPR"
+      },
+      {
+        "title": "ReVA-HPE: Relative 6DoF Head Pose Estimation with Synthetic Pose Supervision and Personalized Virtual Anchors",
+        "url": "https://arxiv.org/html/2611.03283v1#S4",
+        "year": 2026,
+        "venue": "arXiv（下游评测）"
+      }
+    ],
+    "verified_at": "2026-12-03"
   }
 ]
