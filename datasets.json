@@ -420,10 +420,11 @@
       "https://oakink.net/v2/",
       "https://openaccess.thecvf.com/content/CVPR2024/papers/Zhan_OAKINK2_A_Dataset_of_Bimanual_Hands-Object_Manipulation_in_Complex_Task_CVPR_2024_paper.pdf",
       "https://arxiv.org/html/2611.31812v1#S4",
-      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=horcrux"
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=horcrux",
+      "https://openaccess.thecvf.com/content/CVPR2024/supplemental/Zhan_OAKINK2_A_Dataset_CVPR_2024_supplemental.pdf"
     ],
-    "notes": "官方注明预览版标注可能继续改变，实验须固定版本。 下游 HORCRUX 表 2 采用论文自定的序列级划分，在同一 OakInk2 测试中，仅在 OakInk2 训练的 MRRPE 为 43.35 mm，仅用 H2O 训练后迁移为 66.29 mm；不与两库混合训练行混用。",
-    "verified_at": "2026-11-26",
+    "notes": "官方注明预览版标注可能继续改变，实验须固定版本。 下游 HORCRUX 表 2 采用论文自定的序列级划分，在同一 OakInk2 测试中，仅在 OakInk2 训练的 MRRPE 为 43.35 mm，仅用 H2O 训练后迁移为 66.29 mm；不与两库混合训练行混用。 CVPR 补充材料的手网格估计按序列划分，训练／验证／测试约 70%／5%／25%；与 HORCRUX 下游自定义的序列划分区分。",
+    "verified_at": "2026-12-02",
     "images": [
       {
         "kind": "page-screenshot",
@@ -1704,10 +1705,11 @@
     "url": "https://github.com/jeffffffli/CrowdPose",
     "sources": [
       "https://github.com/jeffffffli/CrowdPose",
-      "https://arxiv.org/html/1812.00324v2#S4"
+      "https://arxiv.org/html/1812.00324v2#S4",
+      "https://openaccess.thecvf.com/content_CVPR_2019/papers/Li_CrowdPose_Efficient_Crowded_Scenes_Pose_Estimation_and_a_New_Benchmark_CVPR_2019_paper.pdf"
     ],
-    "notes": "2019 为 CVPR 正式论文年；预印本 2018。 图像来自 COCO、MPII 和 AI Challenger 并重新标注。混合这些数据训练时应检查样本重合；这不表示某个分割已证实泄漏。",
-    "verified_at": "2026-11-26",
+    "notes": "2019 为 CVPR 正式论文年；预印本 2018。 图像来自 COCO、MPII 和 AI Challenger 并重新标注。混合这些数据训练时应检查样本重合；这不表示某个分割已证实泄漏。 比较 Easy 和 Medium AP 时应注明评测器版本及实际阈值，而不是只写难度类别；不要把来自上游训练集的样本当成独立评测。",
+    "verified_at": "2026-12-02",
     "papers": [
       {
         "title": "CrowdPose: Efficient Crowded Scenes Pose Estimation and a New Benchmark",
@@ -3606,8 +3608,8 @@
       "https://github.com/GibranBenitez/VERA-Hand#quick-start",
       "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
     ],
-    "notes": "基于 IPN Hand；按帧及左右手连接公开标签，10,685 个实例有模糊度标签（99.95%）。WiLoR 检测 F1 为 0.978、Pose-F1 为 0.407，RTMW-wb 分别为 0.932、0.477。后者还要求定位达标；不与 3D MPJPE 横比。",
-    "verified_at": "2026-12-01",
+    "notes": "基于 IPN Hand；按帧及左右手连接公开标签，10,685 个实例有模糊度标签（99.95%）。WiLoR 检测 F1 为 0.978、Pose-F1 为 0.407，RTMW-wb 分别为 0.932、0.477。后者还要求定位达标；不与 3D MPJPE 横比。 按模糊度做分层比较时，各方法应使用相同的有标签手实例，避免把缺失标签误记为清晰。",
+    "verified_at": "2026-12-02",
     "papers": [
       {
         "title": "VERA-Hand: A Verified Multidimensional Benchmark for 2D Hand Pose Estimation in Third-Person Dynamic Gesture Videos",
@@ -3690,6 +3692,120 @@
         "url": "https://pum.umontreal.ca/catalogue/proceedings_igs_2025",
         "year": 2026,
         "venue": "IGS 2025 扩展摘要（2026 出版）"
+      }
+    ]
+  },
+  {
+    "id": "facescape",
+    "name": "FaceScape",
+    "year": 2020,
+    "category": "Head",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "带纹理、高精度的三维人脸扫描，覆盖多种表情。",
+    "modalities": [
+      "3D Scan",
+      "Texture"
+    ],
+    "annotations": [
+      "三维面网格",
+      "纹理",
+      "表情类别"
+    ],
+    "scale": "CVPR 2020 原论文报告 938 人、每人 20 种表情，共 18,760 个带纹理模型。",
+    "access": "从作者项目页查看各版本和申请方式；未下载归档。",
+    "license": "按作者单独发布的数据许可；不转存图像或网格。",
+    "url": "https://nju-3dv.github.io/projects/FaceScape/",
+    "sources": [
+      "https://nju-3dv.github.io/projects/FaceScape/",
+      "https://openaccess.thecvf.com/content_CVPR_2020/html/Yang_FaceScape_A_Large-Scale_High_Quality_3D_Face_Dataset_and_Detailed_CVPR_2020_paper.html",
+      "https://nju-3dv.github.io/projects/FaceScape/static/license/LicenseAgreement_FaceScape.pdf"
+    ],
+    "notes": "原论文采集规模不等于任一下载包或下游实验使用的样本数；同一受试者的表情样本不应在跨人评测中拆到不同集合。",
+    "verified_at": "2026-12-02",
+    "papers": [
+      {
+        "title": "FaceScape: A Large-Scale High Quality 3D Face Dataset and Detailed Riggable 3D Face Prediction",
+        "url": "https://openaccess.thecvf.com/content_CVPR_2020/html/Yang_FaceScape_A_Large-Scale_High_Quality_3D_Face_Dataset_and_Detailed_CVPR_2020_paper.html",
+        "year": 2020,
+        "venue": "CVPR"
+      }
+    ]
+  },
+  {
+    "id": "headspace",
+    "name": "Headspace",
+    "year": 2018,
+    "category": "Head",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "带纹理的全头三维扫描与面部关键点坐标。",
+    "modalities": [
+      "3D Scan",
+      "Texture"
+    ],
+    "annotations": [
+      "OBJ 网格",
+      "纹理（部分受试者）",
+      "算法提取的 3D 面部关键点"
+    ],
+    "scale": "1,518 人；用于训练作者三维变形头模的是其中 1,212 人。",
+    "access": "大学数据登记页提供下载指引；未验证数据包。",
+    "license": "按照 York 官方用户协议，限非商业大学研究。",
+    "url": "https://pure.york.ac.uk/portal/en/datasets/the-headspace-dataset/",
+    "sources": [
+      "https://pure.york.ac.uk/portal/en/datasets/the-headspace-dataset/",
+      "https://pure.york.ac.uk/portal/en/publications/symmetric-shape-morphing-for-3d-face-and-head-modelling/",
+      "https://www-users.york.ac.uk/~np7/research/Headspace/"
+    ],
+    "notes": "紧身帽用于减少发型影响。原始 landmarks.txt 的坐标由算法提取，不能当作独立手工真值。比较论文时应注明所用发布版本与选样规则。",
+    "verified_at": "2026-12-02",
+    "papers": [
+      {
+        "title": "Symmetric Shape Morphing for 3D Face and Head Modelling",
+        "url": "https://pure.york.ac.uk/portal/en/publications/symmetric-shape-morphing-for-3d-face-and-head-modelling/",
+        "year": 2018,
+        "venue": "IEEE FG"
+      }
+    ]
+  },
+  {
+    "id": "assemblyhands",
+    "name": "AssemblyHands",
+    "year": 2023,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "以 Assembly101 为基础，为玩具装拆视频提供同步第一、第三视角手姿标注。",
+    "modalities": [
+      "RGB",
+      "Multi-view"
+    ],
+    "annotations": [
+      "每手 21 个三维关节",
+      "左右手",
+      "相机标定"
+    ],
+    "scale": "作者报告约 300 万张带标注视角图像，其中约 49 万张来自第一视角。",
+    "access": "按项目页与工具仓库指引获取标注及图像；未下载归档。",
+    "license": "作者标注发布页标示 CC BY-NC 4.0；核对底层素材的适用条款。",
+    "url": "https://assemblyhands.github.io/",
+    "sources": [
+      "https://assemblyhands.github.io/",
+      "https://openaccess.thecvf.com/content/CVPR2023/html/Ohkawa_AssemblyHands_Towards_Egocentric_Activity_Understanding_via_3D_Hand_Pose_Estimation_CVPR_2023_paper.html",
+      "https://github.com/facebookresearch/assemblyhands-toolkit"
+    ],
+    "notes": "标注通过少量人工样本训练多视角融合、迭代细化模型生成。论文所报 4.20 mm 是标注模型误差，不是单视角姿态基线分数。不要与后续 AssemblyHands-X 混为同一版本。",
+    "verified_at": "2026-12-02",
+    "papers": [
+      {
+        "title": "AssemblyHands: Towards Egocentric Activity Understanding via 3D Hand Pose Estimation",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Ohkawa_AssemblyHands_Towards_Egocentric_Activity_Understanding_via_3D_Hand_Pose_Estimation_CVPR_2023_paper.html",
+        "year": 2023,
+        "venue": "CVPR"
       }
     ]
   }
