@@ -69,7 +69,11 @@
     "url": "https://vision.ist.i.kyoto-u.ac.jp/research/reach/",
     "sources": [
       "https://vision.ist.i.kyoto-u.ac.jp/research/reach/",
-      "https://arxiv.org/html/2605.22231v1"
+      "https://arxiv.org/html/2605.22231v1",
+      {
+        "label": "关联论文 · REACH",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=reach"
+      }
     ],
     "notes": "目录年份按 FG 2026 论文。标注由胸前视图检测/估计与多视角几何形成，不应等同全量人工测量真值；论文用 100 帧人工标注验证。胸前相机主要覆盖身体前方可见的手，存在视野限制。模型推理不依赖胸前相机。",
     "verified_at": "2026-11-18",
@@ -1181,7 +1185,11 @@
       "https://github.com/NVlabs/dex-ycb-toolkit/blob/master/dex_ycb_toolkit/dex_ycb.py",
       "https://arxiv.org/html/2611.31812v1#S4",
       "https://arxiv.org/html/2603.19013v4#S4",
-      "https://doi.org/10.1007/978-3-032-37324-3_37"
+      "https://doi.org/10.1007/978-3-032-37324-3_37",
+      {
+        "label": "下游评测论文 · GenHOI",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=genhoi"
+      }
     ],
     "notes": "区分各评测划分和 MANO 外部模型许可。 HaNDF 的单图下游表 2 给各方法真值物体几何；AlignSDF 的手部 MPJPE 17.19→16.97 mm。该数字衡量已知物体条件下的手部修正，不是预测物体重建的成绩。 S0 默认按序列（训练／验证／测试 800／40／160），训练涵盖全部 10 人，非未见人物测试。S1 按人物（7／1／2），S2 按相机（6／1／1），S3 按被抓握物体（15／2／3）；S3 的测试物体仍可能在训练图像中静置出现。HORCRUX 另一实验使用 S0 的抓握帧，报告 MJE 10.12 mm、PA-MJE 4.95 mm，物体用网格条件；不与已知物体条件下的 HaNDF 作直接排名。 GenHOI 的 S3 交互帧实验在三个被抓握留出物体上报告物体 ADD-0.5D AUC 89.34%（UniHOPE 43.06%）；手关节 MJE 为 13.67 和 13.31 mm，不能把物体增益写成手部改善。",
     "verified_at": "2026-12-03",
@@ -3554,7 +3562,11 @@
       "https://arxiv.org/abs/2611.27101v1",
       "https://arxiv.org/html/2611.27101v1#S5.T2",
       "https://github.com/monk1337/EgoSurgHands#known-fixes",
-      "https://neurips.cc/virtual/2026/poster/139540"
+      "https://neurips.cc/virtual/2026/poster/139540",
+      {
+        "label": "关联论文 · EgoSurgHands",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egosurghands"
+      }
     ],
     "notes": "常规划分按录制分离而非佩戴者分离；另有留一佩戴者协议。评测标签仍源自人工核验的 Aria MPS，独立比较只覆盖另采的 500 帧。每手标注 21 点，评测取 20 个可比点。表 2 的 WiLoR 零样本 PA-MPJPE 为 25.34 mm；旧适配器曾重复重排关节，其 36.98 mm 不作比较。模拟训练结果不外推到临床。",
     "verified_at": "2026-11-30",
@@ -3593,7 +3605,11 @@
       "https://hanlingzhan.github.io/DimHand/",
       "https://doi.org/10.1145/3767308.3835262",
       "https://2026.acmmm.org/site/technical-programme.html",
-      "https://hanlingzhan.github.io/DimHand/supp.pdf"
+      "https://hanlingzhan.github.io/DimHand/supp.pdf",
+      {
+        "label": "关联论文 · DimHand",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dimhand"
+      }
     ],
     "notes": "多视角深度用于拟合标签，不是独立标记动捕。同步多视角不是独立时间样本。DimNet 从低光 RGB 估计姿态；补充材料的比较以成功检出手为前提。",
     "verified_at": "2026-12-01",
@@ -3631,7 +3647,11 @@
       "https://gibranbenitez.github.io/VERA_Hand/",
       "https://arxiv.org/abs/2610.32517",
       "https://github.com/GibranBenitez/VERA-Hand#quick-start",
-      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers",
+      {
+        "label": "关联论文 · VERA-Hand",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=vera-hand"
+      }
     ],
     "notes": "基于 IPN Hand；按帧及左右手连接公开标签，10,685 个实例有模糊度标签（99.95%）。WiLoR 检测 F1 为 0.978、Pose-F1 为 0.407，RTMW-wb 分别为 0.932、0.477。后者还要求定位达标；不与 3D MPJPE 横比。 按模糊度做分层比较时，各方法应使用相同的有标签手实例，避免把缺失标签误记为清晰。",
     "verified_at": "2026-12-02",
@@ -3671,7 +3691,11 @@
       "https://github.com/aelvyr/ORPose",
       "https://doi.org/10.1007/s11548-026-03610-6",
       "https://arxiv.org/html/2601.15918v1",
-      "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=egosurghands"
+      "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=egosurghands",
+      {
+        "label": "关联论文 · ORPose",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=orpose"
+      }
     ],
     "notes": "每段每相机标 10 个关键时间步。定量评测限于单人 L0–L2，虽有多人录制，不能外推。与 EgoSurgHands 第一视角不同；不要直接比较误差。",
     "verified_at": "2026-12-01",
@@ -3861,7 +3885,11 @@
       "https://huggingface.co/noahcao/sapiens-pose-coco/tree/main/sapiens_host/pose/person_detection_results",
       "https://cocodataset.org/#termsofuse",
       "https://github.com/jin-s13/COCO-WholeBody",
-      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers",
+      {
+        "label": "下游评测论文 · SDPose",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=sdpose-ood-liang"
+      }
     ],
     "notes": "不是新拍摄数据。可与目录里的 COCO Keypoints、COCO-WholeBody 一起用；Human-Art 则是独立构建的异域场景集合。素描可能移动几何，不参加量化；v4 在 Monet 和 Ukiyo-e 的 100 张样本上做人工重标核对，不代表所有图像几何完全不变。",
     "verified_at": "2026-12-03",
@@ -3903,7 +3931,15 @@
       "https://arxiv.org/html/2509.24980v4#A1.SS4",
       "https://arxiv.org/html/2509.24980v4#A3.T11",
       "https://www.mdpi.com/2313-7673/11/11/779",
-      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers",
+      {
+        "label": "下游评测论文 · SDPose",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=sdpose-ood-liang"
+      },
+      {
+        "label": "下游评测论文 · ADCCR",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=adccr"
+      }
     ],
     "notes": "含雕塑、渲染等三维表现形式不代表提供三维姿态真值；论文说明 Generated Image 类不做姿态标注。Liang 等 SDPose Body 的异域实验评估兼容 COCO 的 17 点，不是完整 21 点。不要将 COCO 的预计算检测框套到 Human-Art。 ADCCR 使用真值人体框，评估给定人框后的定位；不要与不同检测框、分辨率或关键点定义的评测做绝对排名。",
     "verified_at": "2026-12-03",
@@ -4065,5 +4101,50 @@
       }
     ],
     "verified_at": "2026-12-04"
+  },
+  {
+    "id": "ehle",
+    "name": "EHLE · Ego Hands’ Last Exam",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "第一视角双目手部评测集，考察佩戴者手漏检、旁观者混淆、左右身份和遮挡等难例。",
+    "modalities": [
+      "RGB",
+      "Stereo",
+      "Egocentric",
+      "Video"
+    ],
+    "annotations": [
+      "手部框、佩戴者归属、左右身份",
+      "审核的佩戴者 21 点 2D 关键点",
+      "相机内参与双目几何"
+    ],
+    "scale": "3,600 个 5 秒双目片段，来自 1,078 个会话；每段每视角 101 个复核帧。论文关键点子集含 2,080 个片段、77,391 个合格参考手帧。",
+    "access": "官方数据卡与仓库提供标注、标定、评测器和外部基线预测包索引。文档估计标注约 0.3 GiB、基线约 3 GiB、完整双目视频约 34 GiB；未下载包体或实跑。单测试集，非训练/开发划分。",
+    "license": "数据卡标注 CC BY-NC 4.0，Xperience-10M 来源片段另受原始条款约束；评测代码 Apache-2.0 与论文 CC BY-NC-SA 4.0 分开。",
+    "url": "https://huggingface.co/datasets/ropedia-ai/EHLE",
+    "sources": [
+      "https://huggingface.co/datasets/ropedia-ai/EHLE",
+      "https://github.com/Ropedia/EHLE/blob/ecf623647101d5fc694c3fa4895da0f781d83fea/docs/data.md",
+      "https://github.com/Ropedia/EHLE/tree/ecf623647101d5fc694c3fa4895da0f781d83fea/reproduce",
+      "https://arxiv.org/html/2612.05796v1#S6",
+      {
+        "label": "Xpose 论文详情 · EHLE",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ehle"
+      }
+    ],
+    "notes": "13 个可重叠难例条件另有干净与随机样本。未复核插值帧不评分；三角化 3D 手中心仅是派生参考，不是原生三维关节真值。论文 77,391 与发布评分器 77,389 手帧分开看。",
+    "papers": [
+      {
+        "title": "Ego Hands’ Last Exam",
+        "url": "https://arxiv.org/abs/2612.05796v1",
+        "venue": "arXiv（预印本）",
+        "year": 2026
+      }
+    ],
+    "verified_at": "2026-12-05"
   }
 ]
