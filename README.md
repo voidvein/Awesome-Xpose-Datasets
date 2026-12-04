@@ -4,7 +4,12 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
-## 最近更新 · 2026-12-03（UTC+8）
+## 最近更新 · 2026-12-04（UTC+8）
+
+- 新增 [PRISM](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=prism) · [EgoHumans](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=egohumans)，共 90 个。
+- 补充 CrowdPose 与 OCHuman 的 PGVL 检测框和骨架评测口径。
+
+### 2026-12-03
 
 - 新增 [COCO-OOD](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-ood) · [Human-Art](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human-art) · [FaMoS](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=famos)，共 88 个。
 - 补充 CrowdPose 分档阈值与 DexYCB 下游评测，并为 AssemblyHands 添加论文库入口。

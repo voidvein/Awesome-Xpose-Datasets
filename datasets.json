@@ -1715,16 +1715,24 @@
       "https://github.com/jeffffffli/CrowdPose",
       "https://arxiv.org/html/1812.00324v2#S4",
       "https://openaccess.thecvf.com/content_CVPR_2019/papers/Li_CrowdPose_Efficient_Crowded_Scenes_Pose_Estimation_and_a_New_Benchmark_CVPR_2019_paper.pdf",
-      "https://github.com/jeffffffli/CrowdPose/blob/86fe5e11e570cad02d553db52ec72545578cd1c8/crowdpose-api/PythonAPI/crowdposetools/cocoeval.py#L541"
+      "https://github.com/jeffffffli/CrowdPose/blob/86fe5e11e570cad02d553db52ec72545578cd1c8/crowdpose-api/PythonAPI/crowdposetools/cocoeval.py#L541",
+      "https://doi.org/10.1016/j.patcog.2026.113547",
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pgvl"
     ],
-    "notes": "2019 为 CVPR 正式论文年；预印本 2018。 图像来自 COCO、MPII 和 AI Challenger 并重新标注。混合这些数据训练时应检查样本重合；这不表示某个分割已证实泄漏。 CVPR 2019 §5.2 的分档阈值为 0.1／0.8；作者发布的评测器（86fe5e1）实际使用 0.2／0.8。Crowd Index 在 [0.1, 0.2) 的图像按论文口径为 Medium、按该代码为 Easy；比较分档 AP 请注明评测器版本和阈值。",
-    "verified_at": "2026-12-03",
+    "notes": "2019 为 CVPR 正式论文年；预印本 2018。 图像来自 COCO、MPII 和 AI Challenger 并重新标注。混合这些数据训练时应检查样本重合；这不表示某个分割已证实泄漏。 CVPR 2019 §5.2 的分档阈值为 0.1／0.8；作者发布的评测器（86fe5e1）实际使用 0.2／0.8。Crowd Index 在 [0.1, 0.2) 的图像按论文口径为 Medium、按该代码为 Easy；比较分档 AP 请注明评测器版本和阈值。 PGVL 报告 CrowdPose 测试 68.2 AP（14 点，检测人框）；不同于 OCHuman 验证真值框协议。",
+    "verified_at": "2026-12-04",
     "papers": [
       {
         "title": "CrowdPose: Efficient Crowded Scenes Pose Estimation and a New Benchmark",
         "url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Li_CrowdPose_Efficient_Crowded_Scenes_Pose_Estimation_and_a_New_Benchmark_CVPR_2019_paper.html",
         "venue": "CVPR",
         "year": 2019
+      },
+      {
+        "title": "Parse Graph-Based Visual-Language Interaction for Human Pose Estimation",
+        "url": "https://doi.org/10.1016/j.patcog.2026.113547",
+        "venue": "Pattern Recognition（下游评测）",
+        "year": 2026
       }
     ]
   },
@@ -1788,10 +1796,12 @@
       "https://github.com/liruilong940607/OCHumanApi",
       "https://huggingface.co/datasets/vrg-prague/OCHuman-Pose",
       "https://huggingface.co/datasets/vrg-prague/OCHuman-Pose/tree/main",
-      "https://mirapurkrabek.github.io/BBox-Mask-Pose/static/pdfs/IJCV26-BBoxMaskPose-v2.pdf#page=15"
+      "https://mirapurkrabek.github.io/BBox-Mask-Pose/static/pdfs/IJCV26-BBoxMaskPose-v2.pdf#page=15",
+      "https://doi.org/10.1016/j.patcog.2026.113547",
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pgvl"
     ],
-    "notes": "应区分完整资源与论文比较使用的交集子集。 OCHuman-Pose 只补 COCO 格式 17 点关键点，不增加图像、框或掩码，使用既有框；非常小的背景人物仍可能未标。BMPv2 作者稿表 9：同一标注版本内比较掩码提示，SAM 3D Body 在原标注用 BMPv2/RTMDet-L 得 54.8/40.0 AP，在新标注为 85.2/69.5；这是 3D 关节重投影的二维 AP，不是三维精度。",
-    "verified_at": "2026-11-25",
+    "notes": "应区分完整资源与论文比较使用的交集子集。 OCHuman-Pose 只补 COCO 格式 17 点关键点，不增加图像、框或掩码，使用既有框；非常小的背景人物仍可能未标。BMPv2 作者稿表 9：同一标注版本内比较掩码提示，SAM 3D Body 在原标注用 BMPv2/RTMDet-L 得 54.8/40.0 AP，在新标注为 85.2/69.5；这是 3D 关节重投影的二维 AP，不是三维精度。 PGVL 报告 COCO 训练后 OCHuman 验证 62.8 AP（17 点，真值人框）；与 CrowdPose 的 14 点检测框测试不可直接比较。",
+    "verified_at": "2026-12-04",
     "papers": [
       {
         "title": "Pose2Seg: Detection Free Human Instance Segmentation",
@@ -1803,6 +1813,12 @@
         "title": "BBoxMaskPose v2: Expanding Mutual Conditioning to 3D",
         "url": "https://doi.org/10.1007/s11263-026-03113-6",
         "venue": "IJCV",
+        "year": 2026
+      },
+      {
+        "title": "Parse Graph-Based Visual-Language Interaction for Human Pose Estimation",
+        "url": "https://doi.org/10.1016/j.patcog.2026.113547",
+        "venue": "Pattern Recognition（下游评测）",
         "year": 2026
       }
     ]
@@ -3958,5 +3974,96 @@
       }
     ],
     "verified_at": "2026-12-03"
+  },
+  {
+    "id": "prism",
+    "name": "PRISM",
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "同步惯性、鞋垫压力和光学动捕拟合，用于全身运动及接触评测。",
+    "modalities": [
+      "IMU",
+      "Insole pressure",
+      "Optical motion capture",
+      "Head SLAM"
+    ],
+    "annotations": [
+      "SMPL 动作",
+      "身体 IMU",
+      "足底压力与接触",
+      "头部轨迹"
+    ],
+    "scale": "6 人、100 Hz、1,275 个 10 秒动作片段，约 3.5 小时；全库 8 枚身体 IMU、每足 16 个压力单元。",
+    "access": "官方仓库给出作者表单；未提交表单或下载。",
+    "license": "以作者提供的数据使用协议为准；不将代码许可等同数据许可。",
+    "url": "https://github.com/RyosukeHori/PRISM",
+    "sources": [
+      "https://github.com/RyosukeHori/PRISM",
+      "https://openaccess.thecvf.com/content/CVPR2026/html/Hori_Ground_Reaction_Inertial_Poser_Physics-based_Human_Motion_Capture_from_Sparse_CVPR_2026_paper.html",
+      "https://openaccess.thecvf.com/content/CVPR2026/papers/Hori_Ground_Reaction_Inertial_Poser_Physics-based_Human_Motion_Capture_from_Sparse_CVPR_2026_paper.pdf",
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=grip"
+    ],
+    "notes": "GRIP 模型用腕和脚上的 4 枚 IMU，跟数据采集的 8 枚不同。作者划分是按片段留出，六名受试者均在两侧，部分测试片段来自训练也使用过的录制；不是未见佩戴者或独立录制泛化。SMPL 由标记拟合，不是逐关节独立测量。",
+    "papers": [
+      {
+        "title": "Ground Reaction Inertial Poser: Physics-based Human Motion Capture from Sparse IMUs and Insole Pressure Sensors",
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Hori_Ground_Reaction_Inertial_Poser_Physics-based_Human_Motion_Capture_from_Sparse_CVPR_2026_paper.html",
+        "venue": "CVPR",
+        "year": 2026
+      }
+    ],
+    "verified_at": "2026-12-04"
+  },
+  {
+    "id": "egohumans",
+    "name": "EgoHumans",
+    "year": 2023,
+    "category": "Human",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "summary": "多人多视角穿戴与外部同步采集，提供人体姿态、跟踪身份及相机标定。",
+    "modalities": [
+      "Wearable RGB",
+      "Wearable grayscale",
+      "GoPro",
+      "Multi-view"
+    ],
+    "annotations": [
+      "2D/3D 关节",
+      "相机标定与位姿",
+      "人框与身份",
+      "参考人体网格"
+    ],
+    "scale": "7 条长录像、20 人、6 个地点；约 125k 穿戴 RGB、250k 灰度、446k GoPro 帧，流计数不可混作独立动作数。",
+    "access": "从项目页与作者仓库查看下载说明和数据需求；未下载归档。",
+    "license": "原数据条款需核对；作者代码许可证不等于数据许可。",
+    "url": "https://rawalkhirodkar.github.io/egohumans/",
+    "sources": [
+      "https://rawalkhirodkar.github.io/egohumans/",
+      "https://openaccess.thecvf.com/content/ICCV2023/html/Khirodkar_Ego-Humans_An_Ego-Centric_3D_Multi-Human_Benchmark_ICCV_2023_paper.html",
+      "https://github.com/rawalkhirodkar/egohumans",
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egom3"
+    ],
+    "notes": "EgoM³ 的 133 个短片及其中 34 个测试片不等于原库规模。外部同步视角可用于参考，不代表所有第一视角方法可在推理中访问它。",
+    "papers": [
+      {
+        "title": "Ego-Humans: An Ego-Centric 3D Multi-Human Benchmark",
+        "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Khirodkar_Ego-Humans_An_Ego-Centric_3D_Multi-Human_Benchmark_ICCV_2023_paper.html",
+        "venue": "ICCV",
+        "year": 2023
+      },
+      {
+        "title": "EgoM3: Multi-View Multi-Human Mesh Reconstruction from Egocentric Videos",
+        "url": "https://arxiv.org/abs/2611.38950",
+        "venue": "arXiv（下游评测）",
+        "year": 2026
+      }
+    ],
+    "verified_at": "2026-12-04"
   }
 ]
