@@ -4146,5 +4146,127 @@
       }
     ],
     "verified_at": "2026-12-05"
+  },
+  {
+    "id": "hi4d",
+    "name": "Hi4D",
+    "year": 2023,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "近距离双人交互的多视角与动态人体扫描基准，提供两个人体的配准网格和接触标注。",
+    "modalities": [
+      "RGB",
+      "Multi-view",
+      "3D Scan"
+    ],
+    "annotations": [
+      "每人 24 个 SMPL 三维关节与人体参数",
+      "实例网格与二维、三维实例分割",
+      "接触帧及 SMPL 顶点接触对应",
+      "8 路 RGB 相机标定"
+    ],
+    "scale": "20 对参与者，100 段，约 11,000 帧，其中超过 6,000 帧包含身体接触。",
+    "access": "从 ETH 官方入口用机构邮箱申请；数据档案未下载核验。",
+    "license": "ETH 数据条款仅限非商业学术研究，不允许再分发官网提供的数据、代码或模型。项目网页许可不等于数据许可。",
+    "url": "https://hi4d.ait.ethz.ch/",
+    "sources": [
+      "https://yifeiyin04.github.io/Hi4D/",
+      "https://github.com/yifeiyin04/Hi4D/blob/main/dataset.md",
+      "https://arxiv.org/html/2303.15380#S8.SS1"
+    ],
+    "notes": "论文表 3：MVPose 四→八视角，MPJPE 61.3→50.3 mm，接触距离 234.8→166.8 mm。用同一坐标系和固定人物匹配评估双人接触；接触标签是扫描配准得到的几何对应，不是测力结果，不能把低关节误差当作正确接触。",
+    "papers": [
+      {
+        "title": "Hi4D: 4D Instance Segmentation of Close Human Interaction",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yin_Hi4D_4D_Instance_Segmentation_of_Close_Human_Interaction_CVPR_2023_paper.html",
+        "venue": "CVPR",
+        "year": 2023
+      }
+    ],
+    "verified_at": "2026-12-06"
+  },
+  {
+    "id": "chi3d",
+    "name": "CHI3D",
+    "year": 2020,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "实验室多人接触数据，结合多视角 RGB、动捕与拟合人体网格；与同站的 FlickrCI3D 图像数据不同。",
+    "modalities": [
+      "RGB",
+      "Multi-view",
+      "MoCap"
+    ],
+    "annotations": [
+      "GHUM 及重定向的 SMPL-X",
+      "接触起止帧、单一标注时刻的区域及表面对应",
+      "相机参数"
+    ],
+    "scale": "631 段，训练 3 对、测试 2 对；采集 4 个视角，官方挑战测试每段仅提供 1 个视角。官网 2,524 是四视角图像与接触签名配对数。",
+    "access": "官方门户列出训练、测试下载入口与提交模板；未下载档案核验。",
+    "license": "IMAR 条款详见官网：限定非商业用途，不允许再分发；公开网页不等于图片再使用授权。",
+    "url": "https://ci3d.imar.ro/chi3d",
+    "sources": [
+      "https://ci3d.imar.ro/download",
+      "https://ci3d.imar.ro/legal"
+    ],
+    "notes": "每段两人参考来源不同：一人有 Vicon 动捕辅助，另一人的结果由多视角 RGB 与人体扫描拟合，属于伪参考。接触起止之间并非每一帧都有表面对应。用于连续跟踪时，应固定人物对应并单报漏检与身份切换。",
+    "papers": [
+      {
+        "title": "Three-Dimensional Reconstruction of Human Interactions",
+        "url": "https://openaccess.thecvf.com/content_CVPR_2020/html/Fieraru_Three-Dimensional_Reconstruction_of_Human_Interactions_CVPR_2020_paper.html",
+        "venue": "CVPR",
+        "year": 2020
+      },
+      {
+        "title": "Reconstructing Three-Dimensional Models of Interacting Humans",
+        "url": "https://doi.org/10.1109/TPAMI.2025.3601974",
+        "venue": "IEEE TPAMI（期刊扩展）",
+        "year": 2025
+      }
+    ],
+    "verified_at": "2026-12-06"
+  },
+  {
+    "id": "ast-face",
+    "name": "AST-Face",
+    "year": 2026,
+    "category": "Head",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "带统一拓扑的东亚人脸三维表情数据，可用于表情形变、对应关系和面部关键点研究。",
+    "modalities": [
+      "3D Scan",
+      "Mesh"
+    ],
+    "annotations": [
+      "84 个三维面部标志点",
+      "标准化人脸网格、相对中性表情的形变",
+      "基础表情及 FACS 动作单元"
+    ],
+    "scale": "论文报告 98 人，每人 16 个条件，共 1,568 份几何；中性、六类基本表情及九个动作单元条件。52 人对应的同步 RGB 与纹理网格属于受控子集。",
+    "access": "作者列出 OSF 公共衍生数据入口；全量档案未核验。已检查作者 GitHub 小样：4 个 OBJ 各 33,390 顶点、66,190 个同序面，4 份 TXT 各 84 行三列。",
+    "license": "未独立核实 OSF 数据许可或可再发布范围；不要将论文或处理代码许可套用于数据。",
+    "url": "https://osf.io/xk4f6/",
+    "sources": [
+      "https://www.nature.com/articles/s41597-026-07098-2",
+      "https://github.com/zhaopu99/AST-face",
+      "https://github.com/zhaopu99/AST-face/blob/02132155adda9fba6853f0c154cc33b57b31fed9/astface_demo.zip"
+    ],
+    "notes": "标志点由 Deep-MVLM 自动提取后人工检查，FACS 动作单元另行人工核验。标准化数据已对齐，适合比较表情形变，不等于真实头部朝向基准；用独立参考评估标志点准确度，并按受试者划分。",
+    "papers": [
+      {
+        "title": "A Topology Standardized 3D Facial Dataset with Emotion and Action Unit Diversity for East Asians",
+        "url": "https://www.nature.com/articles/s41597-026-07098-2",
+        "venue": "Scientific Data",
+        "year": 2026
+      }
+    ],
+    "verified_at": "2026-12-06"
   }
 ]

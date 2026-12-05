@@ -4,7 +4,11 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
-## 最近更新 · 2026-12-05（UTC+8）
+## 最近更新 · 2026-12-06（UTC+8）
+
+- 补录 [Hi4D](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hi4d)、[CHI3D](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=chi3d)、[AST-Face](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ast-face)，共 94 个。
+
+### 2026-12-05
 
 - 新增 [EHLE](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ehle)，共 91 个。为 8 个已有条目补充 9 个关联论文库入口。
 
