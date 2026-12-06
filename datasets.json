@@ -4174,15 +4174,25 @@
     "sources": [
       "https://yifeiyin04.github.io/Hi4D/",
       "https://github.com/yifeiyin04/Hi4D/blob/main/dataset.md",
-      "https://arxiv.org/html/2303.15380#S8.SS1"
+      "https://arxiv.org/html/2303.15380#S8.SS1",
+      {
+        "label": "下游评测 · CISyn-HMR",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cisyn-hmr"
+      }
     ],
-    "notes": "论文表 3：MVPose 四→八视角，MPJPE 61.3→50.3 mm，接触距离 234.8→166.8 mm。用同一坐标系和固定人物匹配评估双人接触；接触标签是扫描配准得到的几何对应，不是测力结果，不能把低关节误差当作正确接触。",
+    "notes": "论文表 3：MVPose 四→八视角，MPJPE 61.3→50.3 mm，接触距离 234.8→166.8 mm。用同一坐标系和固定人物匹配评估双人接触；接触标签是扫描配准得到的几何对应，不是测力结果，不能把低关节误差当作正确接触。 CISyn 附录 A10 在共同检测帧上报告图平面骨盆向量误差下降、平均互穿深度上升；漏检另计。",
     "papers": [
       {
         "title": "Hi4D: 4D Instance Segmentation of Close Human Interaction",
         "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yin_Hi4D_4D_Instance_Segmentation_of_Close_Human_Interaction_CVPR_2023_paper.html",
         "venue": "CVPR",
         "year": 2023
+      },
+      {
+        "title": "CISyn: Human Mesh Recovery in Close Interactions with Physics-Simulated Synthetic Data",
+        "url": "https://arxiv.org/abs/2611.18894v1",
+        "venue": "arXiv（下游评测）",
+        "year": 2026
       }
     ],
     "verified_at": "2026-12-06"
@@ -4212,9 +4222,13 @@
     "url": "https://ci3d.imar.ro/chi3d",
     "sources": [
       "https://ci3d.imar.ro/download",
-      "https://ci3d.imar.ro/legal"
+      "https://ci3d.imar.ro/legal",
+      {
+        "label": "下游评测 · CISyn-HMR",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cisyn-hmr"
+      }
     ],
-    "notes": "每段两人参考来源不同：一人有 Vicon 动捕辅助，另一人的结果由多视角 RGB 与人体扫描拟合，属于伪参考。接触起止之间并非每一帧都有表面对应。用于连续跟踪时，应固定人物对应并单报漏检与身份切换。",
+    "notes": "每段两人参考来源不同：一人有 Vicon 动捕辅助，另一人的结果由多视角 RGB 与人体扫描拟合，属于伪参考。接触起止之间并非每一帧都有表面对应。用于连续跟踪时，应固定人物对应并单报漏检与身份切换。 CISyn 使用公开训练片段的 16 倍时间降采样子集，不能与官方留出测试直接比较。",
     "papers": [
       {
         "title": "Three-Dimensional Reconstruction of Human Interactions",
@@ -4227,6 +4241,12 @@
         "url": "https://doi.org/10.1109/TPAMI.2025.3601974",
         "venue": "IEEE TPAMI（期刊扩展）",
         "year": 2025
+      },
+      {
+        "title": "CISyn: Human Mesh Recovery in Close Interactions with Physics-Simulated Synthetic Data",
+        "url": "https://arxiv.org/abs/2611.18894v1",
+        "venue": "arXiv（下游评测）",
+        "year": 2026
       }
     ],
     "verified_at": "2026-12-06"
@@ -4268,5 +4288,112 @@
       }
     ],
     "verified_at": "2026-12-06"
+  },
+  {
+    "id": "mm-fi",
+    "category": "Human",
+    "verified_at": "2026-12-07",
+    "name": "MM-Fi",
+    "year": 2023,
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "室内同步多模态人体感知基准，适合比较雷达、LiDAR、视觉和 WiFi 姿态输入。",
+    "modalities": [
+      "RGB",
+      "Depth",
+      "LiDAR",
+      "mmWave",
+      "WiFi"
+    ],
+    "annotations": [
+      "17 个三维人体关节；红外两视角通过 HRNet、三角化和细化得到",
+      "室内动作标签及同步传感序列"
+    ],
+    "scale": "1,080 段，超过 320,000 个同步帧，40 人；论文协议为 27 类动作（14 类日常、13 类康复）。",
+    "access": "官方项目提供入口，RGB 需另填申请表；未下载数据归档。",
+    "license": "官网标 CC BY-NC 4.0；各模态归档及另行申请条件未独立核验。",
+    "url": "https://ntu-aiot-lab.github.io/mm-fi",
+    "notes": "S1 随机分视频，S2 跨参与者，S3 跨环境。人工 2,700 帧检查针对二维重投影，不是独立三维动捕真值。EMDUL 使用共同 15 点重新映射，AWC 与之不共享推理输入或协议。",
+    "sources": [
+      "https://arxiv.org/html/2305.10345",
+      "https://github.com/ybhbingo/MMFi_dataset",
+      {
+        "label": "配套论文 · AWC",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=awc"
+      },
+      {
+        "label": "下游论文 · EMDUL",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=emdul"
+      }
+    ],
+    "papers": [
+      {
+        "title": "MM-Fi: Multi-Modal Non-Intrusive 4D Human Dataset for Versatile Wireless Sensing",
+        "url": "https://papers.nips.cc/paper_files/paper/2023/hash/3baf7a39d07e9f4f1e258a412df94521-Abstract-Datasets_and_Benchmarks.html",
+        "venue": "NeurIPS（Datasets and Benchmarks）",
+        "year": 2023
+      },
+      {
+        "title": "Towards Balanced Multi-Modal Learning in 3D Human Pose Estimation",
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Towards_Balanced_Multi-Modal_Learning_in_3D_Human_Pose_Estimation_CVPR_2026_paper.html",
+        "venue": "CVPR",
+        "year": 2026
+      },
+      {
+        "title": "Expanding mmWave Datasets for Human Pose Estimation with Unlabeled Data and LiDAR Datasets",
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Peng_Expanding_mmWave_Datasets_for_Human_Pose_Estimation_with_Unlabeled_Data_CVPR_2026_paper.html",
+        "venue": "CVPR",
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "id": "cropcoco",
+    "category": "Human",
+    "verified_at": "2026-12-07",
+    "name": "CropCOCO",
+    "year": 2025,
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "将 COCO val 2017 图像随机裁剪，用于评估画面边界内外的人体关键点。",
+    "modalities": [
+      "RGB"
+    ],
+    "annotations": [
+      "COCO 式人物框和二维人体关键点，包含裁剪后画面外的坐标"
+    ],
+    "scale": "4,114 张裁剪图像；作者明确说明仅作验证，自动预览器的 train 标签不代表提供训练划分。",
+    "access": "作者提供约 119 MB 的 ZIP 文件，附 Ex-OKS 评估器；档案未解包核验。",
+    "license": "作者托管卡标 GPL-3.0；原 COCO 图片与标注仍有各自条款，本目录仅链接。",
+    "url": "https://huggingface.co/datasets/vrg-prague/CropCOCO",
+    "notes": "真值人框、每模型分别调阈值时，ProbPose-s／ViTPose-s 的 Ex-mAP 为 73.9／66.5。Ex-OKS 的存在性指激活窗口内，不等于画面内或光学可见。",
+    "sources": [
+      {
+        "label": "作者文件列表",
+        "url": "https://huggingface.co/datasets/vrg-prague/CropCOCO/tree/4370aa9"
+      },
+      {
+        "label": "Ex-OKS 评估器",
+        "url": "https://github.com/MiraPurkrabek/exococotools"
+      },
+      {
+        "label": "COCO 原始条款",
+        "url": "https://cocodataset.org/dataset/termsofuse.htm"
+      },
+      {
+        "label": "ProbPose: A Probabilistic Approach to 2D Human Pose Estimation",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=probpose"
+      }
+    ],
+    "papers": [
+      {
+        "title": "ProbPose: A Probabilistic Approach to 2D Human Pose Estimation",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Purkrabek_ProbPose_A_Probabilistic_Approach_to_2D_Human_Pose_Estimation_CVPR_2025_paper.html",
+        "venue": "CVPR",
+        "year": 2025
+      }
+    ]
   }
 ]
