@@ -353,7 +353,19 @@
       "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=memhand",
       "https://doi.org/10.1145/3772318.3790384",
       "https://arxiv.org/abs/2611.34862v1",
-      "https://huggingface.co/datasets/bop-benchmark/refer"
+      "https://huggingface.co/datasets/bop-benchmark/refer",
+      {
+        "label": "CATCH · HOT3D 训练与同域评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=catch-hoi"
+      },
+      {
+        "label": "下游评测 · STIER",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=stier"
+      },
+      {
+        "label": "下游评测 · EgoForce（前臂引导）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egoforce-forearm-hand"
+      }
     ],
     "notes": "2024 首次公开，正式论文 CVPR 2025；不要把发布时间与论文年份混用。 下游 StableHand 在 244 个 150 帧测试片段上评估世界坐标双手重建，纳入检测失败但真值有效的手部帧。v2 表 1 的 W-MPJPE 为 57.83 mm（HaWoR 71.89 mm），世界坐标以首帧相机为锚、重力对齐，但不事后拟合对齐；只扣除逐帧腕部平移的是另一指标 WA-MPJPE。作者代码文档的 45.19 mm 是另行发布的增强版，不是原论文数字，也不代表原数据集榜单。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在双方均未见的 HOT3D 片段，W-MPJPE 从 46.76 降至 14.20 mm；不是全量测试集结果。 CHI 2026 的 ObHa 筛选 HOT3D 单手操作，给定物体初始位姿与手部轨迹，测试检出 65/68 次抓取；已检出抓取中成功检出 53/65 次释放。两类事件都成功的片段，抓取／释放的有符号时间误差中位数为 −99／−297 ms。该结果不覆盖双手交接；补充材料的具体时间区间文件未核验。 BOP-Refer 在验证和测试各使用 300 张 HOT3D 图像；验证框公开，测试真值由服务器保留。它只评测单帧文本指代物体定位，不提供连续跟踪或新手部标注。",
     "paper": "https://arxiv.org/abs/2411.19167",
@@ -492,7 +504,11 @@
       "https://arxiv.org/html/2611.32876v1#S4.SS3",
       "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=memhand",
       "https://arxiv.org/html/2601.19850v1#S4",
-      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egohandicl"
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egohandicl",
+      {
+        "label": "下游评测 · EgoForce（前臂引导）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egoforce-forearm-hand"
+      }
     ],
     "notes": "不能把渲染深度当作实测深度；使用前检查模型与数据各自条款。 下游 StableHand 的 P2 结果来自 s05 验证者的第一视角视频（34 段切成 155 个 150 帧片段），不是私有排行榜测试者 s03；s05 也排除在论文的多数据集质量网络预训练之外。v2 表 2 报告 W-MPJPE 124.59 mm（HMP-SLAM 166.21 mm）；双手均有效时的腕间相对误差 MRRPE 为 93.71 mm（HaWoR 112.36 mm）。增强版文档的 92.52 mm 另列，不能视为论文原方法或私榜成绩。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在 StableHand 世界坐标基准中，W-MPJPE 从 91.25 降至 39.05 mm，加速度误差从 3.31 升至 3.54。增强版用真值手形，MemHand 用预测手形。 EgoHandICL 表 1 的 P-MPJPE 5.5→4.0 mm 为论文通用设置，不计漏检；不要与完整基准的含漏检结果混用。",
     "verified_at": "2026-11-29",
@@ -564,7 +580,11 @@
     "url": "https://bedlam.is.tue.mpg.de/",
     "sources": [
       "https://bedlam.is.tue.mpg.de/",
-      "https://bedlam.is.tue.mpg.de/license.html"
+      "https://bedlam.is.tue.mpg.de/license.html",
+      {
+        "label": "下游评测 · MotionTTT",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=motionttt"
+      }
     ],
     "notes": "与 BEDLAM2.0 分开记录，不混用规模。",
     "verified_at": "2026-11-18",
@@ -617,7 +637,11 @@
     "sources": [
       "https://eth-ait.github.io/emdb/",
       "https://emdb.ait.ethz.ch/",
-      "https://github.com/eth-ait/emdb"
+      "https://github.com/eth-ait/emdb",
+      {
+        "label": "下游评测 · MotionTTT",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=motionttt"
+      }
     ],
     "notes": "ICCV 2023。适合研究单目三维人体恢复与全局轨迹估计。不要把网站的 CC BY-SA 许可或工具代码的 MIT 许可套用到原始数据集；规模不是独立身份或图像数量。",
     "verified_at": "2026-11-18",
@@ -1069,7 +1093,11 @@
       "https://openaccess.thecvf.com/content/CVPR2022/supplemental/Huang_Capturing_and_Inferring_CVPR_2022_supplemental.pdf",
       "https://arxiv.org/html/2206.09553v1#S5",
       "https://arxiv.org/html/2604.19923v2#S5",
-      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unicon3r"
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unicon3r",
+      {
+        "label": "COHERE4D · RICH 下游评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cohere4d"
+      }
     ],
     "notes": " CVPR 补充材料与后续 arXiv v1 的数据口径不同：后者 §5 为 142 段、约 57.7 万图、9 万网格。下游 UniCon3R 保留移动相机子集评估；表 3 相比仅并行输出接触的作者基线，顶点接触 F1 0.62→0.71，测地误差 20.68→14.98 cm。",
     "verified_at": "2026-11-26",
@@ -1367,7 +1395,15 @@
       "https://arxiv.org/html/2104.11181v2#S4",
       "https://github.com/taeinkwon/h2odataset#dataset-structure",
       "https://arxiv.org/html/2611.31812v1#S4",
-      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=horcrux"
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=horcrux",
+      {
+        "label": "CATCH · H2O 零样本物体重建（真值可见掩码）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=catch-hoi"
+      },
+      {
+        "label": "下游评测 · EgoForce（前臂引导）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egoforce-forearm-hand"
+      }
     ],
     "notes": "H2O 与 H₂O-3D 是两个数据集。 官方划分中人物 3 同时出现在训练和验证的不同片段，人物 4 仅测试。下游 HORCRUX 表 2 按 H2O 官方划分：仅在 H2O 训练的 MRRPE 为 28.03 mm，仅在 OakInk2 训练后迁移到同一 H2O 测试集为 84.21 mm。",
     "verified_at": "2026-11-26",
@@ -1955,7 +1991,11 @@
     "license": "数据许可未核实，请按官方条款使用",
     "url": "https://github.com/wywu/LAB",
     "sources": [
-      "https://github.com/wywu/LAB"
+      "https://github.com/wywu/LAB",
+      {
+        "label": "Unified Dynamic FLD · WFLW 关键点实验",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unified-dynamic-fld"
+      }
     ],
     "notes": "作者原 WFLW 独立网页本轮返回 404，使用仍可访问的作者仓库入口。",
     "verified_at": "2026-11-18",
@@ -2706,7 +2746,11 @@
     "license": "仅研究；官方禁止商用训练",
     "url": "https://ibug.doc.ic.ac.uk/resources/300-W/",
     "sources": [
-      "https://ibug.doc.ic.ac.uk/resources/300-W/"
+      "https://ibug.doc.ic.ac.uk/resources/300-W/",
+      {
+        "label": "Unified Dynamic FLD · 300-W 关键点实验",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unified-dynamic-fld"
+      }
     ],
     "notes": "不要混淆 600 张挑战测试集与常用 689 张组合测试协议。",
     "verified_at": "2026-11-18",
@@ -3769,7 +3813,11 @@
     "sources": [
       "https://nju-3dv.github.io/projects/FaceScape/",
       "https://openaccess.thecvf.com/content_CVPR_2020/html/Yang_FaceScape_A_Large-Scale_High_Quality_3D_Face_Dataset_and_Detailed_CVPR_2020_paper.html",
-      "https://nju-3dv.github.io/projects/FaceScape/static/license/LicenseAgreement_FaceScape.pdf"
+      "https://nju-3dv.github.io/projects/FaceScape/static/license/LicenseAgreement_FaceScape.pdf",
+      {
+        "label": "2S-SGCN · FaceScape 三维关键点评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=2s-sgcn"
+      }
     ],
     "notes": "原论文采集规模不等于任一下载包或下游实验使用的样本数；同一受试者的表情样本不应在跨人评测中拆到不同集合。",
     "verified_at": "2026-12-02",
@@ -3807,7 +3855,11 @@
     "sources": [
       "https://pure.york.ac.uk/portal/en/datasets/the-headspace-dataset/",
       "https://pure.york.ac.uk/portal/en/publications/symmetric-shape-morphing-for-3d-face-and-head-modelling/",
-      "https://www-users.york.ac.uk/~np7/research/Headspace/"
+      "https://www-users.york.ac.uk/~np7/research/Headspace/",
+      {
+        "label": "2S-SGCN · Headspace 三维关键点评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=2s-sgcn"
+      }
     ],
     "notes": "紧身帽用于减少发型影响。原始 landmarks.txt 的坐标由算法提取，不能当作独立手工真值。比较论文时应注明所用发布版本与选样规则。",
     "verified_at": "2026-12-02",
@@ -4178,6 +4230,10 @@
       {
         "label": "下游评测 · CISyn-HMR",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cisyn-hmr"
+      },
+      {
+        "label": "下游评测 · Multi-HMR 2",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=multi-hmr-2"
       }
     ],
     "notes": "论文表 3：MVPose 四→八视角，MPJPE 61.3→50.3 mm，接触距离 234.8→166.8 mm。用同一坐标系和固定人物匹配评估双人接触；接触标签是扫描配准得到的几何对应，不是测力结果，不能把低关节误差当作正确接触。 CISyn 附录 A10 在共同检测帧上报告图平面骨盆向量误差下降、平均互穿深度上升；漏检另计。",
@@ -4395,5 +4451,48 @@
         "year": 2025
       }
     ]
+  },
+  {
+    "id": "harmony4d",
+    "name": "Harmony4D",
+    "year": 2024,
+    "category": "Human",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "summary": "近距离双人交互的同步多视角视频基准，含人体关键点及通过多视角拟合的三维人体网格。",
+    "modalities": [
+      "RGB",
+      "Multi-view"
+    ],
+    "annotations": [
+      "二维关键点与多视角三角化三维关节",
+      "序列级拟合的 SMPL 网格",
+      "外部 GoPro 相机校准；部分序列附佩戴者视角"
+    ],
+    "scale": "208 段、24 位受试者、5 个场景，约 166 万张图像和 332 万个人体实例。人体实例数不等于独立视频帧数。",
+    "access": "作者项目页提供 Hugging Face 数据入口与仓库；未下载或核对完整归档。",
+    "license": "应从作者数据入口核查具体归档、标注和影像各自条款；代码或镜像许可不代表原始影像可转载。",
+    "url": "https://jyuntins.github.io/harmony4d/",
+    "notes": "论文中的 HMR2.0 对照使用真值框，微调后个人 PVE 131.00→59.14 mm；两行都没有共同场景 mP2S，不能据此判断双人相对位置或接触准确。参考网格来自多视角无标记拟合，划分含部分相同人物，不等于完全跨身份验证。",
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c20b843d0c6b1b40a8e6eb9a44e719c9-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://github.com/jyuntins/harmony4d",
+      "https://huggingface.co/datasets/Jyun-Ting/Harmony4D/tree/main",
+      {
+        "label": "下游评测 · SAM 3D Body",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=sam-3d-body"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Harmony4D: A Video Dataset for In-The-Wild Close Human Interactions",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c20b843d0c6b1b40a8e6eb9a44e719c9-Abstract-Datasets_and_Benchmarks_Track.html",
+        "venue": "NeurIPS（Datasets and Benchmarks）",
+        "year": 2024
+      }
+    ],
+    "verified_at": "2026-12-08"
   }
 ]
