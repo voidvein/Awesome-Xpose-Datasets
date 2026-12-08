@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2026-12-09（UTC+8）
+
+- 新增 [IMUPoser](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=imuposer)，共 98 项；补充 SHOW3D 的版本索引说明。
+
 ## 最近更新 · 2026-12-08（UTC+8）
 
 - 补录 [Harmony4D](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=harmony4d)，共 97 项；为 11 项已有数据集补充论文链接。
