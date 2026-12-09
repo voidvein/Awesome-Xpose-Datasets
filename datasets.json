@@ -1,5 +1,97 @@
 [
   {
+    "id": "wflw-v",
+    "name": "WFLW-V",
+    "year": 2023,
+    "category": "Head",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "面向二维人脸地标稳定性的 98 点短视频基准；与静态 WFLW 和 300-VW 分列。",
+    "modalities": [
+      "RGB video"
+    ],
+    "annotations": [
+      "98 点模型集成伪参考",
+      "精修人脸框与逐帧质量复核",
+      "easy / hard 切分索引"
+    ],
+    "scale": "1,000 段约五秒视频，简单与困难各 500 段；索引区间含 137,730 个请求帧，不代表实际可恢复帧数。",
+    "access": "作者发布范围清单与独立标注链接；需从原始链接取视频。未下载标注或验证视频可用性。",
+    "license": "作者报告建库时筛选 CC BY 视频；当前每段许可及标注再发布权限未核实，不镜像视频或预览。",
+    "url": "https://github.com/polo5/LDEQ_RwR#wflw-v",
+    "notes": "45 个模型集成生成参考，人工主要负责检查与剔除，不是逐点手标。困难划分依据集成分歧。QLOT 评估另用 150 段留出，CDVT 为逐帧 NME；两者不等于 RwR 全集。",
+    "sources": [
+      "https://github.com/polo5/LDEQ_RwR",
+      "https://openaccess.thecvf.com/content/CVPR2023/supplemental/Micaelli_Recurrence_Without_Recurrence_CVPR_2023_supplemental.pdf#page=2",
+      "https://github.com/polo5/LDEQ_RwR/tree/c9710751d1c20ca51fffd8d2dda6c6807c74f23b/datasets/WFLW_V",
+      {
+        "label": "Recurrence Without Recurrence: Stable Video Landmark Detection with Deep Equilibrium Models · 创始论文与 1,000 段协议",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ldeq-rwr"
+      },
+      {
+        "label": "QLOT: Queried Learned Optimization for Face Landmark Tracking · 150 段留出；另用视频训练",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=qlot"
+      },
+      {
+        "label": "Cascaded Dual Vision Transformer for Accurate Facial Landmark Detection · 静态训练；跨库逐帧 NME",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=head-cascaded-dual-vision-transformer-for-accurate-facial-landmark-detection-2025"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Recurrence Without Recurrence: Stable Video Landmark Detection with Deep Equilibrium Models",
+        "url": "https://doi.org/10.1109/CVPR52729.2023.02185",
+        "venue": "CVPR",
+        "year": 2023
+      }
+    ],
+    "verified_at": "2026-12-10"
+  },
+  {
+    "id": "onehand10k",
+    "name": "OneHand10K",
+    "year": 2019,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "用于单手 RGB 二维关节定位和手部轮廓分割的图像数据集。",
+    "modalities": [
+      "RGB image"
+    ],
+    "annotations": [
+      "21 个二维手部关键点",
+      "手部语义掩码；遮挡点有缺失标注"
+    ],
+    "scale": "常用作者划分为 10,000 张训练和 1,703 张测试图像。",
+    "access": "通过作者项目页按条件申请；未下载或验证文件。",
+    "license": "作者明确限非商业研究，未经许可不得向研究组外重新分发。站点不转载样例。",
+    "url": "https://www.yangangwang.com/papers/WANG-MCC-2018-10.html",
+    "notes": "NSRM 的阈值平均 PCK、重训真值掩码对照与原论文不是同一报告。复核时明确紧框尺度与可评分关节，勿把未标注点自动当作预测错误。",
+    "sources": [
+      "https://www.yangangwang.com/papers/WANG-MCC-2018-10.html",
+      "https://arxiv.org/pdf/2001.08869#page=6",
+      {
+        "label": "Mask-Pose Cascaded CNN for 2D Hand Pose Estimation From Single Color Images · 创始论文与掩码监督",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mask-pose-cascaded-cnn"
+      },
+      {
+        "label": "Nonparametric Structure Regularization Machine for 2D Hand Pose Estimation · 作者划分；多阈值 PCK",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=nsrm-hand"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Mask-Pose Cascaded CNN for 2D Hand Pose Estimation From Single Color Images",
+        "url": "https://doi.org/10.1109/TCSVT.2018.2879980",
+        "venue": "TCSVT",
+        "year": 2019
+      }
+    ],
+    "verified_at": "2026-12-10"
+  },
+  {
     "id": "imuposer",
     "name": "IMUPoser",
     "year": 2023,
@@ -1997,6 +2089,18 @@
       {
         "label": "Multi-HMR 2: Multi-Person Camera-Centric Human Detection, Mesh Recovery and Tracking · 表 1 人体网格恢复 · 区分预测与真值内参",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=multi-hmr-2"
+      },
+      {
+        "label": "Superman: Unifying Skeleton and Vision for Human Motion Perception and Generation · 仅骨架预测与补间迁移",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=superman-human-motion"
+      },
+      {
+        "label": "UniMotion: A Unified Framework for Motion-Text-Vision Understanding and Generation · 无目标库微调的视觉迁移",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unimotion-eccv2026"
+      },
+      {
+        "label": "FMPose3D: Monocular 3D Pose Estimation via Flow Matching · 附录 G 无目标库训练；图 11 使用 HRNet 检测点",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fmpose3d"
       }
     ],
     "notes": "下游协议：OA-Skeleton ST 用 OpenPose 置信度低于 0.3 标记缺失关节，在 3DPW 的 24 个测试视频上补全已知缺失位置，不是官方 3DPW 端到端姿态排行榜。以 IMU 辅助 SMPL 的可见关节三维参考为输入时，论文表 3 的缺失关节 MPJPE 为 79.1 mm，带运动学回退的插值为 92.8 mm；四个躯干基准关节不参与打分，人体坐标系不可构造时还有 7.4% 缺失关节帧被排除。改用 OpenPose → VideoPose3D 的三维输入时，针对提升器输出训练的变体和结构基线在表 8 的 PA-MPJPE 分别为 139.7 和 139.4 mm。注意两表的输入质量与对齐指标不同。 CADENCE 的同输入、14 个身体关节实验比较时序去抖前后：加速度误差 17.4→5.4 mm/s²、PA-MPJPE 41.9→40.2 mm；不评价手势或世界坐标精度。",
@@ -2241,7 +2345,11 @@
     "license": "待核实；公开可下载不等于可商用",
     "url": "https://vcai.mpi-inf.mpg.de/3dhp-dataset/",
     "sources": [
-      "https://vcai.mpi-inf.mpg.de/3dhp-dataset/"
+      "https://vcai.mpi-inf.mpg.de/3dhp-dataset/",
+      {
+        "label": "FMPose3D: Monocular 3D Pose Estimation via Flow Matching · 真值二维点的跨库评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fmpose3d"
+      }
     ],
     "notes": "官方记录 TS3/TS4/TS6 标注修订，使用时应记录版本。",
     "verified_at": "2026-11-18",
@@ -2669,7 +2777,19 @@
     "license": "待核实；公开可下载不等于可商用",
     "url": "https://vision.imar.ro/human3.6m/description.php",
     "sources": [
-      "https://vision.imar.ro/human3.6m/description.php"
+      "https://vision.imar.ro/human3.6m/description.php",
+      {
+        "label": "Superman: Unifying Skeleton and Vision for Human Motion Perception and Generation · 视频姿态与独立骨架运动评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=superman-human-motion"
+      },
+      {
+        "label": "UniMotion: A Unified Framework for Motion-Text-Vision Understanding and Generation · 单帧视觉到三维姿态",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unimotion-eccv2026"
+      },
+      {
+        "label": "FMPose3D: Monocular 3D Pose Estimation via Flow Matching · CPN 检测点的同域评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fmpose3d"
+      }
     ],
     "notes": "2014 为 TPAMI 卷期年；不把不同协议的 MPJPE 直接混比。",
     "verified_at": "2026-11-18",
