@@ -1,5 +1,146 @@
 [
   {
+    "id": "evrealhands",
+    "name": "EvRealHands",
+    "year": 2024,
+    "category": "Hand",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "summary": "单手多场景事件与 RGB 基准，正常、快动和室外分别有不同参考标注。",
+    "modalities": [
+      "Events",
+      "RGB",
+      "Multi-view"
+    ],
+    "annotations": [
+      "单手 21 点",
+      "室内多视角三角化与部分人工复核",
+      "快动作二维关键点、室外二维框"
+    ],
+    "scale": "102 段／10 位参与者；约 42.5 万张 RGB 帧。附录分场景近似合计约 5.85 万条三维标注，其中约 2.9 万条经人工核查或标注；快速动作约 800 条二维标注。",
+    "access": "作者 README 链接 Dropbox；只核对了落地页面，未核验档案内容。",
+    "license": "数据、影像和标注使用条款未核验；不镜像样本。",
+    "url": "https://github.com/AlanJiang98/EvHandPose/tree/d156bcaa2278924481a16af4b5e92b4500bba1f7",
+    "notes": "论文表 II 快速动作只算二维误差；正常随机场景计算三维误差。公开快动评分还要求 3d_joints 字段；应记录标注数、符合字段条件数和实得评分数，不能当成快动三维基准。",
+    "sources": [
+      "https://www.computer.org/csdl/journal/tp/2024/09/10478195/1VBA7ZT8V7q",
+      "https://arxiv.org/html/2303.02862#A2",
+      "https://github.com/AlanJiang98/EvHandPose/blob/d156bcaa2278924481a16af4b5e92b4500bba1f7/scripts/eval.py#L312-L339",
+      {
+        "label": "EvHandPose: Event-Based 3D Hand Pose Estimation With Sparse Supervision · 创始论文 · 正常 3D、快动作 2D",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=evhandpose"
+      },
+      {
+        "label": "Complementing Event Streams and RGB Frames for Hand Mesh Reconstruction · 双模态论文 · 独立划分及消融",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-complementing-event-streams-and-rgb-frames-for-hand-mesh-reconstruction"
+      }
+    ],
+    "papers": [
+      {
+        "title": "EvHandPose: Event-Based 3D Hand Pose Estimation With Sparse Supervision",
+        "url": "https://www.computer.org/csdl/journal/tp/2024/09/10478195/1VBA7ZT8V7q",
+        "venue": "TPAMI",
+        "year": 2024
+      },
+      {
+        "title": "Complementing Event Streams and RGB Frames for Hand Mesh Reconstruction",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Jiang_Complementing_Event_Streams_and_RGB_Frames_for_Hand_Mesh_Reconstruction_CVPR_2024_paper.html",
+        "venue": "CVPR",
+        "year": 2024
+      }
+    ],
+    "verified_at": "2026-12-11"
+  },
+  {
+    "id": "ev2hands-r",
+    "name": "Ev2Hands-R",
+    "year": 2024,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "固定单目事件相机下的真实双手交互基准，配同步 RGB 和外部多视角参考。",
+    "modalities": [
+      "Events",
+      "RGB",
+      "Multi-view"
+    ],
+    "annotations": [
+      "对齐的双手三维关节",
+      "同步 RGB 帧；MANO 参数由作者另列入口"
+    ],
+    "scale": "8 段／5 位参与者，约 20 分钟（正文与附录口径略有差异）；论文两人用于微调、三人用于评估。",
+    "access": "作者项目列出实拍事件、RGB 和 MANO 入口；未下载档案。",
+    "license": "数据条款未核验；不将代码和权重的 CC BY-NC 视为数据许可。",
+    "url": "https://4dqv.mpi-inf.mpg.de/Ev2Hands/",
+    "notes": "论文只在同步 RGB 时刻计算 R-AUC／RR-AUC；评分脚本可能为每个预测从多个参考中选取最高 RR-AUC。复现应核验参考来源与时间对应。",
+    "sources": [
+      "https://arxiv.org/html/2312.14157v1#S4",
+      "https://arxiv.org/html/2312.14157v1#S5",
+      "https://github.com/Chris10M/Ev2Hands",
+      {
+        "label": "3D Pose Estimation of Two Interacting Hands from a Monocular Event Camera · 实拍双手测试与微调",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ev2hands"
+      }
+    ],
+    "papers": [
+      {
+        "title": "3D Pose Estimation of Two Interacting Hands from a Monocular Event Camera",
+        "url": "https://4dqv.mpi-inf.mpg.de/Ev2Hands/",
+        "venue": "3DV",
+        "year": 2024
+      }
+    ],
+    "verified_at": "2026-12-11"
+  },
+  {
+    "id": "ev2hands-s",
+    "name": "Ev2Hands-S",
+    "year": 2024,
+    "category": "Hand",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "summary": "从 InterHand2.6M 插值与仿真得到的双手交互事件训练集。",
+    "modalities": [
+      "Simulated events",
+      "Rendered RGB"
+    ],
+    "annotations": [
+      "可投影的双手三维姿态",
+      "事件分割标签和对应合成 RGB"
+    ],
+    "scale": "作者报告约 3.12 亿个模拟事件，不是独立标注姿态或真实帧数。",
+    "access": "作者项目列出合成档案、代码和事件生成说明；未核验档案内容。",
+    "license": "合成档案及上游 InterHand2.6M 的适用条款应分别核对，不镜像。",
+    "url": "https://4dqv.mpi-inf.mpg.de/Ev2Hands/",
+    "notes": "这是合成域，不是实拍 Ev2Hands-R。公开微调模型面向实拍，作者不保证在合成数据上表现良好。",
+    "sources": [
+      "https://arxiv.org/html/2312.14157v1#S4",
+      "https://github.com/Chris10M/Ev2Hands",
+      {
+        "label": "3D Pose Estimation of Two Interacting Hands from a Monocular Event Camera · 上游姿态序列事件仿真",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ev2hands"
+      },
+      {
+        "label": "上游 InterHand2.6M · 用于事件仿真，不是实拍评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=interhand26m"
+      }
+    ],
+    "papers": [
+      {
+        "title": "3D Pose Estimation of Two Interacting Hands from a Monocular Event Camera",
+        "url": "https://4dqv.mpi-inf.mpg.de/Ev2Hands/",
+        "venue": "3DV",
+        "year": 2024
+      }
+    ],
+    "verified_at": "2026-12-11"
+  },
+  {
     "id": "wflw-v",
     "name": "WFLW-V",
     "year": 2023,
@@ -2101,10 +2242,14 @@
       {
         "label": "FMPose3D: Monocular 3D Pose Estimation via Flow Matching · 附录 G 无目标库训练；图 11 使用 HRNet 检测点",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fmpose3d"
+      },
+      {
+        "label": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting · 跨数据集人体提升",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=small-lifters-suffice"
       }
     ],
     "notes": "下游协议：OA-Skeleton ST 用 OpenPose 置信度低于 0.3 标记缺失关节，在 3DPW 的 24 个测试视频上补全已知缺失位置，不是官方 3DPW 端到端姿态排行榜。以 IMU 辅助 SMPL 的可见关节三维参考为输入时，论文表 3 的缺失关节 MPJPE 为 79.1 mm，带运动学回退的插值为 92.8 mm；四个躯干基准关节不参与打分，人体坐标系不可构造时还有 7.4% 缺失关节帧被排除。改用 OpenPose → VideoPose3D 的三维输入时，针对提升器输出训练的变体和结构基线在表 8 的 PA-MPJPE 分别为 139.7 和 139.4 mm。注意两表的输入质量与对齐指标不同。 CADENCE 的同输入、14 个身体关节实验比较时序去抖前后：加速度误差 17.4→5.4 mm/s²、PA-MPJPE 41.9→40.2 mm；不评价手势或世界坐标精度。",
-    "verified_at": "2026-11-25",
+    "verified_at": "2026-12-11",
     "images": [
       {
         "kind": "page-screenshot",
@@ -2137,6 +2282,12 @@
         "title": "CADENCE: Temporally Coherent Whole-Body Human Mesh Recovery that Preserves Expressive Hand Motion",
         "url": "https://arxiv.org/abs/2611.26783v1",
         "venue": "arXiv（预印本）",
+        "year": 2026
+      },
+      {
+        "title": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting",
+        "url": "https://arxiv.org/abs/2612.08494v1",
+        "venue": "arXiv",
         "year": 2026
       }
     ]
@@ -2349,16 +2500,36 @@
       {
         "label": "FMPose3D: Monocular 3D Pose Estimation via Flow Matching · 真值二维点的跨库评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fmpose3d"
+      },
+      {
+        "label": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting · 跨数据集人体提升",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=small-lifters-suffice"
+      },
+      {
+        "label": "ManiPose: Manifold-Constrained Multi-Hypothesis 3D Human Pose Estimation · 真值二维点、五候选",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=manipose"
       }
     ],
     "notes": "官方记录 TS3/TS4/TS6 标注修订，使用时应记录版本。",
-    "verified_at": "2026-11-18",
+    "verified_at": "2026-12-11",
     "papers": [
       {
         "title": "Monocular 3D Human Pose Estimation In The Wild Using Improved CNN Supervision",
         "url": "https://arxiv.org/abs/1611.09813",
         "venue": "3DV",
         "year": 2017
+      },
+      {
+        "title": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting",
+        "url": "https://arxiv.org/abs/2612.08494v1",
+        "venue": "arXiv",
+        "year": 2026
+      },
+      {
+        "title": "ManiPose: Manifold-Constrained Multi-Hypothesis 3D Human Pose Estimation",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c223aaf2c89379cbde179858d3af1b0d-Abstract-Conference.html",
+        "venue": "NeurIPS",
+        "year": 2024
       }
     ]
   },
@@ -2789,16 +2960,46 @@
       {
         "label": "FMPose3D: Monocular 3D Pose Estimation via Flow Matching · CPN 检测点的同域评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fmpose3d"
+      },
+      {
+        "label": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting · 协议基准：投影真值二维输入",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=small-lifters-suffice"
+      },
+      {
+        "label": "ManiPose: Manifold-Constrained Multi-Hypothesis 3D Human Pose Estimation · 检测二维点、243 帧、五候选",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=manipose"
+      },
+      {
+        "label": "Multi-hypothesis 3D human pose estimation metrics favor miscalibrated distributions · S9/S11 隔 64 帧，H36MA 为困难子集",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cgnf-pose-calibration"
       }
     ],
     "notes": "2014 为 TPAMI 卷期年；不把不同协议的 MPJPE 直接混比。",
-    "verified_at": "2026-11-18",
+    "verified_at": "2026-12-11",
     "papers": [
       {
         "title": "Human3.6M: Large Scale Datasets and Predictive Methods for 3D Human Sensing in Natural Environments",
         "url": "https://vision.imar.ro/human3.6m/human36m_techrep.pdf",
         "venue": "TPAMI",
         "year": 2014
+      },
+      {
+        "title": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting",
+        "url": "https://arxiv.org/abs/2612.08494v1",
+        "venue": "arXiv",
+        "year": 2026
+      },
+      {
+        "title": "ManiPose: Manifold-Constrained Multi-Hypothesis 3D Human Pose Estimation",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c223aaf2c89379cbde179858d3af1b0d-Abstract-Conference.html",
+        "venue": "NeurIPS",
+        "year": 2024
+      },
+      {
+        "title": "Multi-hypothesis 3D human pose estimation metrics favor miscalibrated distributions",
+        "url": "https://arxiv.org/abs/2210.11179v1",
+        "venue": "arXiv",
+        "year": 2022
       }
     ]
   },
@@ -4053,16 +4254,26 @@
       {
         "label": "2S-SGCN · FaceScape 三维关键点评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=2s-sgcn"
+      },
+      {
+        "label": "Dual-Expert Landmark Localization in 3D Facial Point Clouds Under Controlled Synthetic Local Surface Loss for Rigid Initialization · 受试者独立的合成表面缺失实验",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=facescape-dual-expert"
       }
     ],
     "notes": "原论文采集规模不等于任一下载包或下游实验使用的样本数；同一受试者的表情样本不应在跨人评测中拆到不同集合。",
-    "verified_at": "2026-12-02",
+    "verified_at": "2026-12-11",
     "papers": [
       {
         "title": "FaceScape: A Large-Scale High Quality 3D Face Dataset and Detailed Riggable 3D Face Prediction",
         "url": "https://openaccess.thecvf.com/content_CVPR_2020/html/Yang_FaceScape_A_Large-Scale_High_Quality_3D_Face_Dataset_and_Detailed_CVPR_2020_paper.html",
         "year": 2020,
         "venue": "CVPR"
+      },
+      {
+        "title": "Dual-Expert Landmark Localization in 3D Facial Point Clouds Under Controlled Synthetic Local Surface Loss for Rigid Initialization",
+        "url": "https://doi.org/10.3390/s26154989",
+        "venue": "Sensors",
+        "year": 2026
       }
     ]
   },

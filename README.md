@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2026-12-11（UTC+8）
+
+- 补录 [EvRealHands](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=evrealhands)、[Ev2Hands-R](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ev2hands-r)、[Ev2Hands-S](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ev2hands-s)，共 103 项；两站新增 11 组论文和数据集双向链接。
+
 ## 最近更新 · 2026-12-10（UTC+8）
 
 - 补录 [WFLW-V](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=wflw-v) 与 [OneHand10K](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=onehand10k)，共 100 项；本轮两站新增 12 组双向链接。
