@@ -1,5 +1,46 @@
 [
   {
+    "id": "hi5",
+    "name": "Hi5",
+    "year": 2025,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "Unity 合成手势 RGB 数据，附自动投影的二维单手关键点。",
+    "modalities": [
+      "RGB",
+      "Synthetic"
+    ],
+    "annotations": [
+      "二维单手关键点与手部框",
+      "绑定关节投影；不等同可见性人工标注"
+    ],
+    "scale": "论文报告约 58.3 万张带标注图像；Hi5-Large 训练档为 538,643 张，不混同总规模。",
+    "access": "作者 GitHub 链到罗切斯特大学 Box，落地页可访问；未下载或核对压缩包和权重。",
+    "license": "作者仓库代码为 MIT；合成数据、Unity 工程与商城手模的使用和再分发许可未核验，不转存样本。",
+    "url": "https://github.com/ROC-HCI/Hi5",
+    "notes": "该数据用于合成训练，OneHand10K 用作真实对比与测试。人工遮挡切片不代表自然手物遮挡，使用 3D 手模生成不等同提供可比较的三维基准。",
+    "sources": [
+      "https://github.com/ROC-HCI/Hi5",
+      "https://rochester.box.com/v/hi5-public-release",
+      "https://arxiv.org/html/2406.03599v2#S5.T2",
+      {
+        "label": "Hi5 ✋: Synthetic Data for Inclusive, Robust, Hand Pose Estimation · 合成二维训练数据",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hi5-synthetic-hand"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Hi5 ✋: Synthetic Data for Inclusive, Robust, Hand Pose Estimation",
+        "year": 2025,
+        "venue": "ACII",
+        "url": "https://doi.org/10.1109/ACII67994.2025.11772166"
+      }
+    ],
+    "verified_at": "2026-12-12"
+  },
+  {
     "id": "evrealhands",
     "name": "EvRealHands",
     "year": 2024,
@@ -35,6 +76,10 @@
       {
         "label": "Complementing Event Streams and RGB Frames for Hand Mesh Reconstruction · 双模态论文 · 独立划分及消融",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-complementing-event-streams-and-rgb-frames-for-hand-mesh-reconstruction"
+      },
+      {
+        "label": "Leveraging RGB Images for Pre-Training of Event-Based Hand Pose Estimation · 无标注预训练、标注微调与评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rpep"
       }
     ],
     "papers": [
@@ -51,7 +96,7 @@
         "year": 2024
       }
     ],
-    "verified_at": "2026-12-11"
+    "verified_at": "2026-12-12"
   },
   {
     "id": "ev2hands-r",
@@ -220,6 +265,10 @@
       {
         "label": "Nonparametric Structure Regularization Machine for 2D Hand Pose Estimation · 作者划分；多阈值 PCK",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=nsrm-hand"
+      },
+      {
+        "label": "Hi5 ✋: Synthetic Data for Inclusive, Robust, Hand Pose Estimation · 真实训练对照、正常与扰动测试",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hi5-synthetic-hand"
       }
     ],
     "papers": [
@@ -230,7 +279,7 @@
         "year": 2019
       }
     ],
-    "verified_at": "2026-12-10"
+    "verified_at": "2026-12-12"
   },
   {
     "id": "imuposer",
@@ -1824,10 +1873,14 @@
     "license": "官方说明仅研究和非商业用途；原图同时遵守 COCO 原始权利",
     "url": "https://github.com/jin-s13/COCO-WholeBody",
     "sources": [
-      "https://github.com/jin-s13/COCO-WholeBody"
+      "https://github.com/jin-s13/COCO-WholeBody",
+      {
+        "label": "RF-Keypoint: Continuous Density for Efficient Pose Estimation · 全身二维关键点评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rf-keypoint"
+      }
     ],
     "notes": "",
-    "verified_at": "2026-11-18",
+    "verified_at": "2026-12-12",
     "papers": [
       {
         "title": "Whole-Body Human Pose Estimation in the Wild",
@@ -1905,10 +1958,14 @@
     "license": "数据许可未核实；以官方数据条款为准，不沿用代码或网页模板许可证",
     "url": "https://mks0601.github.io/InterHand2.6M/",
     "sources": [
-      "https://mks0601.github.io/InterHand2.6M/"
+      "https://mks0601.github.io/InterHand2.6M/",
+      {
+        "label": "Leveraging RGB Images for Pre-Training of Event-Based Hand Pose Estimation · 带标注 RGB 预训练",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rpep"
+      }
     ],
     "notes": "必须注明 5 fps/30 fps 及 H/M/H+M 标注组合；MANO 拟合不等同于直接扫描真值。",
-    "verified_at": "2026-11-18",
+    "verified_at": "2026-12-12",
     "images": [
       {
         "src": "assets/previews/interhand26m-mano1.jpg",
@@ -2809,10 +2866,14 @@
       {
         "label": "Multi-HMR 2: Multi-Person Camera-Centric Human Detection, Mesh Recovery and Tracking · 表 3 多人评测 · N-MPJPE 和 N-MRPE 计入检测 F1",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=multi-hmr-2"
+      },
+      {
+        "label": "COMPOSE: Hypergraph Cover Optimization for Multi-view 3D Human Pose Estimation · 五视角多人体三维评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=compose-hypergraph"
       }
     ],
     "notes": "2016 为官方公开发布年；系统论文始于 2015。各序列可用标注不同。",
-    "verified_at": "2026-11-18",
+    "verified_at": "2026-12-12",
     "papers": [
       {
         "title": "Panoptic Studio: A Massively Multiview System for Social Motion Capture",
@@ -2912,10 +2973,14 @@
     "license": "待核实；公开可下载不等于可商用",
     "url": "https://cocodataset.org/",
     "sources": [
-      "https://cocodataset.org/"
+      "https://cocodataset.org/",
+      {
+        "label": "RF-Keypoint: Continuous Density for Efficient Pose Estimation · COCO body 2D 测试",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rf-keypoint"
+      }
     ],
     "notes": "2014 为 COCO 数据集论文年份；具体实验应注明 2017 等划分版本。",
-    "verified_at": "2026-11-18",
+    "verified_at": "2026-12-12",
     "papers": [
       {
         "title": "Microsoft COCO: Common Objects in Context",
