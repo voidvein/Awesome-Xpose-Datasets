@@ -1,5 +1,49 @@
 [
   {
+    "id": "ebh",
+    "name": "EBH",
+    "year": 2024,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "真实长曝光手部 RGB 与同步事件，配有曝光内六个时刻的三维手部拟合标注。",
+    "modalities": [
+      "RGB",
+      "Events",
+      "RGB-D",
+      "Multi-view"
+    ],
+    "annotations": [
+      "MANO 姿态与形状",
+      "三维关节和网格",
+      "每张模糊图六个曝光内参考时刻"
+    ],
+    "scale": "10 人，40,213 张模糊图（32,482 训练／7,731 测试）；241,278 个时刻标注不是独立图像数，人数与图像数也不证明跨人拆分。",
+    "access": "作者项目页列出 blur_images.zip、events.zip 和 annotations.zip，并链接 Google Drive；未验证逐档访问与内容。项目页只展示 PNG 目录示例。",
+    "license": "未核验数据、样例和图像的再分发条款；不镜像数据或样例。",
+    "url": "https://jkpark08.github.io/EBH/",
+    "notes": "长曝光 Kinect 获取模糊图，两组错时短曝光 RGB-D 相机为每个时刻提供三个清晰视角；EVK4 事件按约 1 ms 累积。三维关节和网格来自关键点、掩码及深度监督的 MANO 拟合，不是独立光学标记动捕。",
+    "sources": [
+      "https://jkpark08.github.io/EBH/",
+      "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07674.pdf#page=5",
+      "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07674-supp.pdf",
+      {
+        "label": "3D Hand Sequence Recovery from Real Blurry Images and Event Stream · 真实运动模糊数据与主评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ebhnet"
+      }
+    ],
+    "papers": [
+      {
+        "title": "3D Hand Sequence Recovery from Real Blurry Images and Event Stream",
+        "year": 2024,
+        "venue": "ECCV",
+        "url": "https://doi.org/10.1007/978-3-031-73202-7_20"
+      }
+    ],
+    "verified_at": "2026-12-13"
+  },
+  {
     "id": "hi5",
     "name": "Hi5",
     "year": 2025,
@@ -995,6 +1039,10 @@
       {
         "label": "Multi-HMR 2: Multi-Person Camera-Centric Human Detection, Mesh Recovery and Tracking · 表 1 人体网格恢复 · 区分预测与真值内参",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=multi-hmr-2"
+      },
+      {
+        "label": "OmniHMR: Non-parametric Human Mesh Recovery across Ages and Anatomies · 成人网格评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=omnihmr"
       }
     ],
     "notes": "ICCV 2023。适合研究单目三维人体恢复与全局轨迹估计。不要把网站的 CC BY-SA 许可或工具代码的 MIT 许可套用到原始数据集；规模不是独立身份或图像数量。",
@@ -1962,6 +2010,10 @@
       {
         "label": "Leveraging RGB Images for Pre-Training of Event-Based Hand Pose Estimation · 带标注 RGB 预训练",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rpep"
+      },
+      {
+        "label": "3D Hand Sequence Recovery from Real Blurry Images and Event Stream · 补充材料表 S1 · 清晰 RGB 独立实验",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ebhnet"
       }
     ],
     "notes": "必须注明 5 fps/30 fps 及 H/M/H+M 标注组合；MANO 拟合不等同于直接扫描真值。",
@@ -2303,6 +2355,10 @@
       {
         "label": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting · 跨数据集人体提升",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=small-lifters-suffice"
+      },
+      {
+        "label": "OmniHMR: Non-parametric Human Mesh Recovery across Ages and Anatomies · 成人网格评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=omnihmr"
       }
     ],
     "notes": "下游协议：OA-Skeleton ST 用 OpenPose 置信度低于 0.3 标记缺失关节，在 3DPW 的 24 个测试视频上补全已知缺失位置，不是官方 3DPW 端到端姿态排行榜。以 IMU 辅助 SMPL 的可见关节三维参考为输入时，论文表 3 的缺失关节 MPJPE 为 79.1 mm，带运动学回退的插值为 92.8 mm；四个躯干基准关节不参与打分，人体坐标系不可构造时还有 7.4% 缺失关节帧被排除。改用 OpenPose → VideoPose3D 的三维输入时，针对提升器输出训练的变体和结构基线在表 8 的 PA-MPJPE 分别为 139.7 和 139.4 mm。注意两表的输入质量与对齐指标不同。 CADENCE 的同输入、14 个身体关节实验比较时序去抖前后：加速度误差 17.4→5.4 mm/s²、PA-MPJPE 41.9→40.2 mm；不评价手势或世界坐标精度。",
@@ -2870,6 +2926,10 @@
       {
         "label": "COMPOSE: Hypergraph Cover Optimization for Multi-view 3D Human Pose Estimation · 五视角多人体三维评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=compose-hypergraph"
+      },
+      {
+        "label": "OmniHMR: Non-parametric Human Mesh Recovery across Ages and Anatomies · 幼儿序列评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=omnihmr"
       }
     ],
     "notes": "2016 为官方公开发布年；系统论文始于 2015。各序列可用标注不同。",
@@ -2977,6 +3037,10 @@
       {
         "label": "RF-Keypoint: Continuous Density for Efficient Pose Estimation · COCO body 2D 测试",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rf-keypoint"
+      },
+      {
+        "label": "Generalizable large language model based human keypoint localization for emotion recognition · COCO 二维关键点评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=l3m"
       }
     ],
     "notes": "2014 为 COCO 数据集论文年份；具体实验应注明 2017 等划分版本。",
