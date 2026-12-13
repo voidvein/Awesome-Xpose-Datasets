@@ -1,5 +1,122 @@
 [
   {
+    "id": "m4human",
+    "name": "M4Human",
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "同步多模态毫米波人体动捕基准，同时提供雷达张量和点云版本。",
+    "modalities": [
+      "mmWave radar",
+      "RGB",
+      "Depth",
+      "MoCap"
+    ],
+    "annotations": [
+      "标记式动捕拟合的三维关节和人体网格",
+      "动作标签与跨人、跨动作划分"
+    ],
+    "scale": "约 661,000 帧，20 人，50 种动作。",
+    "access": "作者 README 链接 SharePoint：约 2 TB 原始档标为部分上传，另列约 50 GB 雷达处理版 LMDB；未下载核验。",
+    "license": "作者项目标明数据为 CC BY-NC 4.0，项目网页的 CC BY-SA 条款与数据分开。",
+    "url": "https://fanjunqiao.github.io/M4Human-site/",
+    "notes": "标记式动捕作为参考；原始雷达张量与过滤后的点云不是同一输入，报告时分别注明。TEMPER 用点云并区分跨人与跨动作划分。",
+    "sources": [
+      "https://fanjunqiao.github.io/M4Human-site/",
+      {
+        "label": "CVPR 正文",
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Fan_M4Human_A_Large-Scale_Multimodal_mmWave_Radar_Benchmark_for_Human_Mesh_CVPR_2026_paper.html"
+      },
+      {
+        "label": "作者下载与目录说明",
+        "url": "https://github.com/FanJunqiao/M4Human#clickrun-step-2-download-datasets"
+      },
+      {
+        "label": "数据许可",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      {
+        "label": "TEMPER · 全局人体关节评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=temper"
+      }
+    ],
+    "papers": [
+      {
+        "title": "M4Human: A Large-Scale Multimodal mmWave Radar Benchmark for Human Mesh Reconstruction",
+        "year": 2026,
+        "venue": "CVPR",
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Fan_M4Human_A_Large-Scale_Multimodal_mmWave_Radar_Benchmark_for_Human_Mesh_CVPR_2026_paper.html"
+      },
+      {
+        "title": "Temporally Enhanced Global 3D Human Pose Estimation from Radar Point Clouds",
+        "year": 2026,
+        "venue": "arXiv",
+        "url": "https://arxiv.org/abs/2612.10279v1"
+      }
+    ],
+    "verified_at": "2026-12-14"
+  },
+  {
+    "id": "mmbody",
+    "name": "mmBody",
+    "year": 2022,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "同步毫米波雷达和 RGB-D 人体重建基准，覆盖不同能见度及遮挡条件。",
+    "modalities": [
+      "mmWave radar",
+      "RGB",
+      "Depth"
+    ],
+    "annotations": [
+      "人体三维关节与网格",
+      "同步并配准的雷达及 RGB-D 观测"
+    ],
+    "scale": "超过 20 万帧，20 人，100 种动作记录；按论文的数据统计口径。",
+    "access": "作者许可页要求联系团队并提供研究用途；未发申请或获取数据。",
+    "license": "仅非商业的学术研究与教育用途，按作者公布的条款申请，不镜像。",
+    "url": "https://chen3110.github.io/mmbody/",
+    "notes": "采集包括低照度、雾、雨或遮挡等场景；比较方法时应锁定测试条件和传感器输入，不把跨场景分数与其他雷达基准直接横比。",
+    "sources": [
+      "https://chen3110.github.io/mmbody/",
+      {
+        "label": "ACM 论文",
+        "url": "https://doi.org/10.1145/3503161.3548262"
+      },
+      {
+        "label": "原文预印本",
+        "url": "https://arxiv.org/abs/2209.05070"
+      },
+      {
+        "label": "作者许可与申请",
+        "url": "https://chen3110.github.io/mmbody/license.html"
+      },
+      {
+        "label": "TEMPER · 全局人体关节评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=temper"
+      }
+    ],
+    "papers": [
+      {
+        "title": "mmBody Benchmark: 3D Body Reconstruction Dataset and Analysis for Millimeter Wave Radar",
+        "year": 2022,
+        "venue": "ACM MM",
+        "url": "https://doi.org/10.1145/3503161.3548262"
+      },
+      {
+        "title": "Temporally Enhanced Global 3D Human Pose Estimation from Radar Point Clouds",
+        "year": 2026,
+        "venue": "arXiv",
+        "url": "https://arxiv.org/abs/2612.10279v1"
+      }
+    ],
+    "verified_at": "2026-12-14"
+  },
+  {
     "id": "ebh",
     "name": "EBH",
     "year": 2024,
