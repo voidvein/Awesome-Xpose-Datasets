@@ -882,6 +882,10 @@
       {
         "label": "MiroHand · 第一视角 3D 手部重建评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mirohand"
+      },
+      {
+        "label": "Q-HOP · 多物体第一视角手物评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=q-hop"
       }
     ],
     "notes": "2024 首次公开，正式论文 CVPR 2025；不要把发布时间与论文年份混用。 下游 StableHand 在 244 个 150 帧测试片段上评估世界坐标双手重建，纳入检测失败但真值有效的手部帧。v2 表 1 的 W-MPJPE 为 57.83 mm（HaWoR 71.89 mm），世界坐标以首帧相机为锚、重力对齐，但不事后拟合对齐；只扣除逐帧腕部平移的是另一指标 WA-MPJPE。作者代码文档的 45.19 mm 是另行发布的增强版，不是原论文数字，也不代表原数据集榜单。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在双方均未见的 HOT3D 片段，W-MPJPE 从 46.76 降至 14.20 mm；不是全量测试集结果。 CHI 2026 的 ObHa 筛选 HOT3D 单手操作，给定物体初始位姿与手部轨迹，测试检出 65/68 次抓取；已检出抓取中成功检出 53/65 次释放。两类事件都成功的片段，抓取／释放的有符号时间误差中位数为 −99／−297 ms。该结果不覆盖双手交接；补充材料的具体时间区间文件未核验。 BOP-Refer 在验证和测试各使用 300 张 HOT3D 图像；验证框公开，测试真值由服务器保留。它只评测单帧文本指代物体定位，不提供连续跟踪或新手部标注。",
@@ -960,7 +964,11 @@
       "https://openaccess.thecvf.com/content/CVPR2024/papers/Zhan_OAKINK2_A_Dataset_of_Bimanual_Hands-Object_Manipulation_in_Complex_Task_CVPR_2024_paper.pdf",
       "https://arxiv.org/html/2611.31812v1#S4",
       "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=horcrux",
-      "https://openaccess.thecvf.com/content/CVPR2024/supplemental/Zhan_OAKINK2_A_Dataset_CVPR_2024_supplemental.pdf"
+      "https://openaccess.thecvf.com/content/CVPR2024/supplemental/Zhan_OAKINK2_A_Dataset_CVPR_2024_supplemental.pdf",
+      {
+        "label": "Q-HOP · 多物体第一视角手物评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=q-hop"
+      }
     ],
     "notes": "官方注明预览版标注可能继续改变，实验须固定版本。 下游 HORCRUX 表 2 采用论文自定的序列级划分，在同一 OakInk2 测试中，仅在 OakInk2 训练的 MRRPE 为 43.35 mm，仅用 H2O 训练后迁移为 66.29 mm；不与两库混合训练行混用。 CVPR 补充材料的手网格估计按序列划分，训练／验证／测试约 70%／5%／25%；与 HORCRUX 下游自定义的序列划分区分。",
     "verified_at": "2026-12-02",
@@ -1043,6 +1051,10 @@
       {
         "label": "MiroHand · 第一视角 3D 手部重建评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mirohand"
+      },
+      {
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-arctic-a-dataset-for-dexterous-bimanual-hand-object-manipulation",
+        "label": "ARCTIC · 创始论文（Xpose 解读）"
       }
     ],
     "notes": "不能把渲染深度当作实测深度；使用前检查模型与数据各自条款。 下游 StableHand 的 P2 结果来自 s05 验证者的第一视角视频（34 段切成 155 个 150 帧片段），不是私有排行榜测试者 s03；s05 也排除在论文的多数据集质量网络预训练之外。v2 表 2 报告 W-MPJPE 124.59 mm（HMP-SLAM 166.21 mm）；双手均有效时的腕间相对误差 MRRPE 为 93.71 mm（HaWoR 112.36 mm）。增强版文档的 92.52 mm 另列，不能视为论文原方法或私榜成绩。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在 StableHand 世界坐标基准中，W-MPJPE 从 91.25 降至 39.05 mm，加速度误差从 3.31 升至 3.54。增强版用真值手形，MemHand 用预测手形。 EgoHandICL 表 1 的 P-MPJPE 5.5→4.0 mm 为论文通用设置，不计漏检；不要与完整基准的含漏检结果混用。",
@@ -1352,7 +1364,11 @@
       "https://osx-ubody.github.io/",
       "https://arxiv.org/html/2303.16160v1",
       "https://github.com/IDEA-Research/OSX",
-      "https://docs.google.com/forms/d/e/1FAIpQLSehgBP7wdn_XznGAM2AiJPiPLTqXXHw5uX9l7qeQ1Dh9HoO_A/viewform"
+      "https://docs.google.com/forms/d/e/1FAIpQLSehgBP7wdn_XznGAM2AiJPiPLTqXXHw5uX9l7qeQ1Dh9HoO_A/viewform",
+      {
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=osx",
+        "label": "OSX · 创始论文（Xpose 解读）"
+      }
     ],
     "notes": "附录 D：场内划分以视频为单位，每场景前 70% 训练、后 30% 测试；场景间划分为 10 类训练、5 类测试。2D 关键点估计后，以 OSX 初始化 SMPL-X 并迭代修订拟合。适合检验遮挡、截断及跨场景泛化，但应报告伪标签偏差，不能将拟合误差解释为对实测三维真值的误差；上半身可见不等于完整全身均可见。",
     "verified_at": "2026-11-19",
@@ -1436,7 +1452,11 @@
       "https://github.com/PinataFarms/DAD-3DHeads",
       "https://www.pinatafarm.com/research/dad-3dheads/dataset",
       "https://huggingface.co/datasets/t-martyniuk/DAD-3DHeadsDataset/blob/main/README.md",
-      "https://openaccess.thecvf.com/content/CVPR2022/papers/Martyniuk_DAD-3DHeads_A_Large-Scale_Dense_Accurate_and_Diverse_Dataset_for_3D_CVPR_2022_paper.pdf"
+      "https://openaccess.thecvf.com/content/CVPR2022/papers/Martyniuk_DAD-3DHeads_A_Large-Scale_Dense_Accurate_and_Diverse_Dataset_for_3D_CVPR_2022_paper.pdf",
+      {
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dad-3dheads",
+        "label": "DAD-3DHeads · 创始论文（Xpose 解读）"
+      }
     ],
     "notes": "标注来自人工约束及 FLAME 模型拟合，不是逐点直接扫描测量。评测应保持官方 train/validation/test 划分并关注遮挡、表情等属性子组。原始图像来自不同来源，代码许可不能自动代表图像再发布许可。",
     "verified_at": "2026-11-18",
@@ -1588,6 +1608,10 @@
       {
         "label": "HaNDF: Object-Conditioned Geometric Neural Hand Distance Fields · 表 2 手部恢复 · 推理时给定真值物体几何",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handf"
+      },
+      {
+        "label": "OakInk · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-oakink-a-large-scale-knowledge-repository-for-understanding-hand-object-interaction"
       }
     ],
     "notes": "项目摘要旧口径为 230K 图像/50K 姿态；本条采用工具包完整版本，切分会过滤部分视野外关键点。 HaNDF 的表 2 使用 OakInk 原版并给各方法真值物体几何。AlignSDF 加条件先验后 MPJPE 10.50→10.17 mm，但网格相交体积指标 0.82→0.87；不要与 OakInk2 或预测物体设置混比。",
@@ -2082,6 +2106,10 @@
       {
         "label": "RF-Keypoint: Continuous Density for Efficient Pose Estimation · 全身二维关键点评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rf-keypoint"
+      },
+      {
+        "label": "ZoomNet / COCO-WholeBody · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cocowholebody"
       }
     ],
     "notes": "",
@@ -2124,6 +2152,10 @@
       {
         "label": "Generalizable Feed-Forward 3D Hand-Object Reconstruction with Coarse-to-Fine Contact Estimation · 表 1 域内评测；表 5 另测 DexYCB → HO-3D 迁移",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=horcrux"
+      },
+      {
+        "label": "HOnnotate · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=honnotate"
       }
     ],
     "notes": "v3 于 2021 年发布，改进手与物体姿态标注。比较结果时注明 v2 或 v3，并使用对应测试集、评测真值和脚本参数。不要与 H2O 或 H₂O-3D 混淆。",
@@ -2171,6 +2203,10 @@
       {
         "label": "3D Hand Sequence Recovery from Real Blurry Images and Event Stream · 补充材料表 S1 · 清晰 RGB 独立实验",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ebhnet"
+      },
+      {
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=interhand26m",
+        "label": "InterHand2.6M · 创始论文（Xpose 解读）"
       }
     ],
     "notes": "必须注明 5 fps/30 fps 及 H/M/H+M 标注组合；MANO 拟合不等同于直接扫描真值。",
@@ -2402,7 +2438,11 @@
     "license": "仅研究用途，禁止商业使用，需引用",
     "url": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html",
     "sources": [
-      "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html"
+      "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html",
+      {
+        "label": "FreiHAND · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=freihand"
+      }
     ],
     "notes": "四种背景不能当作四倍独立姿态；HanCo 是扩展版本，应防止跨集泄漏。",
     "verified_at": "2026-11-18",
@@ -2587,7 +2627,11 @@
     "url": "https://kcvl-kaist.github.io/FPHA/",
     "sources": [
       "https://kcvl-kaist.github.io/FPHA/",
-      "https://github.com/guiggh/hand_pose_action"
+      "https://github.com/guiggh/hand_pose_action",
+      {
+        "label": "FPHA · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fphab"
+      }
     ],
     "notes": "物体姿态只覆盖部分序列；注意 cross-subject / cross-object 协议。",
     "verified_at": "2026-11-18",
@@ -2628,6 +2672,10 @@
       {
         "label": "QLOT: Queried Learned Optimization for Face Landmark Tracking · 静态或合成关键点评测 · 非 WFLW-V",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=qlot"
+      },
+      {
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=lab",
+        "label": "Look at Boundary · 创始论文（Xpose 解读）"
       }
     ],
     "notes": "作者原 WFLW 独立网页本轮返回 404，使用仍可访问的作者仓库入口。",
@@ -2696,7 +2744,11 @@
     "license": "数据许可未核实，请按官方条款使用",
     "url": "https://www.adrianbulat.com/face-alignment",
     "sources": [
-      "https://www.adrianbulat.com/face-alignment"
+      "https://www.adrianbulat.com/face-alignment",
+      {
+        "label": "FAN / LS3D-W · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fan"
+      }
     ],
     "notes": "自动转换标注，不能视为全部经三维传感器测量。",
     "verified_at": "2026-11-18",
@@ -2865,7 +2917,11 @@
     "license": "仅研究用途，禁止商业使用，需引用",
     "url": "https://lmb.informatik.uni-freiburg.de/resources/datasets/RenderedHandposeDataset.en.html",
     "sources": [
-      "https://lmb.informatik.uni-freiburg.de/resources/datasets/RenderedHandposeDataset.en.html"
+      "https://lmb.informatik.uni-freiburg.de/resources/datasets/RenderedHandposeDataset.en.html",
+      {
+        "label": "Hand3D / RHD · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand3d"
+      }
     ],
     "notes": "合成域与真实图像有差异；不要将样本数视为独立真实场景数。",
     "verified_at": "2026-11-18",
@@ -2972,14 +3028,22 @@
       "二维/三维关键点",
       "头姿"
     ],
-    "scale": "规模本轮未核实；需区分翻转前后版本",
+    "scale": "原论文 §6.1：侧脸生成 61,225 个样本，水平翻转后共 122,450 个；不是原始独立人脸数。",
     "access": "官方页面提供下载入口；本轮未实际下载",
     "license": "数据许可未核实，请按官方条款使用",
     "url": "https://xiangyuzhu-open.github.io/homepage/",
     "sources": [
       "https://xiangyuzhu-open.github.io/homepage/",
       "https://openaccess.thecvf.com/content_cvpr_2016/papers/Zhu_Face_Alignment_Across_CVPR_2016_paper.pdf",
-      "https://www.mdpi.com/2076-3417/16/21/10839"
+      "https://www.mdpi.com/2076-3417/16/21/10839",
+      {
+        "label": "3DDFA · §6.1 大姿态样本生成（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=3ddfa"
+      },
+      {
+        "label": "3DDFA 原论文 §6.1 · 300W-LP 样本数",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/Zhu_Face_Alignment_Across_CVPR_2016_paper.pdf#page=6"
+      }
     ],
     "notes": "合成扩增与原 300-W 图像有血缘关系，拆分时避免泄漏。 Herjuno 与 Horio 在相同 6DRepNet 主干比较 300W-LP 与加入合成训练图：BIWI 测试 10.60°→8.63°，AFLW2000 6.90°→8.30°（测地角误差）；不能把训练增强视作两域均获益。",
     "verified_at": "2026-11-24",
@@ -3024,7 +3088,11 @@
       "https://xiangyuzhu-open.github.io/homepage/",
       "https://openaccess.thecvf.com/content_cvpr_2016/papers/Zhu_Face_Alignment_Across_CVPR_2016_paper.pdf",
       "https://arxiv.org/html/2607.02565v1#S4.T5",
-      "https://www.mdpi.com/2076-3417/16/21/10839"
+      "https://www.mdpi.com/2076-3417/16/21/10839",
+      {
+        "label": "3DDFA · §6.1 三维评测集构建（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=3ddfa"
+      }
     ],
     "notes": "标注来自三维拟合，不是三维扫描实测。\n\n下游评测：ECCV 2026 的保形覆盖率研究用 SixDRepNet 在其报告的 1,969 个 AFLW2000-3D 样本上评估（非目录标称的 2,000 张），其中 278 个落在 |俯仰| > 60° 切片。表 5 中欧拉、测地与归一化测地的切片覆盖率分别为 55.2%、75.1% 和 80.3%；这是基于点预测的集合覆盖，不是头姿角度误差或 AFLW2000-3D 的通用排名。 Herjuno 与 Horio 只用 AFLW2000 测试。6DRepNet 在 300W-LP 基础上加合成训练图使测地误差 6.90°→8.30°；若基础训练还包含 BIWI 训练集，变化为 8.68°→7.81°。",
     "verified_at": "2026-11-24",
@@ -3258,6 +3326,10 @@
       {
         "label": "Multi-hypothesis 3D human pose estimation metrics favor miscalibrated distributions · S9/S11 隔 64 帧，H36MA 为困难子集",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cgnf-pose-calibration"
+      },
+      {
+        "label": "Human3.6M · TPAMI 论文解读",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=human36m"
       }
     ],
     "notes": "2014 为 TPAMI 卷期年；不把不同协议的 MPJPE 直接混比。",
@@ -3518,7 +3590,11 @@
       "https://arxiv.org/html/2607.02565v1#S4.T2",
       "https://www.mdpi.com/2076-3417/16/21/10839",
       "https://arxiv.org/html/2407.14136v2#S4",
-      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=trgv2"
+      "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=trgv2",
+      {
+        "label": "Random Forests for Real Time 3D Face Analysis · IJCV 论文解读",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rf-face-analysis"
+      }
     ],
     "notes": "目录年份按加载脚本引用的 IJCV 2013 卷期（论文于 2012 年在线发表），不能视作首次数据公开年份。跨序列划分可能让同一人物进入训练与测试，应使用 sequence-to-subject 映射核查身份泄漏，并报告实际协议。旋转表示、坐标轴和角度约定须与官方标注一致。\n\n下游评测：ECCV 2026 的坐标奇点与保形覆盖率研究在 BIWI 真值旋转上人为注入等方性噪声，以隔离评分几何；不是从 BIWI 图像估计头姿。其表 2 在 |俯仰| > 60° 的切片报告欧拉评分 57.5%、测地评分 89.5%（名义目标 90%）。论文的 24 名被试写法与 ETHZ 加载器的 24 序列、20 名独立参与者不同；该实验如何处理重复身份未核实。 Herjuno 与 Horio 按主体划分 BIWI（11,576 张训练、3,903 张测试）。6DRepNet 未用 BIWI 训练时加合成图使 BIWI 测试 10.60°→8.63°；若已有 BIWI 训练图，4.59°→4.69°。不要把两配方当作同一基线。 下游 TRGv2 使用仅在 ARKitFace 训练的权重；表 5 在 BIWI 上校正头中心参考系后平移 MAE 为 11.33 mm（原始 13.56 mm），旋转 MAE 同为 2.87°。",
     "verified_at": "2026-11-28",
@@ -3731,7 +3807,11 @@
       "https://github.com/facebookresearch/sam-3d-body/blob/main/LICENSE",
       "https://arxiv.org/html/2602.15989v1",
       "https://arxiv.org/abs/2611.09195v2",
-      "https://github.com/Naturalpad-studio/InstantHMR"
+      "https://github.com/Naturalpad-studio/InstantHMR",
+      {
+        "label": "SAM 3D Body · 对应方法论文解读",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=sam-3d-body"
+      }
     ],
     "notes": "父数据集为 3DPW、AI Challenger、COCO、EgoExo4D、EgoHumans、Harmony4D、MPII 与 SA-1B。Meta 论文作者为 Xitong Yang 等；InstantHMR 是独立团队的下游模型。目录年份为标注发布年，关联论文年份为正式发表年。",
     "verified_at": "2026-11-20",
@@ -3919,7 +3999,11 @@
       "https://github.com/aidilayce/PhysDynPose/blob/main/DATASET.md#released-sequences",
       "https://github.com/aidilayce/PhysDynPose#download-links",
       "https://aidilayce.github.io/PhysDynPose/#dataset",
-      "https://arxiv.org/html/2507.17406v1#S3"
+      "https://arxiv.org/html/2507.17406v1#S3",
+      {
+        "label": "PhysDynPose / MoviCam · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=physdynpose"
+      }
     ],
     "notes": "目录年份采用正式数据归档发布年（2026），介绍数据的论文为 CVPR 2025 RHOBIN Workshop。作者项目页提供移动相机视角和场景预览。复现 PhysDynPose 时，方法使用场景几何和接触标签，文中以真值相机前两帧对齐 SLAM；不应把该结果当作仅给单目 RGB 的对照。非平地实验表 2、3 中，相比同文 4DHumans + DROID-SLAM 基线，足部滑移从 13.99 降到 3.22 mm，但 MPJPE 从 128.01 升到 162.09 mm，两类指标应分别解读。",
     "verified_at": "2026-11-22",
@@ -3962,7 +4046,11 @@
       "https://github.com/yfde/CISyn#license",
       "https://arxiv.org/html/2611.18894v1#S3.SS1",
       "https://arxiv.org/html/2611.18894v1#S3.T2",
-      "https://arxiv.org/html/2611.18894v1#A6"
+      "https://arxiv.org/html/2611.18894v1#A6",
+      {
+        "label": "CISyn / CISyn-HMR · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cisyn-hmr"
+      }
     ],
     "notes": "原文图 2 可查看生成流程，图 3 可查看渲染示例。双角色仿真包含接触与遮挡，但模拟者缺少目标导向控制，不等同于真实运动捕捉。论文表 2 在同架构、同续训日程下将 CISyn 加入 MA-HMR，Hi4D 的指定对子集根相对 MPJPE 由 61.2 变为 54.8 mm；统计只覆盖成功匹配的人，不是完整基准排行榜。",
     "verified_at": "2026-11-22",
@@ -4226,7 +4314,11 @@
     "sources": [
       "https://huggingface.co/datasets/eth-siplab/EgoPressure",
       "https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_EgoPressure_A_Dataset_for_Hand_Pressure_and_Pose_Estimation_in_CVPR_2025_paper.html",
-      "https://github.com/eth-siplab/EgoPressure/blob/master/docs/DATA.md"
+      "https://github.com/eth-siplab/EgoPressure/blob/master/docs/DATA.md",
+      {
+        "label": "EgoPressure · 创始论文（Xpose 解读）",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egopressure-a-dataset-for-hand-pressure-and-pose-estimation-in-egocentric-vision"
+      }
     ],
     "notes": "部分动作有强压、轻压、悬空版本。评估接触时优先用原始 105×185 网格，单元读数除以 1736 为牛顿；UV 图依赖拟合。按帧号对齐，空值或缺帧不当作零压力；验证悬空对照的有效帧覆盖。压力参考限于平板。",
     "verified_at": "2026-11-30",
