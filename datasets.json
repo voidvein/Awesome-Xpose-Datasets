@@ -540,6 +540,10 @@
       {
         "label": "Hi5 ✋: Synthetic Data for Inclusive, Robust, Hand Pose Estimation · 真实训练对照、正常与扰动测试",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hi5-synthetic-hand"
+      },
+      {
+        "label": "IDEA X-Pose · UniKPT 数据来源",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=idea-x-pose"
       }
     ],
     "papers": [
@@ -3420,6 +3424,10 @@
       {
         "label": "Generalizable large language model based human keypoint localization for emotion recognition · COCO 二维关键点评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=l3m"
+      },
+      {
+        "label": "IDEA X-Pose · UniKPT 数据来源",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=idea-x-pose"
       }
     ],
     "notes": "2014 为 COCO 数据集论文年份；具体实验应注明 2017 等划分版本。",
@@ -3699,6 +3707,10 @@
       {
         "label": "QLOT: Queried Learned Optimization for Face Landmark Tracking · 静态或合成关键点评测 · 非 WFLW-V",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=qlot"
+      },
+      {
+        "label": "IDEA X-Pose · UniKPT 数据来源",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=idea-x-pose"
       }
     ],
     "notes": "不要混淆 600 张挑战测试集与常用 689 张组合测试协议。",
@@ -4988,6 +5000,10 @@
       {
         "label": "下游评测论文 · ADCCR",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=adccr"
+      },
+      {
+        "label": "IDEA X-Pose · UniKPT 数据来源",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=idea-x-pose"
       }
     ],
     "notes": "含雕塑、渲染等三维表现形式不代表提供三维姿态真值；论文说明 Generated Image 类不做姿态标注。Liang 等 SDPose Body 的异域实验评估兼容 COCO 的 17 点，不是完整 21 点。不要将 COCO 的预计算检测框套到 Human-Art。 ADCCR 使用真值人体框，评估给定人框后的定位；不要与不同检测框、分辨率或关键点定义的评测做绝对排名。",

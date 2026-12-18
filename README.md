@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2026-12-19（UTC+8）
+
+- 无新增数据集，仍为 109 项。Human-Art、COCO Keypoints、300W、OneHand10K 补充 [IDEA X-Pose](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=idea-x-pose) 关联，保留原始引用。
+
 ## 最近更新 · 2026-12-18（UTC+8）
 
 - 新增 [EEH-R](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=eeh-r)（实拍）与 [N-HOT3D](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=n-hot3d)（合成），共 109 项；两站新增 4 组双向链接。
