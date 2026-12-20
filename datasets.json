@@ -1,5 +1,62 @@
 [
   {
+    "id": "refhuman",
+    "name": "RefHuman",
+    "year": 2024,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "基于 COCO 的指代式人体姿态与分割基准：用文本、点或笔画指定图像中的目标人物。",
+    "modalities": [
+      "RGB",
+      "Text",
+      "Point",
+      "Scribble"
+    ],
+    "annotations": [
+      "COCO 17 关键点与可见性",
+      "人物实例掩码与边框",
+      "文本指代与合成位置提示"
+    ],
+    "scale": "21,634 张图像、50,210 个人物实例和 170,017 条指代表达；同一人物可有多个提示。",
+    "access": "作者 Drive 已核对列有图像 ZIP（3.38 GB）与验证标注（30.7 MB）；另有训练 JSON。未下载或校验文件。",
+    "license": "论文声明 RefHuman 为 CC BY 4.0；上游 COCO 图像仍适用原图条款，不延伸到权重。",
+    "url": "https://github.com/bo-miao/RefHuman#-refhuman-dataset",
+    "notes": "训练文本使用 GPT 辅助和人工复核，也融入 RefCOCO/+/g 标注；点和笔画由人物掩码合成。验证图像来自 COCO val2017，按可见性和人物大小筛选；不能按独立数据源评估跨域泛化。",
+    "sources": [
+      {
+        "label": "官方图像与验证标注",
+        "url": "https://drive.google.com/drive/folders/128R4SMIC1BlO3bFNuHYO6jeYClZtGnA3"
+      },
+      {
+        "label": "官方训练标注",
+        "url": "https://drive.google.com/file/d/16vtCzQx7YdMnOGlvHWlsEk7r2o-SW3QD/view"
+      },
+      {
+        "label": "论文 §3 · 标注与数据统计",
+        "url": "https://arxiv.org/html/2410.20508v1#S3"
+      },
+      {
+        "label": "论文附录 · 数据许可",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/4f1150c8c5f49af270555ad0c7db76d0-Paper-Conference.pdf#page=17"
+      },
+      {
+        "label": "UniPHD · 基准论文与提示协议",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=uniphd"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Referring Human Pose and Mask Estimation in the Wild",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4f1150c8c5f49af270555ad0c7db76d0-Abstract-Conference.html",
+        "venue": "NeurIPS",
+        "year": 2024
+      }
+    ],
+    "verified_at": "2026-12-21"
+  },
+  {
     "id": "eeh-r",
     "name": "EEH-R",
     "year": 2026,
@@ -3452,6 +3509,10 @@
       {
         "label": "KptLLM++ · 联合训练后的验证结果",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=kptllm-plus-plus"
+      },
+      {
+        "label": "UniPHD · 基于 COCO 的指代式姿态评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=uniphd"
       }
     ],
     "notes": "2014 为 COCO 数据集论文年份；具体实验应注明 2017 等划分版本。",
