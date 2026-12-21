@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2026-12-22（UTC+8）
+
+- 补齐 9 组论文与既有数据集的双向关联，仍为 110 项。
+
 ## 最近更新 · 2026-12-21（UTC+8）
 
 - 收录 [RefHuman](https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=refhuman)，共 110 项；补齐 RefHuman、COCO Keypoints 与 [UniPHD](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=uniphd) 的关联。
