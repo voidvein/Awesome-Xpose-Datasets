@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2026-12-24（UTC+8）
+
+- 新收录 Touch-AoE GT，共 111 项；新增 14 组论文/数据集双向关联。
+
 ## 最近更新 · 2026-12-23（UTC+8）
 
 - 补齐 8 组论文与既有数据集双向关联；总计 110 项。
