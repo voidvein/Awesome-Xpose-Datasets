@@ -1,5 +1,202 @@
 [
   {
+    "id": "jrdb-pose",
+    "name": "JRDB-Pose",
+    "year": 2023,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "机器人视角的室内外拥挤场景二维关键点及身份追踪，包含遮挡和不同人体尺度。",
+    "modalities": [
+      "RGB",
+      "Video"
+    ],
+    "annotations": [
+      "二维 17 个关节、逐点可见性",
+      "头框、人体框、跨帧 ID",
+      "RGB 拼接与原相机视图"
+    ],
+    "scale": "54 段、约 64 分钟；约 60 万姿态与 60 万头框标注。7.5 Hz 人工姿态标注上采样到 15 Hz。",
+    "access": "官方 JRDB2022 下载区域要求账户登录，包含 JRDB-Pose；公开数据说明、工具及基准页面可访问，尚未登录或核验实际档案。",
+    "license": "项目页页脚 CC BY-NC-SA 3.0，不等同于数据档案许可；图像、标注及重新分发条件需登录后核对。",
+    "url": "https://jrdb.erc.monash.edu/dataset/pose",
+    "notes": "2022 挑战版，2023 CVPR 论文；不是 JRDB-Pose3D。17 点数据集专用定义，head 并非 COCO nose；共享多相机视角不代表独立人员。官方 AP@OKS0.5 与 OSPA，忽略过小未标注人物的规则需保留。",
+    "sources": [
+      {
+        "label": "官方数据说明",
+        "url": "https://jrdb.erc.monash.edu/dataset/pose"
+      },
+      {
+        "label": "官方登录及下载",
+        "url": "https://jrdb.erc.monash.edu/"
+      },
+      {
+        "label": "论文标注细节",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Vendrow_JRDB-Pose_A_Large-Scale_Dataset_for_Multi-Person_Pose_Estimation_and_Tracking_CVPR_2023_paper.pdf#page=4"
+      },
+      {
+        "label": "官方评测",
+        "url": "https://jrdb.erc.monash.edu/benchmark/"
+      },
+      {
+        "label": "官方工具",
+        "url": "https://github.com/JRDB-dataset/jrdb_toolkit"
+      },
+      {
+        "label": "JRDB-Pose: A Large-Scale Dataset for Multi-Person Pose Estimation and Tracking · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=jrdb-pose"
+      },
+      {
+        "label": "Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unitranspose"
+      },
+      {
+        "label": "Deep High-Resolution Representation Learning for Human Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hrnet"
+      },
+      {
+        "label": "Bottom-Up Human Pose Estimation via Disentangled Keypoint Regression · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dekr"
+      },
+      {
+        "label": "Contextual Instance Decoupling for Robust Multi-Person Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cid"
+      }
+    ],
+    "papers": [
+      {
+        "title": "JRDB-Pose: A Large-Scale Dataset for Multi-Person Pose Estimation and Tracking",
+        "url": "https://doi.org/10.1109/CVPR52729.2023.00466",
+        "venue": "CVPR",
+        "year": 2023
+      }
+    ],
+    "verified_at": "2026-12-25"
+  },
+  {
+    "id": "posetrack21",
+    "name": "PoseTrack21",
+    "year": 2022,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "复用 PoseTrack18 训练和验证视频，加强拥挤场景中的关键点、框和跨序列人员身份标注。",
+    "modalities": [
+      "RGB",
+      "Video"
+    ],
+    "annotations": [
+      "二维关节与遮挡、截断",
+      "人体框、跨段身份和段内轨迹",
+      "人员检索、MOT、姿态追踪"
+    ],
+    "scale": "593 训练 + 170 验证段；177,164 姿态、428,949 边框（论文表 1）。",
+    "access": "作者仓库列明签署数据协议、token 下载；原 posetrack.net 离线，作者提供不公开的替代视频入口，需申请。尚未下载或取得许可。",
+    "license": "MIT 为代码许可；数据协议、底层视频和重分发条款需单独核对。",
+    "url": "https://github.com/anDoer/PoseTrack21",
+    "notes": "2018 视频复用，不能作为独立测试域。17 槽中双耳仅占位，15 实际关节包含 head_top/head_bottom；使用原协议与 keypoint HOTA，盒 HOTA 分开。跨视频 person_id 与段内 track_id 区分。",
+    "sources": [
+      {
+        "label": "创始论文图 1/表 1",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Doring_PoseTrack21_A_Dataset_for_Person_Search_Multi-Object_Tracking_and_Multi-Person_CVPR_2022_paper.pdf#page=2"
+      },
+      {
+        "label": "数据获取和协议",
+        "url": "https://github.com/anDoer/PoseTrack21#how-to-get-the-dataset"
+      },
+      {
+        "label": "原视频访问限制",
+        "url": "https://github.com/anDoer/PoseTrack21/blob/main/doc/how_to_download.md"
+      },
+      {
+        "label": "标注格式",
+        "url": "https://github.com/anDoer/PoseTrack21/blob/main/doc/dataset_structure.md"
+      },
+      {
+        "label": "PoseTrack21: A Dataset for Person Search, Multi-Object Tracking and Multi-Person Pose Tracking · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=posetrack21"
+      }
+    ],
+    "papers": [
+      {
+        "title": "PoseTrack21: A Dataset for Person Search, Multi-Object Tracking and Multi-Person Pose Tracking",
+        "url": "https://doi.org/10.1109/CVPR52688.2022.02029",
+        "venue": "CVPR",
+        "year": 2022
+      }
+    ],
+    "verified_at": "2026-12-25"
+  },
+  {
+    "id": "posetrack",
+    "name": "PoseTrack (2017 / 2018)",
+    "year": 2018,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "真实视频多人二维关节与身份追踪基准，2017 初版和 2018 扩展应按各自协议使用。",
+    "modalities": [
+      "RGB",
+      "Video"
+    ],
+    "annotations": [
+      "二维 15 关节及可见性",
+      "头框、忽略区域",
+      "人员轨迹身份"
+    ],
+    "scale": "2017：292 / 50 / 208 段；2018：593 / 170 / 375 段（训练 / 验证 / 测试）；2018 训练+验证 46,933 标注帧。",
+    "access": "访问受限：原视频官网当前不可核验。PoseTrack21 作者说明原官网离线，需向作者申请替代视频链接；MMPose 公布转换后的训练/验证标注入口，未下载核验完整档案。",
+    "license": "数据原始视频及标注的许可未独立核实，不推断可重分发；评测代码条款与数据分开。",
+    "url": "https://github.com/anDoer/PoseTrack21/blob/main/doc/how_to_download.md",
+    "notes": "2017/2018 不是独立数据源；15 个关节，头部归一化距离，忽略区域及轨迹 ID。PoseTrack21 扩充 2018 部分标注；原 2017 论文的实验不能解释为 2018 扩展实测。",
+    "sources": [
+      {
+        "label": "创始论文 §3",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2018/papers/Andriluka_PoseTrack_A_Benchmark_CVPR_2018_paper.pdf#page=3"
+      },
+      {
+        "label": "PoseTrack21 对照统计",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Doring_PoseTrack21_A_Dataset_for_Person_Search_Multi-Object_Tracking_and_Multi-Person_CVPR_2022_paper.pdf#page=2"
+      },
+      {
+        "label": "作者视频访问说明",
+        "url": "https://github.com/anDoer/PoseTrack21/blob/main/doc/how_to_download.md"
+      },
+      {
+        "label": "转换标注入口",
+        "url": "https://mmpose.readthedocs.io/en/latest/dataset_zoo/2d_body_keypoint.html"
+      },
+      {
+        "label": "评测代码",
+        "url": "https://github.com/leonid-pishchulin/poseval"
+      },
+      {
+        "label": "PoseTrack: A Benchmark for Human Pose Estimation and Tracking · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=posetrack-benchmark"
+      },
+      {
+        "label": "PoseTrack21: A Dataset for Person Search, Multi-Object Tracking and Multi-Person Pose Tracking · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=posetrack21"
+      },
+      {
+        "label": "AlphaPose: Whole-Body Regional Multi-Person Pose Estimation and Tracking in Real-Time · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=alphapose"
+      }
+    ],
+    "papers": [
+      {
+        "title": "PoseTrack: A Benchmark for Human Pose Estimation and Tracking",
+        "url": "https://doi.org/10.1109/CVPR.2018.00542",
+        "venue": "CVPR",
+        "year": 2018
+      }
+    ],
+    "verified_at": "2026-12-25"
+  },
+  {
     "id": "touch-aoe-gt",
     "name": "Touch-AoE GT",
     "year": 2026,
@@ -2731,6 +2928,10 @@
       {
         "label": "ED-Pose · 姿态评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ed-pose"
+      },
+      {
+        "label": "Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unitranspose"
       }
     ],
     "notes": "2019 为 CVPR 正式论文年；预印本 2018。 图像来自 COCO、MPII 和 AI Challenger 并重新标注。混合这些数据训练时应检查样本重合；这不表示某个分割已证实泄漏。 CVPR 2019 §5.2 的分档阈值为 0.1／0.8；作者发布的评测器（86fe5e1）实际使用 0.2／0.8。Crowd Index 在 [0.1, 0.2) 的图像按论文口径为 Medium、按该代码为 Easy；比较分档 AP 请注明评测器版本和阈值。 PGVL 报告 CrowdPose 测试 68.2 AP（14 点，检测人框）；不同于 OCHuman 验证真值框协议。",
@@ -2830,6 +3031,10 @@
       {
         "label": "Click-Pose · 姿态评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=click-pose"
+      },
+      {
+        "label": "Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unitranspose"
       }
     ],
     "notes": "应区分完整资源与论文比较使用的交集子集。 OCHuman-Pose 只补 COCO 格式 17 点关键点，不增加图像、框或掩码，使用既有框；非常小的背景人物仍可能未标。BMPv2 作者稿表 9：同一标注版本内比较掩码提示，SAM 3D Body 在原标注用 BMPv2/RTMDet-L 得 54.8/40.0 AP，在新标注为 85.2/69.5；这是 3D 关节重投影的二维 AP，不是三维精度。 PGVL 报告 COCO 训练后 OCHuman 验证 62.8 AP（17 点，真值人框）；与 CrowdPose 的 14 点检测框测试不可直接比较。",
@@ -2915,6 +3120,10 @@
       {
         "label": "CCNet · 姿态研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ccnet-pose-calibration"
+      },
+      {
+        "label": "TriCycleJEPA: Committing Skeleton Tokens to a Recurrent Tri-Modal Human State · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=tricyclejepa"
       }
     ],
     "notes": "下游协议：OA-Skeleton ST 用 OpenPose 置信度低于 0.3 标记缺失关节，在 3DPW 的 24 个测试视频上补全已知缺失位置，不是官方 3DPW 端到端姿态排行榜。以 IMU 辅助 SMPL 的可见关节三维参考为输入时，论文表 3 的缺失关节 MPJPE 为 79.1 mm，带运动学回退的插值为 92.8 mm；四个躯干基准关节不参与打分，人体坐标系不可构造时还有 7.4% 缺失关节帧被排除。改用 OpenPose → VideoPose3D 的三维输入时，针对提升器输出训练的变体和结构基线在表 8 的 PA-MPJPE 分别为 139.7 和 139.4 mm。注意两表的输入质量与对齐指标不同。 CADENCE 的同输入、14 个身体关节实验比较时序去抖前后：加速度误差 17.4→5.4 mm/s²、PA-MPJPE 41.9→40.2 mm；不评价手势或世界坐标精度。",
@@ -3677,6 +3886,10 @@
       {
         "label": "PifPaf · 姿态研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pifpaf"
+      },
+      {
+        "label": "Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unitranspose"
       }
     ],
     "notes": "2014 为 COCO 数据集论文年份；具体实验应注明 2017 等划分版本。",
@@ -3741,6 +3954,10 @@
       {
         "label": "Human3.6M · TPAMI 论文解读",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=human36m"
+      },
+      {
+        "label": "TriCycleJEPA: Committing Skeleton Tokens to a Recurrent Tri-Modal Human State · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=tricyclejepa"
       }
     ],
     "notes": "2014 为 TPAMI 卷期年；不把不同协议的 MPJPE 直接混比。",
@@ -3835,6 +4052,10 @@
       {
         "label": "DARK · 姿态研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dark"
+      },
+      {
+        "label": "Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unitranspose"
       }
     ],
     "notes": "",
