@@ -1,5 +1,185 @@
 [
   {
+    "id": "stb",
+    "name": "STB (Stereo Hand Pose Tracking Benchmark)",
+    "year": 2017,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "六种环境下单左手同步双目和主动深度记录，提供三维掌心及手指关节。",
+    "modalities": [
+      "RGB",
+      "Stereo",
+      "Depth",
+      "Video"
+    ],
+    "annotations": [
+      "21 个三维手部关节",
+      "掌心根（不是腕）",
+      "相机标定与同步序列"
+    ],
+    "scale": "12 段，每段 1,500 同步时刻，共 18,000 时刻；不可把双目视图与深度再相加。",
+    "access": "作者 GitHub 列出 OneDrive/Baidu 入口；未验证数据压缩包内容或成功下载。",
+    "license": "仓库 MIT 覆盖代码，数据和图像独立许可未核验。",
+    "url": "https://github.com/zhjwustc/icip17_stereo_hand_pose_dataset",
+    "notes": "native handPara 为 3×21×1500、毫米；校准投影可生成 2D，非额外手工 2D 标签。Hand3D 常用 15K/3K 时刻；转换器 B1Counting、B1Random 双视图可形成 6K 记录但非独立时刻。Hand3D 参考根/尺度 AUC=0.948 (20–50 mm)，Iqbal 根对齐 0.994，Lee FreiHAND→STB 无目标训练 EPE 36.1→34.9 mm；各协议不可同榜。",
+    "sources": [
+      {
+        "label": "创始论文",
+        "url": "https://jianbojiao.com/pdfs/icip.pdf#page=2"
+      },
+      {
+        "label": "作者标定与访问",
+        "url": "https://github.com/zhjwustc/icip17_stereo_hand_pose_dataset"
+      },
+      {
+        "label": "Hand3D 转换器",
+        "url": "https://raw.githubusercontent.com/lmb-freiburg/hand3d/master/data/stb/create_db.m"
+      },
+      {
+        "label": "Hand3D 指标",
+        "url": "https://arxiv.org/pdf/1705.01389#page=8"
+      },
+      {
+        "label": "Iqbal 指标",
+        "url": "https://arxiv.org/pdf/1804.09534#page=12"
+      },
+      {
+        "label": "Lee 迁移指标",
+        "url": "https://arxiv.org/pdf/2210.16788#page=6"
+      },
+      {
+        "label": "A Hand Pose Tracking Benchmark From Stereo Matching · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=stb-benchmark"
+      },
+      {
+        "label": "Learning to Estimate 3D Hand Pose From Single RGB Images · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand3d"
+      },
+      {
+        "label": "Hand Pose Estimation via Latent 2.5D Heatmap Regression · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=latent-25d-hand"
+      },
+      {
+        "label": "Image-Free Domain Generalization via CLIP for 3D Hand Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=clip-hand-domain-generalization"
+      }
+    ],
+    "papers": [
+      {
+        "title": "A Hand Pose Tracking Benchmark From Stereo Matching",
+        "url": "https://doi.org/10.1109/ICIP.2017.8296428",
+        "venue": "ICIP",
+        "year": 2017
+      },
+      {
+        "title": "Learning to Estimate 3D Hand Pose From Single RGB Images",
+        "url": "https://openaccess.thecvf.com/content_iccv_2017/html/Zimmermann_Learning_to_Estimate_ICCV_2017_paper.html",
+        "venue": "ICCV",
+        "year": 2017
+      },
+      {
+        "title": "Hand Pose Estimation via Latent 2.5D Heatmap Regression",
+        "url": "https://openaccess.thecvf.com/content_ECCV_2018/html/Umar_Iqbal_Hand_Pose_Estimation_ECCV_2018_paper.html",
+        "venue": "ECCV",
+        "year": 2018
+      },
+      {
+        "title": "Image-Free Domain Generalization via CLIP for 3D Hand Pose Estimation",
+        "url": "https://openaccess.thecvf.com/content/WACV2023/html/Lee_Image-Free_Domain_Generalization_via_CLIP_for_3D_Hand_Pose_Estimation_WACV_2023_paper.html",
+        "venue": "WACV",
+        "year": 2023
+      }
+    ],
+    "verified_at": "2026-12-26"
+  },
+  {
+    "id": "hint",
+    "name": "HInt (Hand Interactions in the Wild)",
+    "year": 2024,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "真实手物交互图像中可见或遮挡的二维手关节评测，补足室内或合成独立手基准。",
+    "modalities": [
+      "RGB",
+      "Video"
+    ],
+    "annotations": [
+      "21 个二维关节",
+      "逐关节遮挡标签",
+      "左/右手与实例"
+    ],
+    "scale": "约 40.4K 标注手（New Days 12.0K、EPIC-KITCHENS VISOR 5.3K、Ego4D 23.2K，各自四舍五入）。",
+    "access": "作者仓库列出部分下载包，包含全标注及 New Days/VISOR 帧；Ego4D 图像不在包内，须通过许可的原视频单独获取。未下载核验。",
+    "license": "仓库 MIT 不等于底层视频与标注独立的重分发许可；须分别核对。",
+    "url": "https://github.com/ddshan/hint",
+    "notes": "HInt 非 3D GT。HaMeR CVPR 表 3/4：未采用 HInt 训练时 VISOR PCK@0.10 可见 88.4、遮挡 61.8；采用 HInt 训练后遮挡 79.0，非纯架构跨域提升。Hand Visibility Detector 为 GT 框条件的可见性 mAP 0.897→0.931（非定位准确率）。ExtPose 自身 HaMeR 比较与创始表不同。",
+    "sources": [
+      {
+        "label": "创始论文 §4.2",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Pavlakos_Reconstructing_Hands_in_3D_with_Transformers_CVPR_2024_paper.pdf#page=4"
+      },
+      {
+        "label": "表 3–4",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Pavlakos_Reconstructing_Hands_in_3D_with_Transformers_CVPR_2024_paper.pdf#page=6"
+      },
+      {
+        "label": "作者部分发布",
+        "url": "https://github.com/ddshan/hint"
+      },
+      {
+        "label": "可见性评测",
+        "url": "https://arxiv.org/html/2608.11574v1#S5"
+      },
+      {
+        "label": "Reconstructing Hands in 3D with Transformers · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hamer"
+      },
+      {
+        "label": "HandOS: 3D Hand Reconstruction in One Stage · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handos"
+      },
+      {
+        "label": "Hand Visibility Detector: Per-Keypoint Visibility Estimation for Hands · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-visibility"
+      },
+      {
+        "label": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=extpose"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Reconstructing Hands in 3D with Transformers",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Pavlakos_Reconstructing_Hands_in_3D_with_Transformers_CVPR_2024_paper.html",
+        "venue": "CVPR",
+        "year": 2024
+      },
+      {
+        "title": "HandOS: 3D Hand Reconstruction in One Stage",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_HandOS_3D_Hand_Reconstruction_in_One_Stage_CVPR_2025_paper.html",
+        "venue": "CVPR",
+        "year": 2025
+      },
+      {
+        "title": "Hand Visibility Detector: Per-Keypoint Visibility Estimation for Hands",
+        "url": "https://arxiv.org/abs/2608.11574",
+        "venue": "arXiv",
+        "year": 2026
+      },
+      {
+        "title": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs",
+        "url": "https://proceedings.mlr.press/v267/chen25cs.html",
+        "venue": "ICML",
+        "year": 2025
+      }
+    ],
+    "verified_at": "2026-12-26"
+  },
+  {
     "id": "jrdb-pose",
     "name": "JRDB-Pose",
     "year": 2023,
@@ -117,6 +297,14 @@
       {
         "label": "PoseTrack21: A Dataset for Person Search, Multi-Object Tracking and Multi-Person Pose Tracking · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=posetrack21"
+      },
+      {
+        "label": "IMPose: Closed-Loop Correction Propagation for Interactive Multi-Person Pose Annotation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=impose"
+      },
+      {
+        "label": "A Gated Attention Transformer for Multi-Person Pose Tracking · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=gated-attention-pose-tracking"
       }
     ],
     "papers": [
@@ -125,6 +313,18 @@
         "url": "https://doi.org/10.1109/CVPR52688.2022.02029",
         "venue": "CVPR",
         "year": 2022
+      },
+      {
+        "title": "IMPose: Closed-Loop Correction Propagation for Interactive Multi-Person Pose Annotation",
+        "url": "https://arxiv.org/abs/2606.04480v2",
+        "venue": "arXiv",
+        "year": 2026
+      },
+      {
+        "title": "A Gated Attention Transformer for Multi-Person Pose Tracking",
+        "url": "https://arxiv.org/abs/2306.05807v2",
+        "venue": "ICCV Workshops",
+        "year": 2023
       }
     ],
     "verified_at": "2026-12-25"
@@ -184,6 +384,10 @@
       {
         "label": "AlphaPose: Whole-Body Regional Multi-Person Pose Estimation and Tracking in Real-Time · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=alphapose"
+      },
+      {
+        "label": "A Gated Attention Transformer for Multi-Person Pose Tracking · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=gated-attention-pose-tracking"
       }
     ],
     "papers": [
@@ -192,6 +396,12 @@
         "url": "https://doi.org/10.1109/CVPR.2018.00542",
         "venue": "CVPR",
         "year": 2018
+      },
+      {
+        "title": "A Gated Attention Transformer for Multi-Person Pose Tracking",
+        "url": "https://arxiv.org/abs/2306.05807v2",
+        "venue": "ICCV Workshops",
+        "year": 2023
       }
     ],
     "verified_at": "2026-12-25"
@@ -2676,6 +2886,10 @@
       {
         "label": "PB-HOI · 姿态研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pb-hoi"
+      },
+      {
+        "label": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=extpose"
       }
     ],
     "notes": "v3 于 2021 年发布，改进手与物体姿态标注。比较结果时注明 v2 或 v3，并使用对应测试集、评测真值和脚本参数。不要与 H2O 或 H₂O-3D 混淆。",
@@ -2687,6 +2901,12 @@
         "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Hampali_HOnnotate_A_Method_for_3D_Annotation_of_Hand_and_Object_CVPR_2020_paper.pdf",
         "venue": "CVPR",
         "year": 2020
+      },
+      {
+        "title": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs",
+        "url": "https://proceedings.mlr.press/v267/chen25cs.html",
+        "venue": "ICML",
+        "year": 2025
       }
     ]
   },
@@ -2984,6 +3204,10 @@
       {
         "label": "FreiHAND · 创始论文（Xpose 解读）",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=freihand"
+      },
+      {
+        "label": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=extpose"
       }
     ],
     "notes": "四种背景不能当作四倍独立姿态；HanCo 是扩展版本，应防止跨集泄漏。",
@@ -2994,6 +3218,12 @@
         "url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Zimmermann_FreiHAND_A_Dataset_for_Markerless_Capture_of_Hand_Pose_and_ICCV_2019_paper.html",
         "venue": "ICCV",
         "year": 2019
+      },
+      {
+        "title": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs",
+        "url": "https://proceedings.mlr.press/v267/chen25cs.html",
+        "venue": "ICML",
+        "year": 2025
       }
     ]
   },
@@ -3124,6 +3354,14 @@
       {
         "label": "TriCycleJEPA: Committing Skeleton Tokens to a Recurrent Tri-Modal Human State · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=tricyclejepa"
+      },
+      {
+        "label": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=extpose"
+      },
+      {
+        "label": "IMPose: Closed-Loop Correction Propagation for Interactive Multi-Person Pose Annotation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=impose"
       }
     ],
     "notes": "下游协议：OA-Skeleton ST 用 OpenPose 置信度低于 0.3 标记缺失关节，在 3DPW 的 24 个测试视频上补全已知缺失位置，不是官方 3DPW 端到端姿态排行榜。以 IMU 辅助 SMPL 的可见关节三维参考为输入时，论文表 3 的缺失关节 MPJPE 为 79.1 mm，带运动学回退的插值为 92.8 mm；四个躯干基准关节不参与打分，人体坐标系不可构造时还有 7.4% 缺失关节帧被排除。改用 OpenPose → VideoPose3D 的三维输入时，针对提升器输出训练的变体和结构基线在表 8 的 PA-MPJPE 分别为 139.7 和 139.4 mm。注意两表的输入质量与对齐指标不同。 CADENCE 的同输入、14 个身体关节实验比较时序去抖前后：加速度误差 17.4→5.4 mm/s²、PA-MPJPE 41.9→40.2 mm；不评价手势或世界坐标精度。",
@@ -3165,6 +3403,18 @@
       {
         "title": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting",
         "url": "https://arxiv.org/abs/2612.08494v1",
+        "venue": "arXiv",
+        "year": 2026
+      },
+      {
+        "title": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs",
+        "url": "https://proceedings.mlr.press/v267/chen25cs.html",
+        "venue": "ICML",
+        "year": 2025
+      },
+      {
+        "title": "IMPose: Closed-Loop Correction Propagation for Interactive Multi-Person Pose Annotation",
+        "url": "https://arxiv.org/abs/2606.04480v2",
         "venue": "arXiv",
         "year": 2026
       }

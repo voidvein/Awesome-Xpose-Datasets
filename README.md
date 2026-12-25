@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2026-12-26（UTC+8）
+
+- 补录 HInt 和 STB 两份手部基准（含源数据访问与许可说明），累计 116 项；新增 15 组双向关联。
+
 ## 最近更新 · 2026-12-25（UTC+8）
 
 - 新收录 PoseTrack（2017/18）、PoseTrack21、JRDB-Pose 三份基准的元数据与官方访问限制，共 114 项；新增 15 组双向关联。
