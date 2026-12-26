@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2026-12-27（UTC+8）
+
+- 补录真实测试集 MuPoTS-3D 与合成训练集 MuCo-3DHP，累计 118 项；新增 11 组双向关联。
+
 ## 最近更新 · 2026-12-26（UTC+8）
 
 - 补录 HInt 和 STB 两份手部基准（含源数据访问与许可说明），累计 116 项；新增 15 组双向关联。

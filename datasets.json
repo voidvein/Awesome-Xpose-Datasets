@@ -1,5 +1,134 @@
 [
   {
+    "id": "muco-3dhp",
+    "name": "MuCo-3DHP (Multiperson Composited 3D Human Pose)",
+    "year": 2018,
+    "category": "Human",
+    "dimensions": [
+      "3D",
+      "2D"
+    ],
+    "summary": "从 MPI-INF-3DHP 单人多相机图像和三维标注合成多人训练图，按深度处理遮挡并可增强人物外观和背景。",
+    "modalities": [
+      "RGB",
+      "Composited",
+      "Multiview"
+    ],
+    "annotations": [
+      "三维关节",
+      "二维投影关节",
+      "合成人员遮挡"
+    ],
+    "scale": "源数据 8 人、每人 2 套衣服、14 台相机；每个合成图 1–4 人，生成数量可控，具体下载包规模未核实。",
+    "access": "作者页面提供合成脚本入口；需原始 MPI-INF-3DHP 素材及相应使用授权，未运行或验证完整归档。",
+    "license": "脚本与 MPI-INF-3DHP 源数据的许可需分别核对；不代表合成图可再分发。",
+    "url": "https://vcai.mpi-inf.mpg.de/projects/SingleShotMultiPerson/",
+    "notes": "训练用合成图与 MuPoTS 真实测试场景分开。基于分割掩码及同相机三维坐标进行深度排序，真实多人动作仍未完全模拟。ORPM 表 2 MPI-INF-3DHP 测试的多人训练版本 73.4 3DPCK vs 单人版本 75.2，不能以合成数据数量推断普遍增益。",
+    "sources": [
+      {
+        "label": "合成训练集 §3.1",
+        "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=3"
+      },
+      {
+        "label": "训练与实验",
+        "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=7"
+      },
+      {
+        "label": "来源数据",
+        "url": "https://vcai.mpi-inf.mpg.de/3dhp-dataset/"
+      },
+      {
+        "label": "Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=orpm-single-shot"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB",
+        "url": "https://doi.org/10.1109/3DV.2018.00024",
+        "venue": "3DV",
+        "year": 2018
+      }
+    ],
+    "verified_at": "2026-12-27"
+  },
+  {
+    "id": "mupots-3d",
+    "name": "MuPoTS-3D (Multiperson Pose Test Set in 3D)",
+    "year": 2018,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "真实多人场景三维姿态测试集，含室内外遮挡与人际互动；不同于合成训练数据 MuCo-3DHP。",
+    "modalities": [
+      "RGB",
+      "Video",
+      "Multiview"
+    ],
+    "annotations": [
+      "真实三维人体关节",
+      "逐关节遮挡标注",
+      "人员实例"
+    ],
+    "scale": "超过 8,000 帧、20 段（5 室内/15 室外），8 人总体，每场景最多 3 名有标注受试者；评估 14 关节。",
+    "access": "作者项目给出 MuPoTS 入口；小型评估包和完整约 5.6 GB 图像压缩包不同，未核验完整下载。",
+    "license": "数据许可与重分发条款未核验；按作者来源和数据条款确认。",
+    "url": "https://vcai.mpi-inf.mpg.de/projects/SingleShotMultiPerson/",
+    "notes": "真实拍摄，不是 MuCo 合成测试划分。3DPCK 阈值 150 mm；原文骨盆相对且区分全体和匹配人员。Mehta 表 1 ORPM vs LCR-Net 全部 65.0/53.8%，匹配 69.8/62.4%；LCR-Net 是后续比较，不是其创始论文报告。DRM 表 1 匹配相对/绝对 PCK 85.1/41.0，全体 80.9/39.3；同表 HMOR 全体 82.0/43.8。不得用匹配数与全体数混排。",
+    "sources": [
+      {
+        "label": "创始数据说明",
+        "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=4"
+      },
+      {
+        "label": "基准表 1",
+        "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=7"
+      },
+      {
+        "label": "DRM 表 1",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.pdf#page=7"
+      },
+      {
+        "label": "评估与数据配置",
+        "url": "https://github.com/VIML-CVDL/3D-Multi-Person-Pose#mupots-dataset"
+      },
+      {
+        "label": "Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=orpm-single-shot"
+      },
+      {
+        "label": "Single-Stage Is Enough: Multi-Person Absolute 3D Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=drm-absolute"
+      },
+      {
+        "label": "LCR-Net: Localization-Classification-Regression for Human Pose · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=lcrnet"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB",
+        "url": "https://doi.org/10.1109/3DV.2018.00024",
+        "venue": "3DV",
+        "year": 2018
+      },
+      {
+        "title": "Single-Stage Is Enough: Multi-Person Absolute 3D Pose Estimation",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.html",
+        "venue": "CVPR",
+        "year": 2022
+      },
+      {
+        "title": "LCR-Net: Localization-Classification-Regression for Human Pose",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Rogez_LCR-Net_Localization-Classification-Regression_for_CVPR_2017_paper.html",
+        "venue": "CVPR",
+        "year": 2017
+      }
+    ],
+    "verified_at": "2026-12-27"
+  },
+  {
     "id": "stb",
     "name": "STB (Stereo Hand Pose Tracking Benchmark)",
     "year": 2017,
@@ -2310,6 +2439,14 @@
       {
         "label": "EgoWrist · 多视角评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egowrist"
+      },
+      {
+        "label": "JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=jump-hand"
+      },
+      {
+        "label": "POEM: Reconstructing Hand in a Point Embedded Multi-View Stereo · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-poem-reconstructing-hand-in-a-point-embedded-multi-view-stereo"
       }
     ],
     "notes": "项目摘要旧口径为 230K 图像/50K 姿态；本条采用工具包完整版本，切分会过滤部分视野外关键点。 HaNDF 的表 2 使用 OakInk 原版并给各方法真值物体几何。AlignSDF 加条件先验后 MPJPE 10.50→10.17 mm，但网格相交体积指标 0.82→0.87；不要与 OakInk2 或预测物体设置混比。",
@@ -2341,6 +2478,18 @@
         "url": "https://arxiv.org/html/2611.08578v1",
         "venue": "NeurIPS（已接收）",
         "year": 2026
+      },
+      {
+        "title": "JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction",
+        "url": "https://doi.org/10.1109/CVPR54509.2026.02645",
+        "venue": "CVPR",
+        "year": 2026
+      },
+      {
+        "title": "POEM: Reconstructing Hand in a Point Embedded Multi-View Stereo",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yang_POEM_Reconstructing_Hand_in_a_Point_Embedded_Multi-View_Stereo_CVPR_2023_paper.html",
+        "venue": "CVPR",
+        "year": 2023
       }
     ]
   },
@@ -2508,6 +2657,14 @@
       {
         "label": "PB-HOI · 姿态研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pb-hoi"
+      },
+      {
+        "label": "JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=jump-hand"
+      },
+      {
+        "label": "POEM: Reconstructing Hand in a Point Embedded Multi-View Stereo · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-poem-reconstructing-hand-in-a-point-embedded-multi-view-stereo"
       }
     ],
     "notes": "区分各评测划分和 MANO 外部模型许可。 HaNDF 的单图下游表 2 给各方法真值物体几何；AlignSDF 的手部 MPJPE 17.19→16.97 mm。该数字衡量已知物体条件下的手部修正，不是预测物体重建的成绩。 S0 默认按序列（训练／验证／测试 800／40／160），训练涵盖全部 10 人，非未见人物测试。S1 按人物（7／1／2），S2 按相机（6／1／1），S3 按被抓握物体（15／2／3）；S3 的测试物体仍可能在训练图像中静置出现。HORCRUX 另一实验使用 S0 的抓握帧，报告 MJE 10.12 mm、PA-MJE 4.95 mm，物体用网格条件；不与已知物体条件下的 HaNDF 作直接排名。 GenHOI 的 S3 交互帧实验在三个被抓握留出物体上报告物体 ADD-0.5D AUC 89.34%（UniHOPE 43.06%）；手关节 MJE 为 13.67 和 13.31 mm，不能把物体增益写成手部改善。",
@@ -2551,6 +2708,18 @@
         "url": "https://doi.org/10.1007/978-3-032-37324-3_37",
         "year": 2026,
         "venue": "ECCV（下游评测）"
+      },
+      {
+        "title": "JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction",
+        "url": "https://doi.org/10.1109/CVPR54509.2026.02645",
+        "venue": "CVPR",
+        "year": 2026
+      },
+      {
+        "title": "POEM: Reconstructing Hand in a Point Embedded Multi-View Stereo",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yang_POEM_Reconstructing_Hand_in_a_Point_Embedded_Multi-View_Stereo_CVPR_2023_paper.html",
+        "venue": "CVPR",
+        "year": 2023
       }
     ]
   },
@@ -2890,6 +3059,14 @@
       {
         "label": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=extpose"
+      },
+      {
+        "label": "JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=jump-hand"
+      },
+      {
+        "label": "POEM: Reconstructing Hand in a Point Embedded Multi-View Stereo · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-poem-reconstructing-hand-in-a-point-embedded-multi-view-stereo"
       }
     ],
     "notes": "v3 于 2021 年发布，改进手与物体姿态标注。比较结果时注明 v2 或 v3，并使用对应测试集、评测真值和脚本参数。不要与 H2O 或 H₂O-3D 混淆。",
@@ -2907,6 +3084,18 @@
         "url": "https://proceedings.mlr.press/v267/chen25cs.html",
         "venue": "ICML",
         "year": 2025
+      },
+      {
+        "title": "JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction",
+        "url": "https://doi.org/10.1109/CVPR54509.2026.02645",
+        "venue": "CVPR",
+        "year": 2026
+      },
+      {
+        "title": "POEM: Reconstructing Hand in a Point Embedded Multi-View Stereo",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yang_POEM_Reconstructing_Hand_in_a_Point_Embedded_Multi-View_Stereo_CVPR_2023_paper.html",
+        "venue": "CVPR",
+        "year": 2023
       }
     ]
   },
@@ -3652,6 +3841,10 @@
       {
         "label": "ManiPose: Manifold-Constrained Multi-Hypothesis 3D Human Pose Estimation · 真值二维点、五候选",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=manipose"
+      },
+      {
+        "label": "Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=orpm-single-shot"
       }
     ],
     "notes": "官方记录 TS3/TS4/TS6 标注修订，使用时应记录版本。",
@@ -3674,6 +3867,12 @@
         "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c223aaf2c89379cbde179858d3af1b0d-Abstract-Conference.html",
         "venue": "NeurIPS",
         "year": 2024
+      },
+      {
+        "title": "Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB",
+        "url": "https://doi.org/10.1109/3DV.2018.00024",
+        "venue": "3DV",
+        "year": 2018
       }
     ]
   },
