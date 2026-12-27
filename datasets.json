@@ -1,5 +1,62 @@
 [
   {
+    "id": "ganerated-hands",
+    "name": "GANerated Hands Dataset",
+    "year": 2018,
+    "category": "Hand",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "summary": "合成手部图像经过保持几何一致的 GAN 外观转换，提供二维和三维关节监督。",
+    "modalities": [
+      "RGB",
+      "Synthetic"
+    ],
+    "annotations": [
+      "21 个二维关键点",
+      "中指 MCP 相对归一化三维关节",
+      "原相机坐标三维关节",
+      "裁剪变换"
+    ],
+    "scale": "331,499 张 256×256 RGB 裁剪；188,050 张有物体、143,449 张无物体。v2（2018-06-28）修订三维并添加二维标注。",
+    "access": "作者提供 33.7 GB 压缩包及 SHA-256、独立 30.6 GB 实拍手归档；README 可访问，未下载或核验完整归档。",
+    "license": "限科学、非商业使用；基于数据的软件/模型亦限非商业；禁止重分发、出售或发布受许可数据/衍生载荷，需引用创始论文。",
+    "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/GANeratedDataset.htm",
+    "notes": "原图 640×480，裁剪 256×256；crop_params 提供左上角及比例。joint_pos 以中指 MCP 为原点，腕与 MCP 距离归一为 1，不能直接作为毫米；joint_pos_global 为裁剪前原始相机坐标，二维 crop UV 与原相机内参需按裁剪变换对应。原论文约 44 万训练样本（60% GANerated）与发布归档数量不同。",
+    "sources": [
+      {
+        "label": "官方数据与下载",
+        "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/GANeratedDataset.htm"
+      },
+      {
+        "label": "标注及坐标 README",
+        "url": "https://handtracker.mpi-inf.mpg.de/data/GANeratedDataset/README.txt"
+      },
+      {
+        "label": "官方许可",
+        "url": "https://handtracker.mpi-inf.mpg.de/data/GANeratedDataset/license.txt"
+      },
+      {
+        "label": "创始论文训练与评测",
+        "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=7"
+      },
+      {
+        "label": "GANerated Hands for Real-Time 3D Hand Tracking from Monocular RGB · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ganerated-hands"
+      }
+    ],
+    "papers": [
+      {
+        "title": "GANerated Hands for Real-Time 3D Hand Tracking from Monocular RGB",
+        "url": "https://doi.org/10.1109/CVPR.2018.00013",
+        "venue": "CVPR",
+        "year": 2018
+      }
+    ],
+    "verified_at": "2026-12-28"
+  },
+  {
     "id": "muco-3dhp",
     "name": "MuCo-3DHP (Multiperson Composited 3D Human Pose)",
     "year": 2018,
@@ -40,6 +97,14 @@
       {
         "label": "Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=orpm-single-shot"
+      },
+      {
+        "label": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hmor"
+      },
+      {
+        "label": "Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cdmp-rootnet-posenet"
       }
     ],
     "papers": [
@@ -48,6 +113,18 @@
         "url": "https://doi.org/10.1109/3DV.2018.00024",
         "venue": "3DV",
         "year": 2018
+      },
+      {
+        "title": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation",
+        "url": "https://doi.org/10.1007/978-3-030-58580-8_15",
+        "venue": "ECCV",
+        "year": 2020
+      },
+      {
+        "title": "Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image",
+        "url": "https://doi.org/10.1109/ICCV.2019.01023",
+        "venue": "ICCV",
+        "year": 2019
       }
     ],
     "verified_at": "2026-12-27"
@@ -104,6 +181,14 @@
       {
         "label": "LCR-Net: Localization-Classification-Regression for Human Pose · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=lcrnet"
+      },
+      {
+        "label": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hmor"
+      },
+      {
+        "label": "Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cdmp-rootnet-posenet"
       }
     ],
     "papers": [
@@ -124,6 +209,18 @@
         "url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Rogez_LCR-Net_Localization-Classification-Regression_for_CVPR_2017_paper.html",
         "venue": "CVPR",
         "year": 2017
+      },
+      {
+        "title": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation",
+        "url": "https://doi.org/10.1007/978-3-030-58580-8_15",
+        "venue": "ECCV",
+        "year": 2020
+      },
+      {
+        "title": "Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image",
+        "url": "https://doi.org/10.1109/ICCV.2019.01023",
+        "venue": "ICCV",
+        "year": 2019
       }
     ],
     "verified_at": "2026-12-27"
@@ -193,6 +290,10 @@
       {
         "label": "Image-Free Domain Generalization via CLIP for 3D Hand Pose Estimation · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=clip-hand-domain-generalization"
+      },
+      {
+        "label": "GANerated Hands for Real-Time 3D Hand Tracking from Monocular RGB · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ganerated-hands"
       }
     ],
     "papers": [
@@ -219,6 +320,12 @@
         "url": "https://openaccess.thecvf.com/content/WACV2023/html/Lee_Image-Free_Domain_Generalization_via_CLIP_for_3D_Hand_Pose_Estimation_WACV_2023_paper.html",
         "venue": "WACV",
         "year": 2023
+      },
+      {
+        "title": "GANerated Hands for Real-Time 3D Hand Tracking from Monocular RGB",
+        "url": "https://doi.org/10.1109/CVPR.2018.00013",
+        "venue": "CVPR",
+        "year": 2018
       }
     ],
     "verified_at": "2026-12-26"
@@ -1205,6 +1312,10 @@
       {
         "label": "IDEA X-Pose · UniKPT 数据来源",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=idea-x-pose"
+      },
+      {
+        "label": "SRHandNet: Real-Time 2D Hand Pose Estimation with Simultaneous Region Localization · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=srhandnet"
       }
     ],
     "papers": [
@@ -1213,6 +1324,12 @@
         "url": "https://doi.org/10.1109/TCSVT.2018.2879980",
         "venue": "TCSVT",
         "year": 2019
+      },
+      {
+        "title": "SRHandNet: Real-Time 2D Hand Pose Estimation with Simultaneous Region Localization",
+        "url": "https://doi.org/10.1109/TIP.2019.2955280",
+        "venue": "IEEE TIP",
+        "year": 2020
       }
     ],
     "verified_at": "2026-12-12"
@@ -3551,6 +3668,10 @@
       {
         "label": "IMPose: Closed-Loop Correction Propagation for Interactive Multi-Person Pose Annotation · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=impose"
+      },
+      {
+        "label": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hmor"
       }
     ],
     "notes": "下游协议：OA-Skeleton ST 用 OpenPose 置信度低于 0.3 标记缺失关节，在 3DPW 的 24 个测试视频上补全已知缺失位置，不是官方 3DPW 端到端姿态排行榜。以 IMU 辅助 SMPL 的可见关节三维参考为输入时，论文表 3 的缺失关节 MPJPE 为 79.1 mm，带运动学回退的插值为 92.8 mm；四个躯干基准关节不参与打分，人体坐标系不可构造时还有 7.4% 缺失关节帧被排除。改用 OpenPose → VideoPose3D 的三维输入时，针对提升器输出训练的变体和结构基线在表 8 的 PA-MPJPE 分别为 139.7 和 139.4 mm。注意两表的输入质量与对齐指标不同。 CADENCE 的同输入、14 个身体关节实验比较时序去抖前后：加速度误差 17.4→5.4 mm/s²、PA-MPJPE 41.9→40.2 mm；不评价手势或世界坐标精度。",
@@ -3606,6 +3727,12 @@
         "url": "https://arxiv.org/abs/2606.04480v2",
         "venue": "arXiv",
         "year": 2026
+      },
+      {
+        "title": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation",
+        "url": "https://doi.org/10.1007/978-3-030-58580-8_15",
+        "venue": "ECCV",
+        "year": 2020
       }
     ]
   },
@@ -4176,6 +4303,10 @@
       {
         "label": "OmniHMR: Non-parametric Human Mesh Recovery across Ages and Anatomies · 幼儿序列评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=omnihmr"
+      },
+      {
+        "label": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hmor"
       }
     ],
     "notes": "2016 为官方公开发布年；系统论文始于 2015。各序列可用标注不同。",
@@ -4186,6 +4317,12 @@
         "url": "https://openaccess.thecvf.com/content_iccv_2015/papers/Joo_Panoptic_Studio_A_ICCV_2015_paper.pdf",
         "venue": "ICCV",
         "year": 2015
+      },
+      {
+        "title": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation",
+        "url": "https://doi.org/10.1007/978-3-030-58580-8_15",
+        "venue": "ECCV",
+        "year": 2020
       }
     ]
   },
@@ -4339,6 +4476,14 @@
       {
         "label": "Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unitranspose"
+      },
+      {
+        "label": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hmor"
+      },
+      {
+        "label": "Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cdmp-rootnet-posenet"
       }
     ],
     "notes": "2014 为 COCO 数据集论文年份；具体实验应注明 2017 等划分版本。",
@@ -4349,6 +4494,18 @@
         "url": "https://doi.org/10.1007/978-3-319-10602-1_48",
         "venue": "ECCV",
         "year": 2014
+      },
+      {
+        "title": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation",
+        "url": "https://doi.org/10.1007/978-3-030-58580-8_15",
+        "venue": "ECCV",
+        "year": 2020
+      },
+      {
+        "title": "Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image",
+        "url": "https://doi.org/10.1109/ICCV.2019.01023",
+        "venue": "ICCV",
+        "year": 2019
       }
     ]
   },
@@ -4407,6 +4564,18 @@
       {
         "label": "TriCycleJEPA: Committing Skeleton Tokens to a Recurrent Tri-Modal Human State · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=tricyclejepa"
+      },
+      {
+        "label": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hmor"
+      },
+      {
+        "label": "Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cdmp-rootnet-posenet"
+      },
+      {
+        "label": "Prior-guided decoupled convolutional fusion network for multi-view 3D human pose estimation · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=prior-guided-decoupled-mv"
       }
     ],
     "notes": "2014 为 TPAMI 卷期年；不把不同协议的 MPJPE 直接混比。",
@@ -4435,6 +4604,24 @@
         "url": "https://arxiv.org/abs/2210.11179v1",
         "venue": "arXiv",
         "year": 2022
+      },
+      {
+        "title": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation",
+        "url": "https://doi.org/10.1007/978-3-030-58580-8_15",
+        "venue": "ECCV",
+        "year": 2020
+      },
+      {
+        "title": "Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image",
+        "url": "https://doi.org/10.1109/ICCV.2019.01023",
+        "venue": "ICCV",
+        "year": 2019
+      },
+      {
+        "title": "Prior-guided decoupled convolutional fusion network for multi-view 3D human pose estimation",
+        "url": "https://doi.org/10.1088/1361-6501/aebd06",
+        "venue": "Measurement Science and Technology",
+        "year": 2027
       }
     ]
   },
