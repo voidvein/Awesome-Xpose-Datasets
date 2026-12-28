@@ -1,5 +1,73 @@
 [
   {
+    "id": "unrealego-rw",
+    "name": "UnrealEgo-RW",
+    "year": 2024,
+    "category": "Human",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "summary": "眼镜式双鱼眼相机捕捉真实人体运动，提供相机及设备相对三维人体关键点与二维投影。",
+    "modalities": [
+      "RGB",
+      "Stereo"
+    ],
+    "annotations": [
+      "16 个身体关节",
+      "左右相机三维关节",
+      "二维重投影关键点",
+      "设备相对三维关节",
+      "相机标定"
+    ],
+    "scale": "约 130,000 对双目图像（260,000 张单目图像）；1024×1024。官方建议约 170 GB 可用空间。",
+    "access": "官方提供训练/验证及测试 RGB 与 pose 下载脚本、划分 txt 和标定文件；测试集于 2025-12-12 公开。未下载完整数据。",
+    "license": "Simplified BSD License（官方 UnrealEgo2/UnrealEgo-RW v1.0，2024 Max Planck Institute for Informatics）；不要将早期 UnrealEgo 非商业条款混作本版本。",
+    "url": "https://unrealego.mpi-inf.mpg.de/",
+    "notes": "左右相机相对三维点使用 OpenCV 坐标，device_pts3d 以双目相机中点为原点。官方基准为 16 个关节，与 UnrealEgo2 的 72 点合成标签及坐标不直接兼容；EgoReal 使用 15 点髋相对协议，不能直接对比原 16 点设备相对误差。",
+    "sources": [
+      {
+        "label": "官方下载与许可",
+        "url": "https://unrealego.mpi-inf.mpg.de/"
+      },
+      {
+        "label": "创始论文",
+        "url": "https://arxiv.org/pdf/2401.00889v2"
+      },
+      {
+        "label": "项目与样例",
+        "url": "https://4dqv.mpi-inf.mpg.de/UnrealEgo2/"
+      },
+      {
+        "label": "推理实现",
+        "url": "https://github.com/hiroyasuakada/3D-Human-Pose-Perception-from-Egocentric-Stereo-Videos"
+      },
+      {
+        "label": "3D Human Pose Perception from Egocentric Stereo Videos · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egocentric-stereo-video-akada"
+      },
+      {
+        "label": "EgoReal: Scaling Egocentric 3D Human Pose Estimation in the Wild · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egoreal"
+      }
+    ],
+    "papers": [
+      {
+        "title": "3D Human Pose Perception from Egocentric Stereo Videos",
+        "url": "https://doi.org/10.1109/CVPR52733.2024.00079",
+        "venue": "CVPR",
+        "year": 2024
+      },
+      {
+        "title": "EgoReal: Scaling Egocentric 3D Human Pose Estimation in the Wild",
+        "url": "https://arxiv.org/abs/2612.26540v1",
+        "venue": "arXiv",
+        "year": 2026
+      }
+    ],
+    "verified_at": "2026-12-29"
+  },
+  {
     "id": "ganerated-hands",
     "name": "GANerated Hands Dataset",
     "year": 2018,
@@ -1553,7 +1621,11 @@
     "sources": [
       "https://github.com/brown-ivl/GigaHands",
       "https://arxiv.org/html/2412.04244v2",
-      "https://huggingface.co/datasets/freddie007/GigaHands"
+      "https://huggingface.co/datasets/freddie007/GigaHands",
+      {
+        "label": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handloop"
+      }
     ],
     "notes": "目录年份按 CVPR 2025，首版预印本为 2024；下载迁移并非新论文发表。关键点通过自动二维估计、多视角三角化、平滑和 MANO 拟合产生，不是全量人工真值。需区分原始三角化关键点、归一化 MANO 关键点与物体对齐坐标关键点；不能将多视角图像数当独立姿态数。",
     "verified_at": "2026-11-18",
@@ -1563,6 +1635,12 @@
         "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Fu_GigaHands_A_Massive_Annotated_Dataset_of_Bimanual_Hand_Activities_CVPR_2025_paper.html",
         "venue": "CVPR",
         "year": 2025
+      },
+      {
+        "title": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction",
+        "url": "https://arxiv.org/abs/2612.27022v1",
+        "venue": "arXiv",
+        "year": 2026
       }
     ]
   },
@@ -1798,6 +1876,10 @@
       {
         "label": "MetHoR · 姿态评测",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=methor"
+      },
+      {
+        "label": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handloop"
       }
     ],
     "notes": "2024 首次公开，正式论文 CVPR 2025；不要把发布时间与论文年份混用。 下游 StableHand 在 244 个 150 帧测试片段上评估世界坐标双手重建，纳入检测失败但真值有效的手部帧。v2 表 1 的 W-MPJPE 为 57.83 mm（HaWoR 71.89 mm），世界坐标以首帧相机为锚、重力对齐，但不事后拟合对齐；只扣除逐帧腕部平移的是另一指标 WA-MPJPE。作者代码文档的 45.19 mm 是另行发布的增强版，不是原论文数字，也不代表原数据集榜单。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在双方均未见的 HOT3D 片段，W-MPJPE 从 46.76 降至 14.20 mm；不是全量测试集结果。 CHI 2026 的 ObHa 筛选 HOT3D 单手操作，给定物体初始位姿与手部轨迹，测试检出 65/68 次抓取；已检出抓取中成功检出 53/65 次释放。两类事件都成功的片段，抓取／释放的有符号时间误差中位数为 −99／−297 ms。该结果不覆盖双手交接；补充材料的具体时间区间文件未核验。 BOP-Refer 在验证和测试各使用 300 张 HOT3D 图像；验证框公开，测试真值由服务器保留。它只评测单帧文本指代物体定位，不提供连续跟踪或新手部标注。",
@@ -1845,6 +1927,12 @@
         "year": 2026,
         "venue": "arXiv",
         "url": "https://arxiv.org/abs/2612.18207v1"
+      },
+      {
+        "title": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction",
+        "url": "https://arxiv.org/abs/2612.27022v1",
+        "venue": "arXiv",
+        "year": 2026
       }
     ]
   },
@@ -1892,6 +1980,10 @@
       {
         "label": "Touch-AoE / FeelFormer · 姿态研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=touch-aoe"
+      },
+      {
+        "label": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handloop"
       }
     ],
     "notes": "官方注明预览版标注可能继续改变，实验须固定版本。 下游 HORCRUX 表 2 采用论文自定的序列级划分，在同一 OakInk2 测试中，仅在 OakInk2 训练的 MRRPE 为 43.35 mm，仅用 H2O 训练后迁移为 66.29 mm；不与两库混合训练行混用。 CVPR 补充材料的手网格估计按序列划分，训练／验证／测试约 70%／5%／25%；与 HORCRUX 下游自定义的序列划分区分。",
@@ -1923,6 +2015,12 @@
         "url": "https://arxiv.org/abs/2611.31812v1",
         "year": 2026,
         "venue": "arXiv（下游重建）"
+      },
+      {
+        "title": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction",
+        "url": "https://arxiv.org/abs/2612.27022v1",
+        "venue": "arXiv",
+        "year": 2026
       }
     ]
   },
@@ -1991,6 +2089,10 @@
       {
         "label": "Touch-AoE / FeelFormer · 姿态研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=touch-aoe"
+      },
+      {
+        "label": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handloop"
       }
     ],
     "notes": "不能把渲染深度当作实测深度；使用前检查模型与数据各自条款。 下游 StableHand 的 P2 结果来自 s05 验证者的第一视角视频（34 段切成 155 个 150 帧片段），不是私有排行榜测试者 s03；s05 也排除在论文的多数据集质量网络预训练之外。v2 表 2 报告 W-MPJPE 124.59 mm（HMP-SLAM 166.21 mm）；双手均有效时的腕间相对误差 MRRPE 为 93.71 mm（HaWoR 112.36 mm）。增强版文档的 92.52 mm 另列，不能视为论文原方法或私榜成绩。 下游 MemHand（arXiv 2026）表 3 对照官方增强版 StableHand：在 StableHand 世界坐标基准中，W-MPJPE 从 91.25 降至 39.05 mm，加速度误差从 3.31 升至 3.54。增强版用真值手形，MemHand 用预测手形。 EgoHandICL 表 1 的 P-MPJPE 5.5→4.0 mm 为论文通用设置，不计漏检；不要与完整基准的含漏检结果混用。",
@@ -2040,6 +2142,12 @@
         "year": 2026,
         "venue": "arXiv",
         "url": "https://arxiv.org/abs/2612.18207v1"
+      },
+      {
+        "title": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction",
+        "url": "https://arxiv.org/abs/2612.27022v1",
+        "venue": "arXiv",
+        "year": 2026
       }
     ]
   },
@@ -2782,6 +2890,10 @@
       {
         "label": "POEM: Reconstructing Hand in a Point Embedded Multi-View Stereo · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-poem-reconstructing-hand-in-a-point-embedded-multi-view-stereo"
+      },
+      {
+        "label": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handloop"
       }
     ],
     "notes": "区分各评测划分和 MANO 外部模型许可。 HaNDF 的单图下游表 2 给各方法真值物体几何；AlignSDF 的手部 MPJPE 17.19→16.97 mm。该数字衡量已知物体条件下的手部修正，不是预测物体重建的成绩。 S0 默认按序列（训练／验证／测试 800／40／160），训练涵盖全部 10 人，非未见人物测试。S1 按人物（7／1／2），S2 按相机（6／1／1），S3 按被抓握物体（15／2／3）；S3 的测试物体仍可能在训练图像中静置出现。HORCRUX 另一实验使用 S0 的抓握帧，报告 MJE 10.12 mm、PA-MJE 4.95 mm，物体用网格条件；不与已知物体条件下的 HaNDF 作直接排名。 GenHOI 的 S3 交互帧实验在三个被抓握留出物体上报告物体 ADD-0.5D AUC 89.34%（UniHOPE 43.06%）；手关节 MJE 为 13.67 和 13.31 mm，不能把物体增益写成手部改善。",
@@ -2837,6 +2949,12 @@
         "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yang_POEM_Reconstructing_Hand_in_a_Point_Embedded_Multi-View_Stereo_CVPR_2023_paper.html",
         "venue": "CVPR",
         "year": 2023
+      },
+      {
+        "title": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction",
+        "url": "https://arxiv.org/abs/2612.27022v1",
+        "venue": "arXiv",
+        "year": 2026
       }
     ]
   },
@@ -3184,6 +3302,10 @@
       {
         "label": "POEM: Reconstructing Hand in a Point Embedded Multi-View Stereo · 相关研究",
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-poem-reconstructing-hand-in-a-point-embedded-multi-view-stereo"
+      },
+      {
+        "label": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handloop"
       }
     ],
     "notes": "v3 于 2021 年发布，改进手与物体姿态标注。比较结果时注明 v2 或 v3，并使用对应测试集、评测真值和脚本参数。不要与 H2O 或 H₂O-3D 混淆。",
@@ -3213,6 +3335,12 @@
         "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yang_POEM_Reconstructing_Hand_in_a_Point_Embedded_Multi-View_Stereo_CVPR_2023_paper.html",
         "venue": "CVPR",
         "year": 2023
+      },
+      {
+        "title": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction",
+        "url": "https://arxiv.org/abs/2612.27022v1",
+        "venue": "arXiv",
+        "year": 2026
       }
     ]
   },
@@ -3253,6 +3381,10 @@
       {
         "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=interhand26m",
         "label": "InterHand2.6M · 创始论文（Xpose 解读）"
+      },
+      {
+        "label": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction · 相关研究",
+        "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handloop"
       }
     ],
     "notes": "必须注明 5 fps/30 fps 及 H/M/H+M 标注组合；MANO 拟合不等同于直接扫描真值。",
@@ -3295,6 +3427,12 @@
         "url": "https://arxiv.org/abs/2008.09309",
         "venue": "ECCV",
         "year": 2020
+      },
+      {
+        "title": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction",
+        "url": "https://arxiv.org/abs/2612.27022v1",
+        "venue": "arXiv",
+        "year": 2026
       }
     ]
   },

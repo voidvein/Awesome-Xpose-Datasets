@@ -48,3 +48,36 @@ assert.ok(css.includes('.preview-caption{height:43px;min-height:43px;max-height:
 console.log('PASS: common real/placeholder preview geometry, equal caption heights and mobile ratio override.');
 
 assert.doesNotMatch(html, /aria-label=["']最近更新["']/u, 'Catalog must not show a daily update banner');
+
+// Cross-catalog links remain in sources, separate from founding-paper metadata.
+const idsFor=(q,f={})=>filterDatasets(data,{...f,query:q}).map(x=>x.id).sort();
+const hasAll=(q,ids)=>{const found=idsFor(q);for(const id of ids)assert.ok(found.includes(id),q+' misses '+id);};
+hasAll('CDMP',['muco-3dhp','mupots-3d','coco-keypoints','human36m']);
+hasAll('cdmp rootnet posenet',['muco-3dhp','mupots-3d','coco-keypoints','human36m']);
+hasAll('CATCH',['hot3d','h2o']);
+hasAll('PoseFix',['coco-keypoints']);
+hasAll('Touch-AoE',['touch-aoe-gt','egodex','oakink2','arctic','h2o']);
+hasAll('EventEgoHands++',['hot3d','n-hot3d','eeh-r']);
+assert.deepEqual(idsFor('OneHand10K'),['onehand10k']);
+assert.equal(idsFor('arxiv.org').length,0);
+const linked=normalize({id:'web-test',name:'Web test',year:2020,categories:['Hand'],dimensions:['3D'],modalities:['RGB'],papers:[paper],sources:[
+  {url:'https://voidvein.github.io/Awesome-Xpose-estimation/#paper=example-method',label:'Example Method Lite'},
+  'https://voidvein.github.io/Awesome-Xpose-estimation/#paper=string-source',
+  {url:'https://voidvein.github.io.evil.example/Awesome-Xpose-estimation/#paper=forged',label:'ForgedLabel'},
+  {url:'https://voidvein.github.io:444/Awesome-Xpose-estimation/#paper=bad-port',label:'BadPortLabel'},
+  {url:'https://voidvein.github.io/Awesome-Xpose-estimation-other/#paper=wrong-path',label:'WrongPathLabel'},
+  {url:'https://voidvein.github.io/Awesome-Xpose-estimation/?x=1#paper=unexpected-query',label:'UnexpectedQuery'},
+  {url:'https://voidvein.github.io/Awesome-Xpose-estimation/#paper=bad&extra=1',label:'MalformedHash'},
+  {url:'https://example.com/ordinary',label:'OrdinarySourceLabel'},
+]});
+const findLinked=query=>filterDatasets([linked],{query}).length;
+assert.equal(findLinked('Example Method Lite'),1);
+assert.equal(findLinked('example-method'),1);
+assert.equal(findLinked('string source'),1);
+for(const q of ['ForgedLabel','BadPortLabel','WrongPathLabel','UnexpectedQuery','MalformedHash','OrdinarySourceLabel','voidvein.github.io','example.com'])assert.equal(findLinked(q),0,q);
+assert.equal(filterDatasets([linked],{query:'example-method',category:'Head'}).length,0);
+assert.equal(filterDatasets([linked],{query:'example-method',year:'2021'}).length,0);
+assert.deepEqual(yearCounts([linked],{query:'example-method',year:'2021'}),[{year:2020,count:1}]);
+assert.deepEqual(datasetPapers(linked),[paper]);
+assert.equal(JSON.stringify(data),before);
+console.log('PASS: verified cross-catalog source labels and paper IDs searchable; non-catalog sources remain unindexed; filters/chart and founding citations preserved.');

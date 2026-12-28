@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2026-12-29（UTC+8）
+
+- 补录 UnrealEgo-RW，累计 120 项；新增 9 组双向关联，修复按关联论文名称检索数据集及年度分布。
+
 ## 最近更新 · 2026-12-28（UTC+8）
 
 - 补录 GANerated Hands（含数据许可和坐标标注），累计 119 项；新增 14 组双向关联。
@@ -154,7 +158,7 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 ## Scope
 
-88 datasets: Head 22, Hand 32, Human 34 (multi-category entries count once in the total). Counts are catalogue coverage, not a complete field census. Dataset versions may have different scales, access requirements and licensing. This repository links to original data; it does not host or redistribute it.
+See the [live catalogue](https://voidvein.github.io/Awesome-Xpose-Datasets/) for current dataset and subject counts (multi-category entries count once in the total). Counts are catalogue coverage, not a complete field census. Dataset versions may have different scales, access requirements and licensing. This repository links to original data; it does not host or redistribute it.
 
 ## Run and validate
 
@@ -166,7 +170,7 @@ Run `node --check app.js && node scripts/test.cjs`.
 
 `datasets.json` is the single source. Each record includes id, name, year, category (or categories), dimensions, summary, modalities, annotations, scale, access, license, official url, sources and notes. Unknown values are explicit. Years refer to the listed release/paper, not automatically the latest data version. Use multi-category arrays only when the same dataset is intended to appear in more than one subject; it remains one record.
 
-## Catalogue
+## Catalogue (selected examples)
 
 ### Head
 
