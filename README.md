@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2026-12-30（UTC+8）
+
+- 补录 IPN HandS、HuPR、mmRadPose、RT-Pose，累计 124 项；新增 8 组双向关联。明确 IPN HandS 元数据校验不一致及雷达基准的协议差异。
+
 ## 最近更新 · 2026-12-29（UTC+8）
 
 - 补录 UnrealEgo-RW，累计 120 项；新增 9 组双向关联，修复按关联论文名称检索数据集及年度分布。
