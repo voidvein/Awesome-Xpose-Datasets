@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2027-01-01（UTC+8）
+
+- 新增 EventPointMesh Dataset 与 SynEgoHOI，累计 127 项、284 组双向关联；两项均未核验实际数据下载，已标注。
+
 ## 最近更新 · 2026-12-31（UTC+8）
 
 - 新增 HandVista 数据集，累计 125 项、274 组双向关联；补充 HuPR 伪标签来源及 RT-Pose 指标差异。HandVista 下载未核验。
