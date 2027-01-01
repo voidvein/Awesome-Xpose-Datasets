@@ -4,6 +4,10 @@ A curated index of Head, Hand and Human pose datasets for 2D and 3D research. �
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-Datasets/) · [Pose research companion](https://voidvein.github.io/Awesome-Xpose-estimation/)
 
+## 最近更新 · 2027-01-02（UTC+8）
+
+- 新增 HO-Cap 与 Human-1M Glove，共 129 项、290 组双向关联（+6）；明确官方划分及许可，未下载大型归档。
+
 ## 最近更新 · 2027-01-01（UTC+8）
 
 - 新增 EventPointMesh Dataset 与 SynEgoHOI，累计 127 项、284 组双向关联；两项均未核验实际数据下载，已标注。
